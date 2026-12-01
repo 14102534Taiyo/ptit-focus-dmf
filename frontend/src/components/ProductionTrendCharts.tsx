@@ -1,13 +1,20 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ProductionMasterData } from "@/types/hydrocarbon";
-import { formatNumber, formatInteger } from "@/lib/utils";
+import { formatInteger } from "@/lib/utils";
+import { ReportingPeriod, daysInMonth, productionSummary } from "@/lib/reporting";
+import { useElementWidth } from "@/lib/use-element-width";
 
 interface ProductionTrendChartsProps {
   data: ProductionMasterData;
   yearBE: number;
   selectedMonth: string;
+  period: ReportingPeriod;
+  /** Every year that can be plotted in the annual view */
+  yearsBE: number[];
+  ensureYears?: (years: number[]) => void;
+  onYearSelect: (year: number) => void;
 }
 
 const THAI_MONTH_COLUMNS = [
@@ -22,7 +29,18 @@ const THAI_SHORT_MONTHS: Record<string, string> = {
   กันยายน: "ก.ย.", ตุลาคม: "ต.ค.", พฤศจิกายน: "พ.ย.", ธันวาคม: "ธ.ค.",
 };
 
-export function ProductionTrendCharts({ data, yearBE, selectedMonth }: ProductionTrendChartsProps) {
+export function ProductionTrendCharts({
+  data,
+  yearBE,
+  selectedMonth,
+  period,
+  yearsBE,
+  ensureYears,
+  onYearSelect,
+}: ProductionTrendChartsProps) {
+  const annual = period === "annual";
+  const [chartRef, chartWidth] = useElementWidth(600);
+  const [range, setRange] = useState<10 | 0>(10); // 0 = every year
   const [selectedChartMetric, setSelectedChartMetric] = useState<"gas" | "cond" | "crude" | "boed">("boed");
 
   const yearRecords = data.flat_records.filter((record) => Number(record.ปี) === yearBE);
@@ -53,16 +71,49 @@ export function ProductionTrendCharts({ data, yearBE, selectedMonth }: Productio
     };
   });
 
-  // Calculate field shares for the selected month
+  // Annual view: one point per year (average daily rate), ending at the latest year
+  const ascending = [...yearsBE].sort((a, b) => a - b);
+  const rangeYears = range ? ascending.slice(-range) : ascending;
+  const rangeKey = rangeYears.join(",");
+  useEffect(() => {
+    if (annual && rangeKey) ensureYears?.(rangeKey.split(",").map(Number));
+  }, [annual, rangeKey, ensureYears]);
+
+  const annualData = annual
+    ? rangeYears
+        .map((year) => ({ year, summary: productionSummary(data.flat_records, year, "annual", "") }))
+        .filter(({ summary }) => summary.records.length > 0)
+        .map(({ year, summary }) => ({
+          year,
+          label: String(year),
+          partial: summary.monthCount < 12,
+          monthCount: summary.monthCount,
+          gas: summary.gasRate,
+          cond: summary.condensateRate,
+          crude: summary.crudeRate,
+          boed: summary.boedRate,
+        }))
+    : [];
+  const loadingYears = annual ? rangeYears.length - annualData.length : 0;
+  const series = annual
+    ? annualData
+    : monthlyData.map((d) => ({ ...d, year: yearBE, label: d.shortMonth, partial: false, monthCount: 1 }));
+
+  // Calculate field shares for the selected month, or the whole year in the annual view
   const latestMonth = selectedMonth || availableMonths[availableMonths.length - 1] || "";
   const fieldMap: Record<string, number> = {};
   let totalFieldBoed = 0;
 
+  const yearDays = availableMonths.reduce(
+    (sum, month) => sum + daysInMonth(THAI_MONTH_COLUMNS.indexOf(month) + 1, yearBE),
+    0,
+  );
   yearRecords
-    .filter((r) => r.เดือน === latestMonth)
+    .filter((r) => annual || r.เดือน === latestMonth)
     .forEach((r) => {
       const field = r.แหล่ง_ไฟล์ดิบ || r.PTIT_Operator_Field || "ไม่ระบุแหล่ง";
-      const val = Number(r["รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)"]) || 0;
+      const rate = Number(r["รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)"]) || 0;
+      const val = annual ? (rate * daysInMonth(Number(r.ลำดับเดือน), yearBE)) / (yearDays || 1) : rate;
       fieldMap[field] = (fieldMap[field] || 0) + val;
       totalFieldBoed += val;
     });
@@ -77,9 +128,9 @@ export function ProductionTrendCharts({ data, yearBE, selectedMonth }: Productio
     }));
 
   // Selected series for chart
-  const seriesValues = monthlyData.map((d) => d[selectedChartMetric]);
-  const maxVal = Math.max(...seriesValues) * 1.15 || 100;
-  const minVal = Math.min(...seriesValues) * 0.85 || 0;
+  const seriesValues = series.map((d) => d[selectedChartMetric]);
+  const maxVal = seriesValues.length ? Math.max(...seriesValues) * 1.15 || 100 : 100;
+  const minVal = seriesValues.length ? Math.min(...seriesValues) * 0.85 || 0 : 0;
   const valRange = maxVal - minVal || 1;
 
   // Chart configuration
@@ -93,24 +144,36 @@ export function ProductionTrendCharts({ data, yearBE, selectedMonth }: Productio
   const activeCfg = metricConfigs[selectedChartMetric];
 
   // SVG dimensions
-  const svgWidth = 600;
+  const svgWidth = chartWidth;
   const svgHeight = 220;
-  const paddingX = 45;
+  const paddingX = 64; // room for six-digit axis labels
   const paddingY = 25;
   const plotWidth = svgWidth - paddingX * 2;
   const plotHeight = svgHeight - paddingY * 2;
 
   // Compute SVG Points
-  const points = monthlyData.map((d, idx) => {
-    const x = monthlyData.length > 1
-      ? paddingX + (idx / (monthlyData.length - 1)) * plotWidth
+  const points = series.map((d, idx) => {
+    const x = series.length > 1
+      ? paddingX + (idx / (series.length - 1)) * plotWidth
       : paddingX + plotWidth / 2;
     const y = svgHeight - paddingY - ((d[selectedChartMetric] - minVal) / valRange) * plotHeight;
-    return { x, y, val: d[selectedChartMetric], month: d.shortMonth };
+    return { x, y, val: d[selectedChartMetric], label: d.label, year: d.year, partial: d.partial, monthCount: d.monthCount };
   });
+  // Long series label only the ends, the peak and the selected year so numbers never overlap
+  const crowded = points.length > 12;
+  const peak = seriesValues.length ? Math.max(...seriesValues) : 0;
+  const showValue = (i: number) =>
+    !crowded || i === 0 || i === points.length - 1 || points[i].val === peak || points[i].year === yearBE;
+  const showLabel = (i: number) => !crowded || (points.length - 1 - i) % 2 === 0;
+  // The incomplete latest year is joined with a dashed line
+  const dashedTail = points.length > 1 && points[points.length - 1].partial;
+  const solidPoints = dashedTail ? points.slice(0, -1) : points;
+  const partialPoint = points.find((p) => p.partial);
 
-  const polylineStr = points.map((p) => `${p.x},${p.y}`).join(" ");
-  const polygonStr = `${points[0].x},${svgHeight - paddingY} ${polylineStr} ${points[points.length - 1].x},${svgHeight - paddingY}`;
+  const toPath = (list: typeof points) => list.map((p) => `${p.x},${p.y}`).join(" ");
+  const polygonStr = points.length
+    ? `${points[0].x},${svgHeight - paddingY} ${toPath(points)} ${points[points.length - 1].x},${svgHeight - paddingY}`
+    : "";
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
@@ -119,12 +182,35 @@ export function ProductionTrendCharts({ data, yearBE, selectedMonth }: Productio
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-slate-200/80 dark:border-slate-800 gap-3">
           <div>
             <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
-              แนวโน้มการผลิตรายเดือน ปี {yearBE} ({yearBE - 543})
+              {annual
+                ? `แนวโน้มการผลิตรายปี${annualData.length ? ` ${annualData[0].year}–${annualData[annualData.length - 1].year}` : ""}`
+                : `แนวโน้มการผลิตรายเดือน ปี ${yearBE} (${yearBE - 543})`}
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               {activeCfg.title} • หน่วย {activeCfg.unit}
+              {annual && " (เฉลี่ยต่อวัน)"}
             </p>
           </div>
+
+          {annual && (
+            <div role="group" aria-label="ช่วงปีที่แสดง" className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs self-start sm:self-auto">
+              {([[10, "10 ปี"], [0, "ทุกปี"]] as const).map(([value, text]) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={range === value}
+                  onClick={() => setRange(value)}
+                  className={`px-2.5 py-1 rounded-lg font-medium transition-all ${
+                    range === value
+                      ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm font-semibold"
+                      : "text-slate-500 hover:text-slate-900"
+                  }`}
+                >
+                  {text}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Metric Selector Pills */}
           <div className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs self-start sm:self-auto">
@@ -145,7 +231,7 @@ export function ProductionTrendCharts({ data, yearBE, selectedMonth }: Productio
         </div>
 
         {/* SVG Area Chart */}
-        <div className="mt-4 relative overflow-hidden">
+        <div ref={chartRef} className="mt-4 relative overflow-hidden">
           <svg
             viewBox={`0 0 ${svgWidth} ${svgHeight}`}
             className="w-full h-56 select-none"
@@ -190,7 +276,7 @@ export function ProductionTrendCharts({ data, yearBE, selectedMonth }: Productio
 
             {/* Trend Line */}
             <polyline
-              points={polylineStr}
+              points={toPath(solidPoints)}
               fill="none"
               stroke={activeCfg.color}
               strokeWidth="2.5"
@@ -198,25 +284,43 @@ export function ProductionTrendCharts({ data, yearBE, selectedMonth }: Productio
               strokeLinejoin="round"
             />
 
+            {dashedTail && (
+              <polyline
+                points={toPath(points.slice(-2))}
+                fill="none"
+                stroke={activeCfg.color}
+                strokeWidth="2.5"
+                strokeDasharray="6 5"
+              />
+            )}
+
             {/* Data Points */}
             {points.map((p, i) => (
-              <g key={i}>
+              <g
+                key={p.year + p.label}
+                onClick={annual ? () => onYearSelect(p.year) : undefined}
+                className={annual ? "cursor-pointer" : undefined}
+              >
+                <title>{`${annual ? "ปี " : ""}${p.label}: ${formatInteger(p.val)} ${activeCfg.unit}${p.partial ? ` (${p.monthCount} เดือน)` : ""}`}</title>
+                {/* Wider invisible target than the visible dot */}
+                {annual && <circle cx={p.x} cy={p.y} r="10" fill="transparent" />}
                 <circle
                   cx={p.x}
                   cy={p.y}
-                  r="4"
-                  fill="#FFFFFF"
+                  r={annual && p.year === yearBE ? 6 : 4}
+                  fill={annual && p.year === yearBE ? activeCfg.color : "#FFFFFF"}
                   stroke={activeCfg.color}
                   strokeWidth="2.5"
                   className="transition-transform hover:scale-150"
                 />
                 <text
                   x={p.x}
-                  y={p.y - 10}
-                  textAnchor="middle"
+                  y={i === 0 && crowded ? p.y + 18 : p.y - 10}
+                  // The first value starts at its point so it does not run into the axis labels
+                  textAnchor={i === 0 && crowded ? "start" : "middle"}
                   className="text-[10px] font-bold fill-slate-700 dark:fill-slate-200 font-mono"
                 >
-                  {formatInteger(p.val)}
+                  {showValue(i) ? formatInteger(p.val) : ""}
                 </text>
                 {/* Month label on X-axis */}
                 <text
@@ -225,12 +329,19 @@ export function ProductionTrendCharts({ data, yearBE, selectedMonth }: Productio
                   textAnchor="middle"
                   className="text-[10px] font-medium fill-slate-500 dark:fill-slate-400"
                 >
-                  {p.month}
+                  {showLabel(i) ? `${p.label}${p.partial ? "*" : ""}` : ""}
                 </text>
               </g>
             ))}
           </svg>
         </div>
+        {annual && (
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400" role="status">
+            {loadingYears > 0 && `ยังโหลดข้อมูลไม่ครบ ${loadingYears} ปี · `}
+            {partialPoint && `* ปี ${partialPoint.year} มีข้อมูล ${partialPoint.monthCount} เดือน · `}
+            กดที่จุดเพื่อเลือกปี
+          </p>
+        )}
       </div>
 
       {/* 2. Field Share Ranking (1 Col) */}
@@ -240,7 +351,7 @@ export function ProductionTrendCharts({ data, yearBE, selectedMonth }: Productio
             สัดส่วนแหล่งผลิตรายใหญ่ (Top Fields)
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            เดือน {latestMonth} · ปี {yearBE} · วัดจากปริมาณเทียบเท่าน้ำมันรวม (BOED)
+            {annual ? `เฉลี่ยทั้งปี ${yearBE}` : `เดือน ${latestMonth} · ปี ${yearBE}`} · วัดจากปริมาณเทียบเท่าน้ำมันรวม (BOED)
           </p>
         </div>
 

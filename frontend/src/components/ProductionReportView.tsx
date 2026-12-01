@@ -9,6 +9,7 @@ import {
 } from "@/lib/reporting";
 import { DynamicPivotStudio } from "@/components/DynamicPivotStudio";
 import { ProductionPeriodTable } from "@/components/ProductionPeriodTable";
+import { PtitMonthlyReport } from "@/components/PtitMonthlyReport";
 import { ProductionTrendCharts } from "@/components/ProductionTrendCharts";
 import { ProductionKpiOverview } from "@/components/ProductionKpiOverview";
 import { ReportingPeriodControls } from "@/components/ReportingPeriodControls";
@@ -20,6 +21,7 @@ interface ProductionReportViewProps {
   /** Every year DMF publishes (from years_index.json); falls back to years present in data. */
   availableYears?: number[];
   onYearSelected?: (year: number) => void;
+  ensureYears?: (years: number[]) => void;
   loadingYear?: number | null;
   errorYear?: number | null;
 }
@@ -29,6 +31,7 @@ export function ProductionReportView({
   unitMode,
   availableYears,
   onYearSelected,
+  ensureYears,
   loadingYear,
   errorYear,
 }: ProductionReportViewProps) {
@@ -111,7 +114,19 @@ export function ProductionReportView({
             data={data}
             yearBE={yearBE}
             selectedMonth={selectedMonth}
+            period={period}
+            yearsBE={yearsBE}
+            ensureYears={ensureYears}
+            onYearSelect={setYearBE}
           />
+
+          {period === "monthly" && (
+            <PtitMonthlyReport
+              records={data.flat_records}
+              yearBE={yearBE}
+              month={selectedMonth}
+            />
+          )}
 
           <ProductionPeriodTable
             data={data}
@@ -120,7 +135,12 @@ export function ProductionReportView({
             selectedMonth={selectedMonth}
           />
 
-          <DynamicPivotStudio records={summary.records} />
+          <DynamicPivotStudio
+            records={summary.records}
+            allRecords={data.flat_records}
+            availableYears={yearsBE}
+            ensureYears={ensureYears}
+          />
         </>
       )}
     </div>

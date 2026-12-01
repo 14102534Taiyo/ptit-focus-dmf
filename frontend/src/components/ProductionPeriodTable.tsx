@@ -1,13 +1,15 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Download, Search } from "lucide-react";
+import { Download, Minus, Plus, Search } from "lucide-react";
 import {
   ProductionMetricKey,
   ReportingPeriod,
   THAI_MONTHS,
+  daysInMonth,
   productionMatricesForYear,
 } from "@/lib/reporting";
+import { OperatorSegment, monthLabel, monthRange, summarizeOperators, withoutOperator } from "@/lib/operator-history";
 import { ProductionMasterData, MatrixRow } from "@/types/hydrocarbon";
 import { formatNumber } from "@/lib/utils";
 import * as XLSX from "xlsx";
@@ -51,6 +53,8 @@ export function ProductionPeriodTable({
   const [selectedMetric, setSelectedMetric] = useState<MetricChoice>("all");
   const [regionFilter, setRegionFilter] = useState<"all" | "Onshore" | "Offshore">("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [grouped, setGrouped] = useState(true);
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
 
   const matrices = useMemo(
     () => productionMatricesForYear(data.flat_records, yearBE),
@@ -102,7 +106,7 @@ export function ProductionPeriodTable({
       if (regionFilter !== "all" && row.PTIT_Region !== regionFilter) return false;
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase().trim();
-        return `${row.PTIT_Field_Name} ${row.PTIT_Operator} ${row.PTIT_Concession} ${row.PTIT_Region}`
+        return `${row.PTIT_Field_Name} ${row.PTIT_Operator} ${row.PTIT_Concession} ${row.PTIT_Region} ${row.PTIT_Group}`
           .toLowerCase()
           .includes(query);
       }
@@ -115,13 +119,71 @@ export function ProductionPeriodTable({
     Number(matrices[column.metric].rows[index]?.[column.field]) || 0;
 
   const sumRows = (items: { index: number }[]) =>
-    columns.map((column) => items.reduce((sum, { index }) => sum + cellValue(index, column), 0));
+    columns.map((column) =>
+      // Rounded to 6 places so binary float drift does not change the displayed digit
+      Math.round(items.reduce((sum, { index }) => sum + cellValue(index, column), 0) * 1e6) / 1e6,
+    );
 
   const onshoreTotals = sumRows(onshoreRows);
   const offshoreTotals = sumRows(offshoreRows);
   const grandTotals = sumRows(indexedRows);
   const hasGroups = columns.some((c) => c.group);
-  const colCount = 1 + columns.length;
+
+  // PTIT grouping: DMF fields roll up into one PTIT row. Monthly keeps "Operator / Field";
+  // annual drops the operator from the name (it has its own column), so a change of operator
+  // during the year does not split the row.
+  const annual = period === "annual";
+  const useGrouping = grouped;
+  const searching = searchQuery.trim() !== "";
+  const summaryOf = (items: typeof indexedRows) =>
+    summarizeOperators(items.map(({ row }) => row.PTIT_Operator_By_Month || {}));
+  const groupRows = (items: typeof indexedRows) => {
+    const groups = new Map<string, { key: string; name: string; items: typeof indexedRows }>();
+    items.forEach((item) => {
+      const fullName = String(item.row.PTIT_Group || item.row.PTIT_Field_Name);
+      const name = annual ? withoutOperator(fullName) : fullName;
+      const key = `${item.row.PTIT_Region}|${name}`;
+      const group = groups.get(key) || { key, name, items: [] };
+      group.items.push(item);
+      groups.set(key, group);
+    });
+    return Array.from(groups.values());
+  };
+  // A group opens to its fields, or (annual, single field) to the periods of each operator
+  const canExpand = (items: typeof indexedRows) => items.length > 1 || (annual && summaryOf(items).changed);
+  const expandableKeys = groupRows(indexedRows)
+    .filter((group) => canExpand(group.items))
+    .map((group) => group.key);
+  // A search opens every group so the matching field is visible
+  const isOpen = (key: string) => searching || expanded.has(key);
+  const toggleGroup = (key: string) =>
+    setExpanded((current) => {
+      const next = new Set(current);
+      if (!next.delete(key)) next.add(key);
+      return next;
+    });
+  const colCount = 1 + columns.length + (annual ? 1 : 0);
+
+  /** Value of one column counting only the months of an operator's period. */
+  const periodValue = (index: number, column: TableColumn, months: number[]) => {
+    const row = matrices[column.metric].rows[index];
+    const rateOf = (month: number) => Number(row?.[THAI_MONTHS[month - 1]]) || 0;
+    if (column.tone !== "avg" && column.tone !== "cum") {
+      const month = THAI_MONTHS.indexOf(column.field) + 1;
+      return months.includes(month) ? rateOf(month) : 0;
+    }
+    const volume = months.reduce((sum, month) => sum + rateOf(month) * daysInMonth(month, yearBE), 0);
+    if (column.tone === "cum") return volume / (column.metric === "gas_mmscfd" ? 1000 : 1_000_000);
+    const days = months.reduce((sum, month) => sum + daysInMonth(month, yearBE), 0);
+    return days > 0 ? volume / days : 0;
+  };
+
+  const operatorText = (items: typeof indexedRows) => {
+    const summary = summaryOf(items);
+    return summary.changed
+      ? summary.segments.map((s) => `${s.operator} (${monthRange(s.months)})`).join(" → ")
+      : summary.current;
+  };
 
   const subtitle = allProducts
     ? "ทุกผลิตภัณฑ์ · ก๊าซ MMSCFD · ของเหลว BPD · รวม BOED"
@@ -145,16 +207,39 @@ export function ProductionPeriodTable({
     ];
     const pushRow = (label: string, operator: string, concession: string, values: number[]) =>
       matrixRows.push([label, operator, concession, ...values]);
+    // Grouped export mirrors the screen: group rows, plus the fields of any expanded group
+    const pushRows = (items: typeof indexedRows) => {
+      const pushField = (item: (typeof indexedRows)[number], indent = "") =>
+        pushRow(
+          indent + item.row.PTIT_Field_Name,
+          annual ? operatorText([item]) : item.row.PTIT_Operator,
+          item.row.PTIT_Concession,
+          columns.map((c) => cellValue(item.index, c)),
+        );
+      if (!useGrouping) {
+        items.forEach((item) => pushField(item));
+        return;
+      }
+      groupRows(items).forEach((group) => {
+        const summary = summaryOf(group.items);
+        pushRow(group.name, annual ? summary.current : "", "", sumRows(group.items));
+        if (!canExpand(group.items) || !isOpen(group.key)) return;
+        if (group.items.length > 1) {
+          group.items.forEach((item) => pushField(item, "    "));
+          return;
+        }
+        const { index, row } = group.items[0];
+        summary.segments.forEach((s) =>
+          pushRow(`    ${monthRange(s.months)}`, s.operator, row.PTIT_Concession, columns.map((c) => periodValue(index, c, s.months))),
+        );
+      });
+    };
     if (regionFilter !== "Offshore" && onshoreRows.length) {
-      onshoreRows.forEach(({ row, index }) =>
-        pushRow(row.PTIT_Field_Name, row.PTIT_Operator, row.PTIT_Concession, columns.map((c) => cellValue(index, c))),
-      );
+      pushRows(onshoreRows);
       pushRow("รวมบนบก", "", "", onshoreTotals);
     }
     if (regionFilter !== "Onshore" && offshoreRows.length) {
-      offshoreRows.forEach(({ row, index }) =>
-        pushRow(row.PTIT_Field_Name, row.PTIT_Operator, row.PTIT_Concession, columns.map((c) => cellValue(index, c))),
-      );
+      pushRows(offshoreRows);
       pushRow("รวมในทะเล", "", "", offshoreTotals);
     }
     pushRow("รวมประเทศ", "", "", grandTotals);
@@ -177,19 +262,23 @@ export function ProductionPeriodTable({
     allProducts && i > 0 && (hasGroups ? columns[i].group !== columns[i - 1].group : true);
   const divider = (i: number) => (groupStart(i) ? "border-l border-slate-200 dark:border-slate-700" : "");
 
-  const renderDataRow = ({ row, index }: { row: MatrixRow; index: number }, position: number) => (
+  const renderDataRow = ({ row, index }: { row: MatrixRow; index: number }, position: number, child = false) => (
     <tr
       key={`${row.PTIT_Region}-${row.PTIT_Concession}-${row.PTIT_Field_Name}-${index}`}
       className={`border-b border-slate-100 dark:border-slate-800 ${
-        position % 2 ? "bg-slate-50/60 dark:bg-slate-900/30" : ""
+        child ? "bg-sky-50 dark:bg-slate-900" : position % 2 ? "bg-slate-50/60 dark:bg-slate-900/30" : ""
       }`}
     >
-      <th scope="row" className="sticky left-0 min-w-56 bg-inherit px-3 py-3 text-left text-slate-800 dark:text-slate-200">
-        <span className="block font-semibold">{row.PTIT_Field_Name}</span>
+      <th scope="row" className={`sticky left-0 min-w-56 bg-inherit py-3 pr-3 text-left text-slate-800 dark:text-slate-200 ${child ? "border-l-4 border-l-sky-600 pl-14" : "pl-3"}`}>
+        <span className={`block ${child ? "font-normal" : "font-semibold"}`}>
+          {child && <span aria-hidden="true" className="mr-2 text-sky-600">└</span>}
+          {row.PTIT_Field_Name}
+        </span>
         <span className="mt-0.5 block text-[11px] font-normal text-slate-500 dark:text-slate-400">
-          {[row.PTIT_Operator, row.PTIT_Concession].filter(Boolean).join(" · ")}
+          {[annual ? "" : row.PTIT_Operator, row.PTIT_Concession].filter(Boolean).join(" · ")}
         </span>
       </th>
+      {annual && <td className="px-3 py-3 text-left text-xs">{operatorText([{ row, index }])}</td>}
       {columns.map((column, i) => {
         const value = cellValue(index, column);
         return (
@@ -201,9 +290,115 @@ export function ProductionPeriodTable({
     </tr>
   );
 
+  const renderPeriodRow = (index: number, segment: OperatorSegment) => (
+    <tr key={`${index}-${segment.months[0]}`} className="border-b border-slate-100 bg-sky-50 dark:border-slate-800 dark:bg-slate-900">
+      <th scope="row" className="sticky left-0 min-w-56 border-l-4 border-l-sky-600 bg-inherit py-3 pl-14 pr-3 text-left font-normal">
+        <span aria-hidden="true" className="mr-2 text-sky-600">└</span>
+        {monthRange(segment.months)}
+      </th>
+      <td className="px-3 py-3 text-left text-xs">{segment.operator}</td>
+      {columns.map((column, i) => {
+        const value = periodValue(index, column, segment.months);
+        return (
+          <td key={column.id} className={`px-3 py-3 text-right tabular-nums ${toneClass(column)} ${divider(i)}`}>
+            {value > 0 ? formatNumber(value, column.precision) : "-"}
+          </td>
+        );
+      })}
+    </tr>
+  );
+
+  const renderRows = (items: typeof indexedRows) => {
+    if (!useGrouping) return items.map((item, position) => renderDataRow(item, position));
+    return groupRows(items).map((group) => {
+      const summary = summaryOf(group.items);
+      const expandable = canExpand(group.items);
+      const childLabel = group.items.length > 1 ? `${group.items.length} แหล่งย่อย` : "ช่วงผู้ดำเนินการ";
+      const changedFrom = summary.changed
+        ? summary.segments.filter((s) => s.operator === summary.current).pop()?.months[0]
+        : undefined;
+      const open = expandable && isOpen(group.key);
+      const totals = sumRows(group.items);
+      const only = group.items[0].row;
+      const Toggle = open ? Minus : Plus;
+      const rowTone = !expandable
+        ? "bg-white dark:bg-slate-950"
+        : open
+          ? "bg-sky-100 dark:bg-sky-950"
+          : "bg-white hover:bg-sky-50 dark:bg-slate-950 dark:hover:bg-slate-900";
+      return (
+        <React.Fragment key={group.key}>
+          {/* The whole row is clickable; the button inside carries keyboard and screen-reader access */}
+          <tr
+            onClick={expandable && !searching ? () => toggleGroup(group.key) : undefined}
+            className={`border-b border-slate-100 dark:border-slate-800 ${rowTone} ${expandable && !searching ? "cursor-pointer" : ""}`}
+          >
+            <th
+              scope="row"
+              className={`sticky left-0 min-w-56 border-l-4 bg-inherit py-2 pl-2 pr-3 text-left text-slate-800 dark:text-slate-200 ${
+                open ? "border-l-sky-600" : "border-l-transparent"
+              }`}
+            >
+              {expandable ? (
+                <button
+                  type="button"
+                  disabled={searching}
+                  aria-expanded={open}
+                  className="group flex min-h-11 w-full items-center gap-3 rounded-lg text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-2 border-sky-700 dark:border-sky-400 ${
+                      open ? "bg-sky-700 text-white dark:bg-sky-400 dark:text-slate-950" : "bg-white text-sky-700 dark:bg-slate-900 dark:text-sky-300"
+                    }`}
+                  >
+                    <Toggle className="h-4 w-4" strokeWidth={3} />
+                  </span>
+                  <span>
+                    <span className="block font-semibold">{group.name}</span>
+                    <span className="mt-1 inline-block rounded-full bg-sky-700 px-2 py-0.5 text-[11px] font-semibold text-white dark:bg-sky-300 dark:text-slate-950">
+                      {open ? `ซ่อน ${childLabel}` : `กดดู ${childLabel}`}
+                    </span>
+                  </span>
+                </button>
+              ) : (
+                <span className="block py-1 pl-10">
+                  <span className="block font-semibold">{group.name}</span>
+                  <span className="mt-0.5 block text-[11px] font-normal text-slate-500 dark:text-slate-400">
+                    {[only.PTIT_Field_Name, only.PTIT_Concession].filter(Boolean).join(" · ")}
+                  </span>
+                </span>
+              )}
+            </th>
+            {annual && (
+              <td className="px-3 py-2 text-left text-xs">
+                <span className="block font-semibold">{summary.current}</span>
+                {changedFrom && (
+                  <span className="mt-1 inline-block rounded-full bg-amber-200 px-2 py-0.5 text-[11px] font-semibold text-amber-950">
+                    เปลี่ยน {monthLabel(changedFrom)}
+                  </span>
+                )}
+              </td>
+            )}
+            {columns.map((column, i) => (
+              <td key={column.id} className={`px-3 py-2 text-right font-semibold tabular-nums ${toneClass(column)} ${divider(i)}`}>
+                {totals[i] > 0 ? formatNumber(totals[i], column.precision) : "-"}
+              </td>
+            ))}
+          </tr>
+          {open &&
+            (group.items.length > 1
+              ? group.items.map((item) => renderDataRow(item, 1, true))
+              : summary.segments.map((segment) => renderPeriodRow(group.items[0].index, segment)))}
+        </React.Fragment>
+      );
+    });
+  };
+
   const renderSubtotal = (label: string, totals: number[], className: string) => (
     <tr className={`border-y border-slate-200 font-bold dark:border-slate-700 ${className}`}>
       <th scope="row" className="sticky left-0 bg-inherit px-3 py-3 text-left">{label}</th>
+      {annual && <td />}
       {columns.map((column, i) => (
         <td key={column.id} className={`px-3 py-3 text-right tabular-nums ${divider(i)}`}>
           {formatNumber(totals[i], column.precision)}
@@ -269,12 +464,40 @@ export function ProductionPeriodTable({
         </div>
       </div>
 
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+          <label className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+            <input type="checkbox" checked={grouped} onChange={(event) => setGrouped(event.target.checked)} className="h-4 w-4 accent-sky-700" />
+            จัดกลุ่มแบบ PTIT
+          </label>
+          {useGrouping && (
+            <div className="flex gap-2">
+              {[
+                { label: "ขยายทั้งหมด", keys: expandableKeys },
+                { label: "ยุบทั้งหมด", keys: [] as string[] },
+              ].map((action) => (
+                <button
+                  key={action.label}
+                  type="button"
+                  disabled={searching}
+                  onClick={() => setExpanded(new Set(action.keys))}
+                  className="min-h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
+                >
+                  {action.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
       <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
         <table className="w-full border-collapse text-sm">
           <thead className="bg-slate-900 text-xs font-bold text-white">
             {hasGroups && (
               <tr>
                 <th scope="col" rowSpan={2} className="sticky left-0 min-w-56 bg-slate-900 px-3 py-3 text-left align-bottom">ชื่อแหล่งผลิต</th>
+                {annual && (
+                  <th scope="col" rowSpan={2} className="min-w-40 px-3 py-3 text-left align-bottom">ผู้ดำเนินการ</th>
+                )}
                 {columns
                   .filter((c, i) => i === 0 || c.group !== columns[i - 1].group)
                   .map((c) => (
@@ -292,6 +515,9 @@ export function ProductionPeriodTable({
             <tr>
               {!hasGroups && (
                 <th scope="col" className="sticky left-0 min-w-56 bg-slate-900 px-3 py-3 text-left">ชื่อแหล่งผลิต</th>
+              )}
+              {!hasGroups && annual && (
+                <th scope="col" className="min-w-40 px-3 py-3 text-left">ผู้ดำเนินการ</th>
               )}
               {columns.map((column, i) => (
                 <th
@@ -314,7 +540,7 @@ export function ProductionPeriodTable({
                     บนบก · Onshore
                   </th>
                 </tr>
-                {onshoreRows.map(renderDataRow)}
+                {renderRows(onshoreRows)}
                 {renderSubtotal("รวมบนบก", onshoreTotals, "bg-sky-50 text-sky-950 dark:bg-sky-950/50 dark:text-sky-100")}
               </>
             )}
@@ -325,7 +551,7 @@ export function ProductionPeriodTable({
                     ในทะเล · Offshore
                   </th>
                 </tr>
-                {offshoreRows.map(renderDataRow)}
+                {renderRows(offshoreRows)}
                 {renderSubtotal("รวมในทะเล", offshoreTotals, "bg-sky-50 text-sky-950 dark:bg-sky-950/50 dark:text-sky-100")}
               </>
             )}

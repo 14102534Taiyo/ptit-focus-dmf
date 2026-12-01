@@ -25,6 +25,7 @@ import {
   SyncManifest,
 } from "@/types/hydrocarbon";
 import { YearsIndex, useYearRecords, yearsFromIndex } from "@/lib/year-data";
+import { toCalendarDayRates } from "@/lib/producing-days";
 
 const prodBase = prodDataRaw as unknown as ProductionMasterData;
 const salesBase = salesDataRaw as unknown as SalesMasterData;
@@ -49,9 +50,11 @@ export default function Home() {
   // Latest year ships in the bundle; older years are fetched when selected
   const prodYears = useYearRecords<ProductionRecord>("production", prodBase.flat_records);
   const saleYears = useYearRecords<SalesRecord>("sales", salesBase.flat_records);
+  // Every production view reads these: partial-month rows are weighted by their producing days
+  const prodRecords = useMemo(() => toCalendarDayRates(prodYears.records), [prodYears.records]);
   const prodData = useMemo(
-    () => ({ ...prodBase, flat_records: prodYears.records }),
-    [prodYears.records],
+    () => ({ ...prodBase, flat_records: prodRecords }),
+    [prodRecords],
   );
   const salesData = useMemo(
     () => ({ ...salesBase, flat_records: saleYears.records }),
@@ -81,7 +84,7 @@ export default function Home() {
         setTheme={setTheme}
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <main className="w-full px-4 sm:px-6 lg:px-8">
         {/* Tab 1: Production Intelligence */}
         {activeTab === "production" && (
           <ProductionReportView
@@ -89,6 +92,7 @@ export default function Home() {
             unitMode={unitMode}
             availableYears={productionYears}
             onYearSelected={prodYears.ensureYear}
+            ensureYears={prodYears.ensureYears}
             loadingYear={prodYears.loadingYear}
             errorYear={prodYears.errorYear}
           />
@@ -97,7 +101,7 @@ export default function Home() {
         {/* Analyst studio: pick fields, group them, monthly / annual pivots */}
         {activeTab === "studio" && (
           <AnalystStudioView
-            records={prodYears.records}
+            records={prodRecords}
             monthsIndex={yearsIndex.production}
             ensureYears={prodYears.ensureYears}
             loadedYears={prodYears.loadedYears}
@@ -110,7 +114,7 @@ export default function Home() {
         {/* Multi-year field tracker */}
         {activeTab === "tracker" && (
           <FieldTrackerView
-            records={prodYears.records}
+            records={prodRecords}
             monthsIndex={yearsIndex.production}
             ensureYears={prodYears.ensureYears}
             loadedYears={prodYears.loadedYears}
@@ -147,7 +151,7 @@ export default function Home() {
       </main>
 
       {/* Sovereign Executive Footer */}
-      <footer className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-8 border-t border-slate-200/80 dark:border-slate-800/80 text-center text-xs text-slate-500 dark:text-slate-400 no-print">
+      <footer className="mx-4 lg:mx-8 px-0 sm:px-6 lg:px-8 mt-16 pt-8 border-t border-slate-200/80 dark:border-slate-800/80 text-center text-xs text-slate-500 dark:text-slate-400 no-print">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center space-x-2">
             <div className="w-5 h-5 rounded-md bg-sky-600 text-white font-extrabold flex items-center justify-center text-[10px]">

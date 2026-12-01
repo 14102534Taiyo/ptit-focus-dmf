@@ -37,6 +37,30 @@ export function daysInMonth(month: number, yearBE: number): number {
   return new Date(yearCE, month, 0).getDate();
 }
 
+/**
+ * One key per producing field. DMF sometimes writes a field's block differently between months
+ * ("B8/32" vs "B8/32 G4/43 G4/48"), so the block only separates fields that appear under
+ * two blocks in the same month.
+ */
+function fieldKeyBuilder(records: ProductionRecord[]) {
+  const nameKey = (record: ProductionRecord) =>
+    `${record.PTIT_Region}\u0000${record.แหล่ง_ไฟล์ดิบ?.trim() || record.PTIT_Operator_Field}`;
+  const blockOf = (record: ProductionRecord) => record.แปลง_ไฟล์ดิบ?.trim() || "";
+  const seen = new Map<string, string>();
+  const needsBlock = new Set<string>();
+  records.forEach((record) => {
+    const name = nameKey(record);
+    const monthKey = `${name}\u0000${record.ปี}\u0000${record.ลำดับเดือน}`;
+    const previous = seen.get(monthKey);
+    if (previous === undefined) seen.set(monthKey, blockOf(record));
+    else if (previous !== blockOf(record)) needsBlock.add(name);
+  });
+  return (record: ProductionRecord) => {
+    const name = nameKey(record);
+    return needsBlock.has(name) ? `${name}\u0000${blockOf(record)}` : name;
+  };
+}
+
 export function productionMatricesForYear(
   records: ProductionRecord[],
   yearBE: number,
@@ -51,16 +75,19 @@ export function productionMatricesForYear(
   );
 
   const matrices = {} as ProductionMasterData["matrices"];
+  const fieldKey = fieldKeyBuilder(yearRecords);
 
   (Object.keys(METRIC_COLUMNS) as ProductionMetricKey[]).forEach((metric) => {
     const metricColumn = METRIC_COLUMNS[metric];
     const groups = new Map<string, MatrixRow>();
     const groupOperators = new Map<string, Set<string>>();
 
+    const latestMonth = new Map<string, number>();
+
     yearRecords.forEach((record) => {
       const fieldName = record.แหล่ง_ไฟล์ดิบ?.trim() || record.PTIT_Operator_Field;
       const concession = record.แปลง_ไฟล์ดิบ?.trim() || "";
-      const key = `${record.PTIT_Region}\u0000${concession}\u0000${fieldName}`;
+      const key = fieldKey(record);
       let row = groups.get(key);
       if (!row) {
         row = {
@@ -68,20 +95,30 @@ export function productionMatricesForYear(
           PTIT_Field_Name: fieldName,
           PTIT_Concession: concession,
           PTIT_Operator: "",
+          PTIT_Group: record.PTIT_Operator_Field?.trim() || fieldName,
+          PTIT_Operator_By_Month: {} as Record<number, string[]>,
           PTIT_Order: Number(record.PTIT_Order) || 99,
         };
         groups.set(key, row);
         groupOperators.set(key, new Set());
       }
 
+      // A merged row shows the block and PTIT group as written in its newest month
+      const month = Number(record.ลำดับเดือน);
+      if (month >= (latestMonth.get(key) || 0)) {
+        latestMonth.set(key, month);
+        row.PTIT_Concession = concession;
+        row.PTIT_Group = record.PTIT_Operator_Field?.trim() || fieldName;
+      }
+
       const operator = record.ผู้ดำเนินการ?.trim();
+      if (operator) (row.PTIT_Operator_By_Month[month] ||= []).push(operator);
       if (operator) groupOperators.get(key)?.add(operator);
       const value = Number(record[metricColumn as keyof ProductionRecord]) || 0;
       row[record.เดือน] = (Number(row[record.เดือน]) || 0) + value;
     });
 
-    const rows = Array.from(groups.values()).map((row) => {
-      const key = `${row.PTIT_Region}\u0000${row.PTIT_Concession}\u0000${row.PTIT_Field_Name}`;
+    const rows = Array.from(groups.entries()).map(([key, row]) => {
       row.PTIT_Operator = Array.from(groupOperators.get(key) || []).join(", ");
       let totalVolume = 0;
       activeMonths.forEach((month) => {
@@ -164,15 +201,7 @@ export function productionSummary(
     condensateVolumeMillionBarrels: condensate.volume / 1_000_000,
     crudeVolumeMillionBarrels: crude.volume / 1_000_000,
     boeVolumeMillion: boed.volume / 1_000_000,
-    activeFields: new Set(
-      displayedRecords.map((record) =>
-        [
-          record.PTIT_Region,
-          record.แปลง_ไฟล์ดิบ,
-          record.แหล่ง_ไฟล์ดิบ || record.PTIT_Operator_Field,
-        ].join("\u0000"),
-      ),
-    ).size,
+    activeFields: new Set(displayedRecords.map(fieldKeyBuilder(yearRecords))).size,
     concessions: new Set(displayedRecords.map((record) => record.แปลง_ไฟล์ดิบ)).size,
     operators: new Set(displayedRecords.map((record) => record.ผู้ดำเนินการ)).size,
     yearDays: days,
