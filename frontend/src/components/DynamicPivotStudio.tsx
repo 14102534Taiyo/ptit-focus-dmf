@@ -48,7 +48,7 @@ const DIMENSION_OPTIONS: { key: PivotDimension; label: string }[] = [
 
 const MODE_OPTIONS: { key: PivotValueMode; label: string }[] = [
   { key: "rate", label: "อัตรา/วัน" },
-  { key: "volume", label: "ปริมาณสะสม" },
+  { key: "volume", label: "ปริมาณรายเดือน" },
 ];
 
 interface PivotColumn {
