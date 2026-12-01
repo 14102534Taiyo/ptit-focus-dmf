@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ShieldCheck, Printer, RefreshCw, Layers, Database, LineChart, GitMerge, TableProperties } from "lucide-react";
+import { ShieldCheck, Printer, RefreshCw, Layers, Database, LineChart, GitMerge, TableProperties, Landmark } from "lucide-react";
 import { SyncManifest } from "@/types/hydrocarbon";
 
 interface HeaderProps {
@@ -115,6 +115,7 @@ export function Header({
             { id: "production", label: "สถิติการผลิตในประเทศ (Production)", icon: Layers },
             { id: "studio", label: "ห้องวิเคราะห์ (จัดกลุ่มเอง)", icon: TableProperties },
             { id: "tracker", label: "ติดตามรายแหล่ง (Field Tracker)", icon: LineChart },
+            { id: "concessions", label: "สัมปทานและผู้ดำเนินการ", icon: Landmark },
             { id: "sales", label: "ยอดจำหน่ายและค่าภาคหลวง (Sales & Royalty)", icon: Database },
             { id: "converter", label: "แปลงหน่วยพลังงานมาตรฐาน PTIT", icon: RefreshCw },
             { id: "system", label: "ระบบ Auto-Sync (GitHub Actions ETL)", icon: ShieldCheck },

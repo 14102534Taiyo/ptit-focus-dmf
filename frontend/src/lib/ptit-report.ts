@@ -1,4 +1,5 @@
 import { ProductionRecord } from "@/types/hydrocarbon";
+import { withoutOperator } from "@/lib/operator-history";
 
 // Mirrors the "Production_<Mon><YY>" sheet of Production_2026.xlsx: same rows, order and wording.
 const ONSHORE_ROWS = [
@@ -75,10 +76,12 @@ const sum = (rows: ReportRow[]) => rows.reduce<ReportValues>((acc, row) => add(a
 
 /** Builds the report from one month of production records. */
 export function buildPtitReport(records: ProductionRecord[]): PtitReport {
-  const byName = new Map<string, { region: string; values: ReportValues }>();
+  // Rows are matched on the field part of the name, so a past operator keeps the same line
+  const byName = new Map<string, { label: string; region: string; values: ReportValues }>();
   records.forEach((record) => {
-    const name = normalize(record.PTIT_Operator_Field || record.แหล่ง_ไฟล์ดิบ || "");
-    const entry = byName.get(name) || { region: record.PTIT_Region, values: [0, 0, 0] as ReportValues };
+    const label = normalize(record.PTIT_Operator_Field || record.แหล่ง_ไฟล์ดิบ || "");
+    const name = withoutOperator(label);
+    const entry = byName.get(name) || { label, region: record.PTIT_Region, values: [0, 0, 0] as ReportValues };
     entry.values = add(entry.values, [
       Number(record["ก๊าซธรรมชาติ (ล้านลบ.ฟุต/วัน)"]) || 0,
       Number(record["ก๊าซธรรมชาติเหลว (บาร์เรล/วัน)"]) || 0,
@@ -87,17 +90,17 @@ export function buildPtitReport(records: ProductionRecord[]): PtitReport {
     byName.set(name, entry);
   });
 
-  const listed = new Set([...ONSHORE_ROWS, ...OFFSHORE_ROWS]);
+  const listed = new Set([...ONSHORE_ROWS, ...OFFSHORE_ROWS].map(withoutOperator));
   const section = (label: ReportSection["label"], names: string[]): ReportSection => {
-    const rows: ReportRow[] = names.map((name) => ({
-      label: name,
-      values: byName.get(name)?.values || [0, 0, 0],
-    }));
+    const rows: ReportRow[] = names.map((name) => {
+      const entry = byName.get(withoutOperator(name));
+      return { label: entry?.label || name, values: entry?.values || [0, 0, 0] };
+    });
     // A field DMF reports but the template does not list is appended, so totals never lose volume
     byName.forEach((entry, name) => {
       const onshore = entry.region === "Onshore";
       if (listed.has(name) || onshore !== (label === "Onshore")) return;
-      if (entry.values.some((v) => v !== 0)) rows.push({ label: name, values: entry.values });
+      if (entry.values.some((v) => v !== 0)) rows.push({ label: entry.label, values: entry.values });
     });
     return { label, rows, subtotal: sum(rows) };
   };
@@ -106,7 +109,7 @@ export function buildPtitReport(records: ProductionRecord[]): PtitReport {
   return {
     sections,
     total: add(sections[0].subtotal, sections[1].subtotal),
-    hasFang: (byName.get(FANG_ROW)?.values[2] || 0) > 0,
+    hasFang: (byName.get(withoutOperator(FANG_ROW))?.values[2] || 0) > 0,
   };
 }
 

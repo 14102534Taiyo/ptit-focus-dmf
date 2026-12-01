@@ -135,12 +135,18 @@ export function ProductionPeriodTable({
   const annual = period === "annual";
   const useGrouping = grouped;
   const searching = searchQuery.trim() !== "";
+  // A monthly view names the operator and PTIT group of that month, not the latest ones
+  const monthNumber = THAI_MONTHS.indexOf(selectedMonth) + 1;
+  const groupNameOf = (row: MatrixRow) =>
+    String((!annual && row.PTIT_Group_By_Month?.[monthNumber]) || row.PTIT_Group || row.PTIT_Field_Name);
+  const operatorOfRow = (row: MatrixRow) =>
+    (!annual && row.PTIT_Operator_By_Month?.[monthNumber]?.join(", ")) || row.PTIT_Operator;
   const summaryOf = (items: typeof indexedRows) =>
     summarizeOperators(items.map(({ row }) => row.PTIT_Operator_By_Month || {}));
   const groupRows = (items: typeof indexedRows) => {
     const groups = new Map<string, { key: string; name: string; items: typeof indexedRows }>();
     items.forEach((item) => {
-      const fullName = String(item.row.PTIT_Group || item.row.PTIT_Field_Name);
+      const fullName = groupNameOf(item.row);
       const name = annual ? withoutOperator(fullName) : fullName;
       const key = `${item.row.PTIT_Region}|${name}`;
       const group = groups.get(key) || { key, name, items: [] };
@@ -212,7 +218,7 @@ export function ProductionPeriodTable({
       const pushField = (item: (typeof indexedRows)[number], indent = "") =>
         pushRow(
           indent + item.row.PTIT_Field_Name,
-          annual ? operatorText([item]) : item.row.PTIT_Operator,
+          annual ? operatorText([item]) : operatorOfRow(item.row),
           item.row.PTIT_Concession,
           columns.map((c) => cellValue(item.index, c)),
         );
@@ -275,7 +281,7 @@ export function ProductionPeriodTable({
           {row.PTIT_Field_Name}
         </span>
         <span className="mt-0.5 block text-[11px] font-normal text-slate-500 dark:text-slate-400">
-          {[annual ? "" : row.PTIT_Operator, row.PTIT_Concession].filter(Boolean).join(" · ")}
+          {[annual ? "" : operatorOfRow(row), row.PTIT_Concession].filter(Boolean).join(" · ")}
         </span>
       </th>
       {annual && <td className="px-3 py-3 text-left text-xs">{operatorText([{ row, index }])}</td>}

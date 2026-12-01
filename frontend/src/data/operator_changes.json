@@ -1,0 +1,13 @@
+[
+  {
+    "effective": "2025-08-01",
+    "block": "E5",
+    "fields": "น้ำพอง",
+    "from": "ExxonMobil Exploration and Production Khorat Inc.",
+    "to": "MH Energy Thailand LLC",
+    "production": { "field": "น้ำพอง", "from": "ExxonMobil", "to": "MH Energy" },
+    "detail": "Horizon Oil (75%) และ Matahio Energy (25%) ซื้อกิจการบริษัทผู้ดำเนินการจาก ExxonMobil โดย Matahio ดูแลการดำเนินงานแหล่งน้ำพองในนามกลุ่มผู้ซื้อ ประกาศระบุว่าจะเปลี่ยนชื่อบริษัทเป็น MH Energy Thailand LLC หลังการซื้อเสร็จไม่นาน",
+    "sourceLabel": "ประกาศ Horizon Oil (ASX) 1 ส.ค. 2025",
+    "sourceUrl": "https://www.listcorp.com/asx/hzn/horizon-oil-limited/news/completion-of-thailand-acquisition-3221325.html"
+  }
+]

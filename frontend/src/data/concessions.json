@@ -1,0 +1,1344 @@
+{
+ "asOf": "2026-01-01",
+ "sourceUrl": "https://www.dmf.go.th/list/data/index/menu/593035/groupid/1",
+ "blocks": [
+  {
+   "id": "5|Thailand-Cambodia Overlapping Area",
+   "block": "5",
+   "contract": "1/2514",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1971-11-26",
+   "remark": "Thailand-Cambodia Overlapping Area",
+   "holders": [
+    {
+     "name": "Idemitsu Kosan Co., Ltd.",
+     "nameTh": "Idemitsu Kosan Co., Ltd.",
+     "share": 50.0,
+     "operator": false
+    },
+    {
+     "name": "Mitsui Energy Development Co., Ltd.",
+     "nameTh": "มิตซุย เอ็นเนอร์จี ดีเวลลอปเมนท์ คัมปะนี ลิมิเต็ด",
+     "share": 20.0,
+     "operator": false
+    },
+    {
+     "name": "Chevron Thailand Exploration and Production Ltd.",
+     "nameTh": "บริษัท เชฟรอนประเทศไทยสำรวจและผลิต จำกัด",
+     "share": 20.0,
+     "operator": false
+    },
+    {
+     "name": "Chevron Blocks 5 and 6, Ltd.",
+     "nameTh": "บริษัท Chevron Blocks 5 and 6, Ltd.",
+     "share": 10.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "6|Thailand-Cambodia Overlapping Area",
+   "block": "6",
+   "contract": "1/2514",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1971-11-26",
+   "remark": "Thailand-Cambodia Overlapping Area",
+   "holders": [
+    {
+     "name": "Idemitsu Kosan Co., Ltd.",
+     "nameTh": "Idemitsu Kosan Co., Ltd.",
+     "share": 50.0,
+     "operator": false
+    },
+    {
+     "name": "Mitsui Energy Development Co., Ltd.",
+     "nameTh": "มิตซุย เอ็นเนอร์จี ดีเวลลอปเมนท์ คัมปะนี ลิมิเต็ด",
+     "share": 20.0,
+     "operator": false
+    },
+    {
+     "name": "Chevron Thailand Exploration and Production Ltd.",
+     "nameTh": "บริษัท เชฟรอนประเทศไทยสำรวจและผลิต จำกัด",
+     "share": 20.0,
+     "operator": false
+    },
+    {
+     "name": "Chevron Blocks 5 and 6, Ltd.",
+     "nameTh": "บริษัท Chevron Blocks 5 and 6, Ltd.",
+     "share": 10.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "10|Thailand-Cambodia Overlapping Area",
+   "block": "10",
+   "contract": "1/2515/5",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1975-04-25",
+   "remark": "Thailand-Cambodia Overlapping Area",
+   "holders": [
+    {
+     "name": "Chevron Thailand Exploration and Production Ltd.",
+     "nameTh": "บริษัท เชฟรอนประเทศไทยสำรวจและผลิต จำกัด",
+     "share": 60.0,
+     "operator": true
+    },
+    {
+     "name": "Mitsui Energy Development Co., Ltd.",
+     "nameTh": "มิตซุย เอ็นเนอร์จี ดีเวลลอปเมนท์ คัมปะนี ลิมิเต็ด",
+     "share": 40.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "11|Thailand-Cambodia Overlapping Area",
+   "block": "11",
+   "contract": "1/2515/5",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1975-04-25",
+   "remark": "Thailand-Cambodia Overlapping Area",
+   "holders": [
+    {
+     "name": "Chevron Thailand Exploration and Production Ltd.",
+     "nameTh": "บริษัท เชฟรอนประเทศไทยสำรวจและผลิต จำกัด",
+     "share": 60.0,
+     "operator": true
+    },
+    {
+     "name": "Mitsui Energy Development Co., Ltd.",
+     "nameTh": "มิตซุย เอ็นเนอร์จี ดีเวลลอปเมนท์ คัมปะนี ลิมิเต็ด",
+     "share": 40.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "10A|",
+   "block": "10A",
+   "contract": "1/2515/5",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1997-12-17",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Chevron Thailand Exploration and Production Ltd.",
+     "nameTh": "บริษัท เชฟรอนประเทศไทยสำรวจและผลิต จำกัด",
+     "share": 60.0,
+     "operator": true
+    },
+    {
+     "name": "Mitsui Energy Development Co., Ltd.",
+     "nameTh": "มิตซุย เอ็นเนอร์จี ดีเวลลอปเมนท์ คัมปะนี ลิมิเต็ด",
+     "share": 40.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "11A|",
+   "block": "11A",
+   "contract": "1/2515/5",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1997-12-17",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Chevron Thailand Exploration and Production Ltd.",
+     "nameTh": "บริษัท เชฟรอนประเทศไทยสำรวจและผลิต จำกัด",
+     "share": 60.0,
+     "operator": true
+    },
+    {
+     "name": "Mitsui Energy Development Co., Ltd.",
+     "nameTh": "มิตซุย เอ็นเนอร์จี ดีเวลลอปเมนท์ คัมปะนี ลิมิเต็ด",
+     "share": 40.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "12A|Thailand-Cambodia Overlapping Area",
+   "block": "12A",
+   "contract": "2/2515/6",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1999-06-08",
+   "remark": "Thailand-Cambodia Overlapping Area",
+   "holders": [
+    {
+     "name": "Chevron Thailand Exploration and Production Ltd.",
+     "nameTh": "บริษัท เชฟรอนประเทศไทยสำรวจและผลิต จำกัด",
+     "share": 80.0,
+     "operator": true
+    },
+    {
+     "name": "Mitsui Energy Development Co., Ltd.",
+     "nameTh": "มิตซุย เอ็นเนอร์จี ดีเวลลอปเมนท์ คัมปะนี ลิมิเต็ด",
+     "share": 20.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "12B|Thailand-Cambodia Overlapping Area",
+   "block": "12B",
+   "contract": "2/2515/6",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1999-06-08",
+   "remark": "Thailand-Cambodia Overlapping Area",
+   "holders": [
+    {
+     "name": "Chevron Thailand Exploration and Production Ltd.",
+     "nameTh": "บริษัท เชฟรอนประเทศไทยสำรวจและผลิต จำกัด",
+     "share": 80.0,
+     "operator": true
+    },
+    {
+     "name": "Mitsui Energy Development Co., Ltd.",
+     "nameTh": "มิตซุย เอ็นเนอร์จี ดีเวลลอปเมนท์ คัมปะนี ลิมิเต็ด",
+     "share": 20.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "13|Thailand-Cambodia Overlapping Area",
+   "block": "13",
+   "contract": "2/2515/6",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1999-06-08",
+   "remark": "Thailand-Cambodia Overlapping Area",
+   "holders": [
+    {
+     "name": "Chevron Thailand Exploration and Production Ltd.",
+     "nameTh": "บริษัท เชฟรอนประเทศไทยสำรวจและผลิต จำกัด",
+     "share": 80.0,
+     "operator": true
+    },
+    {
+     "name": "Mitsui Energy Development Co., Ltd.",
+     "nameTh": "มิตซุย เอ็นเนอร์จี ดีเวลลอปเมนท์ คัมปะนี ลิมิเต็ด",
+     "share": 20.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "16A|",
+   "block": "16A",
+   "contract": "3/2515/7",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1998-06-01",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTT Exploration and Production Public Co., Ltd.",
+     "nameTh": "บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",
+     "share": 80.0,
+     "operator": true
+    },
+    {
+     "name": "Chevron Thailand Exploration and Production Ltd.",
+     "nameTh": "บริษัท เชฟรอนประเทศไทยสำรวจและผลิต จำกัด",
+     "share": 16.0,
+     "operator": false
+    },
+    {
+     "name": "Moeco Thailand Co., Ltd.",
+     "nameTh": "โมเอโกะ ไทยแลนด์ คัมปะนี ลิมิเต็ด",
+     "share": 4.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "7|Thailand-Cambodia Overlapping Area",
+   "block": "7",
+   "contract": "4/2515/8",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1976-02-24",
+   "remark": "Thailand-Cambodia Overlapping Area",
+   "holders": [
+    {
+     "name": "Shell Thailand E&P Inc.",
+     "nameTh": "Shell Thailand E&P Inc.",
+     "share": 50.0,
+     "operator": true
+    },
+    {
+     "name": "Chevron Overseas Petroleum (Thailand) Ltd.",
+     "nameTh": "บริษัท เชฟรอน โอเวอร์ซีส์ ปิโตรเลียม (ไทยแลนด์) ลิมิเต็ด",
+     "share": 33.33,
+     "operator": false
+    },
+    {
+     "name": "Petroleum Resources (Thailand) Pty., Ltd.",
+     "nameTh": "บริษัท ปิโตรเลียม รีซอสเซส (ไทยแลนด์) พีทีวาย ลิมิเต็ด",
+     "share": 16.67,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "8|Thailand-Cambodia Overlapping Area",
+   "block": "8",
+   "contract": "4/2515/8",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1976-02-24",
+   "remark": "Thailand-Cambodia Overlapping Area",
+   "holders": [
+    {
+     "name": "Shell Thailand E&P Inc.",
+     "nameTh": "Shell Thailand E&P Inc.",
+     "share": 50.0,
+     "operator": true
+    },
+    {
+     "name": "Chevron Overseas Petroleum (Thailand) Ltd.",
+     "nameTh": "บริษัท เชฟรอน โอเวอร์ซีส์ ปิโตรเลียม (ไทยแลนด์) ลิมิเต็ด",
+     "share": 33.33,
+     "operator": false
+    },
+    {
+     "name": "Petroleum Resources (Thailand) Pty., Ltd.",
+     "nameTh": "บริษัท ปิโตรเลียม รีซอสเซส (ไทยแลนด์) พีทีวาย ลิมิเต็ด",
+     "share": 16.67,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "9|Thailand-Cambodia Overlapping Area",
+   "block": "9",
+   "contract": "4/2515/8",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1976-02-24",
+   "remark": "Thailand-Cambodia Overlapping Area",
+   "holders": [
+    {
+     "name": "Shell Thailand E&P Inc.",
+     "nameTh": "Shell Thailand E&P Inc.",
+     "share": 50.0,
+     "operator": true
+    },
+    {
+     "name": "Chevron Overseas Petroleum (Thailand) Ltd.",
+     "nameTh": "บริษัท เชฟรอน โอเวอร์ซีส์ ปิโตรเลียม (ไทยแลนด์) ลิมิเต็ด",
+     "share": 33.33,
+     "operator": false
+    },
+    {
+     "name": "Petroleum Resources (Thailand) Pty., Ltd.",
+     "nameTh": "บริษัท ปิโตรเลียม รีซอสเซส (ไทยแลนด์) พีทีวาย ลิมิเต็ด",
+     "share": 16.67,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "9A|",
+   "block": "9A",
+   "contract": "4/2515/8",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "2003-07-17",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Orange Energy Limited",
+     "nameTh": "บริษัท ออเร้นจ์ เอ็นเนอร์ยี่ จำกัด",
+     "share": 46.34,
+     "operator": false
+    },
+    {
+     "name": "Chevron Offshore (Thailand) Ltd.",
+     "nameTh": "บริษัท เชฟรอน ออฟชอร์ (ประเทศไทย) จำกัด",
+     "share": 44.34,
+     "operator": true
+    },
+    {
+     "name": "Chevron Block B 8/32 (Thailand) Ltd.",
+     "nameTh": "บริษัท เชฟรอน บล๊อค บี 8 32 (ประเทศไทย) จำกัด",
+     "share": 7.32,
+     "operator": false
+    },
+    {
+     "name": "Palang Sophon Limited",
+     "nameTh": "บริษัท พลังโสภณ จำกัด",
+     "share": 2.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "14A|Thailand-Cambodia Overlapping Area",
+   "block": "14A",
+   "contract": "5/2515/9",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1998-06-01",
+   "remark": "Thailand-Cambodia Overlapping Area",
+   "holders": [
+    {
+     "name": "PTT Exploration and Production Public Co., Ltd.",
+     "nameTh": "บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",
+     "share": 80.0,
+     "operator": true
+    },
+    {
+     "name": "Chevron Thailand Exploration and Production Ltd.",
+     "nameTh": "บริษัท เชฟรอนประเทศไทยสำรวจและผลิต จำกัด",
+     "share": 16.0,
+     "operator": false
+    },
+    {
+     "name": "Moeco Thailand Co., Ltd.",
+     "nameTh": "โมเอโกะ ไทยแลนด์ คัมปะนี ลิมิเต็ด",
+     "share": 4.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "14A|",
+   "block": "14A",
+   "contract": "5/2515/9",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1998-06-01",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTT Exploration and Production Public Co., Ltd.",
+     "nameTh": "บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",
+     "share": 80.0,
+     "operator": true
+    },
+    {
+     "name": "Chevron Thailand Exploration and Production Ltd.",
+     "nameTh": "บริษัท เชฟรอนประเทศไทยสำรวจและผลิต จำกัด",
+     "share": 16.0,
+     "operator": false
+    },
+    {
+     "name": "Moeco Thailand Co., Ltd.",
+     "nameTh": "โมเอโกะ ไทยแลนด์ คัมปะนี ลิมิเต็ด",
+     "share": 4.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "15A|",
+   "block": "15A",
+   "contract": "5/2515/9",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1998-06-01",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTT Exploration and Production Public Co., Ltd.",
+     "nameTh": "บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",
+     "share": 80.0,
+     "operator": true
+    },
+    {
+     "name": "Chevron Thailand Exploration and Production Ltd.",
+     "nameTh": "บริษัท เชฟรอนประเทศไทยสำรวจและผลิต จำกัด",
+     "share": 16.0,
+     "operator": false
+    },
+    {
+     "name": "Moeco Thailand Co., Ltd.",
+     "nameTh": "โมเอโกะ ไทยแลนด์ คัมปะนี ลิมิเต็ด",
+     "share": 4.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "B12/27|",
+   "block": "B12/27",
+   "contract": "1/2529/33",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1986-01-15",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTT Exploration and Production Public Co., Ltd.",
+     "nameTh": "บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",
+     "share": 45.0,
+     "operator": false
+    },
+    {
+     "name": "Chevron Thailand Exploration and Production Ltd.",
+     "nameTh": "บริษัท เชฟรอนประเทศไทยสำรวจและผลิต จำกัด",
+     "share": 35.0,
+     "operator": true
+    },
+    {
+     "name": "PTTEP SP Limited",
+     "nameTh": "บริษัท พีทีทีอีพี เอสพี ลิมิเต็ด",
+     "share": 15.0,
+     "operator": false
+    },
+    {
+     "name": "Mitsui Energy Development Co., Ltd.",
+     "nameTh": "มิตซุย เอ็นเนอร์จี ดีเวลลอปเมนท์ คัมปะนี ลิมิเต็ด",
+     "share": 5.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "B5/27|",
+   "block": "B5/27",
+   "contract": "1/2532/35",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1989-08-09",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Valeura Energy Jasmine Ltd.",
+     "nameTh": "บริษัท แวลูร่า เอ็นเนอร์ยี่ จัสมิน จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "B8/32|Tantawan Production Area",
+   "block": "B8/32",
+   "contract": "1/2534/36",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1991-08-01",
+   "remark": "Tantawan Production Area",
+   "holders": [
+    {
+     "name": "Orange Energy Limited",
+     "nameTh": "บริษัท ออเร้นจ์ เอ็นเนอร์ยี่ จำกัด",
+     "share": 46.34,
+     "operator": false
+    },
+    {
+     "name": "Chevron Offshore (Thailand) Ltd.",
+     "nameTh": "บริษัท เชฟรอน ออฟชอร์ (ประเทศไทย) จำกัด",
+     "share": 44.34,
+     "operator": true
+    },
+    {
+     "name": "Chevron Block B 8/32 (Thailand) Ltd.",
+     "nameTh": "บริษัท เชฟรอน บล๊อค บี 8 32 (ประเทศไทย) จำกัด",
+     "share": 7.32,
+     "operator": false
+    },
+    {
+     "name": "Palang Sophon Limited",
+     "nameTh": "บริษัท พลังโสภณ จำกัด",
+     "share": 2.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "B8/32|Outside Tantawan Production Area",
+   "block": "B8/32",
+   "contract": "1/2534/36",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1991-08-01",
+   "remark": "Outside Tantawan Production Area",
+   "holders": [
+    {
+     "name": "Orange Energy Limited",
+     "nameTh": "บริษัท ออเร้นจ์ เอ็นเนอร์ยี่ จำกัด",
+     "share": 31.6667,
+     "operator": false
+    },
+    {
+     "name": "B8/32 Partners Ltd.",
+     "nameTh": "บริษัท บี8/32 พาร์ทเนอร์ จำกัด",
+     "share": 31.6667,
+     "operator": false
+    },
+    {
+     "name": "Chevron Offshore (Thailand) Ltd.",
+     "nameTh": "บริษัท เชฟรอน ออฟชอร์ (ประเทศไทย) จำกัด",
+     "share": 29.6667,
+     "operator": true
+    },
+    {
+     "name": "Chevron Block B 8/32 (Thailand) Ltd.",
+     "nameTh": "บริษัท เชฟรอน บล็อก บี 8 32 (ประเทศไทย) จำกัด",
+     "share": 5.0,
+     "operator": false
+    },
+    {
+     "name": "Palang Sophon Limited",
+     "nameTh": "บริษัท พลังโสภณ จำกัด",
+     "share": 2.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "B8/38|",
+   "block": "B8/38",
+   "contract": "3/2539/50",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "1996-10-24",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Medco Energi Thailand (Bualuang) Limited",
+     "nameTh": "เมดโค เอนเนอร์จี ไทยแลนด์ (บัวหลวง) ลิมิเต็ด",
+     "share": 60.0,
+     "operator": true
+    },
+    {
+     "name": "Medco Energi Thailand (E&P) Limited",
+     "nameTh": "เมดโค เอนเนอร์จี ไทยแลนด์ (อีแอนด์พี) ลิมิเต็ด",
+     "share": 40.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "G4/43|",
+   "block": "G4/43",
+   "contract": "4/2546/61",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "2003-07-17",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Chevron Offshore (Thailand) Ltd.",
+     "nameTh": "บริษัท เชฟรอน ออฟชอร์ (ประเทศไทย) จำกัด",
+     "share": 51.0,
+     "operator": true
+    },
+    {
+     "name": "PTTEP International Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. อินเตอร์เนชั่นแนล จำกัด",
+     "share": 21.375,
+     "operator": false
+    },
+    {
+     "name": "Siam MOECO Ltd.",
+     "nameTh": "บริษัท สยาม โมเอโกะ จำกัด",
+     "share": 21.25,
+     "operator": false
+    },
+    {
+     "name": "Palang Sophon Limited",
+     "nameTh": "บริษัท พลังโสภณ จำกัด",
+     "share": 6.375,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "G9/43|Thailand-Cambodia Overlapping Area",
+   "block": "G9/43",
+   "contract": "8/2546/65",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "2003-07-17",
+   "remark": "Thailand-Cambodia Overlapping Area",
+   "holders": [
+    {
+     "name": "PTTEP International Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. อินเตอร์เนชั่นแนล จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "G4/48|",
+   "block": "G4/48",
+   "contract": "1/2549/69",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "2006-03-15",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Chevron Pattani, Ltd.",
+     "nameTh": "บริษัท เชฟรอน ปัตตานี จำกัด",
+     "share": 71.25,
+     "operator": true
+    },
+    {
+     "name": "Siam MOECO Ltd.",
+     "nameTh": "บริษัท สยาม โมเอโกะ จำกัด",
+     "share": 23.75,
+     "operator": false
+    },
+    {
+     "name": "PTTEP International Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. อินเตอร์เนชั่นแนล จำกัด",
+     "share": 5.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "G12/48|",
+   "block": "G12/48",
+   "contract": "3/2549/71",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "2006-03-15",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTTEP International Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. อินเตอร์เนชั่นแนล จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "G1/48|",
+   "block": "G1/48",
+   "contract": "7/2549/75",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "2006-12-08",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Valeura Energy (Thailand) Ltd.",
+     "nameTh": "บริษัท แวลูร่า เอ็นเนอร์ยี่ (ประเทศไทย) จำกัด",
+     "share": 70.0,
+     "operator": false
+    },
+    {
+     "name": "Avenir Energy (Thailand) Pty Ltd.",
+     "nameTh": "อาเวเนียร์ เอ็นเนอร์จี (ประเทศไทย) พีทีวาย แอลทีดี",
+     "share": 30.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "unknown"
+  },
+  {
+   "id": "G10/48|",
+   "block": "G10/48",
+   "contract": "8/2549/76",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "2006-12-08",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Valeura Energy (Thailand) Ltd.",
+     "nameTh": "บริษัท แวลูร่า เอ็นเนอร์ยี่ (ประเทศไทย) จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "G6/48|",
+   "block": "G6/48",
+   "contract": "4/2550/80",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "2007-01-08",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Northern Gulf Petroleum Pte. Ltd.",
+     "nameTh": "นอร์ธเทิร์น กัลฟ์ ปิโตรเลียม พีทีอี แอลทีดี",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "G11/48|",
+   "block": "G11/48",
+   "contract": "5/2550/81",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "2007-02-13",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Valeura Energy (Thailand) Ltd.",
+     "nameTh": "บริษัท แวลูร่า เอ็นเนอร์ยี่ (ประเทศไทย) จำกัด",
+     "share": 90.0,
+     "operator": true
+    },
+    {
+     "name": "Palang Sophon Limited",
+     "nameTh": "บริษัท พลังโสภณ จำกัด",
+     "share": 10.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "G7/50|",
+   "block": "G7/50",
+   "contract": "11/2550/87",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "2007-12-19",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTTEP International Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. อินเตอร์เนชั่นแนล จำกัด",
+     "share": 60.0,
+     "operator": false
+    },
+    {
+     "name": "Chevron Pattani, Ltd.",
+     "nameTh": "บริษัท เชฟรอน ปัตตานี จำกัด",
+     "share": 35.0,
+     "operator": true
+    },
+    {
+     "name": "Siam MOECO Ltd.",
+     "nameTh": "บริษัท สยาม โมเอโกะ จำกัด",
+     "share": 5.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "G8/50|",
+   "block": "G8/50",
+   "contract": "12/2550/88",
+   "area": "Offshore",
+   "type": "Concession",
+   "issued": "2007-12-19",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTTEP International Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. อินเตอร์เนชั่นแนล จำกัด",
+     "share": 80.0,
+     "operator": true
+    },
+    {
+     "name": "Chevron Petroleum (Thailand), Ltd.",
+     "nameTh": "บริษัท เชฟรอน ปิโตรเลียม (ประเทศไทย) จำกัด",
+     "share": 16.0,
+     "operator": false
+    },
+    {
+     "name": "Siam MOECO Ltd.",
+     "nameTh": "บริษัท สยาม โมเอโกะ จำกัด",
+     "share": 4.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "G1/61|",
+   "block": "G1/61",
+   "contract": "1/2562/1",
+   "area": "Offshore",
+   "type": "PSC",
+   "issued": "2019-02-25",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTTEP Energy Development Co., Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. เอนเนอร์ยี่ ดีเวลลอปเมนท์ จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "G2/61|",
+   "block": "G2/61",
+   "contract": "2/2562/2",
+   "area": "Offshore",
+   "type": "PSC",
+   "issued": "2019-02-25",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTTEP Energy Development Co., Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. เอนเนอร์ยี่ ดีเวลลอปเมนท์ จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "G1/65|",
+   "block": "G1/65",
+   "contract": "1/2566/3",
+   "area": "Offshore",
+   "type": "PSC",
+   "issued": "2023-06-01",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTTEP Energy Development Co., Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. เอนเนอร์ยี่ ดีเวลลอปเมนท์ จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "G2/65|",
+   "block": "G2/65",
+   "contract": "2/2566/4",
+   "area": "Offshore",
+   "type": "PSC",
+   "issued": "2023-06-01",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Chevron Offshore (Thailand) Ltd.",
+     "nameTh": "บริษัท เชฟรอน ออฟชอร์ (ประเทศไทย) จำกัด",
+     "share": 70.0,
+     "operator": true
+    },
+    {
+     "name": "BCPR CO., LTD.",
+     "nameTh": "บริษัท บีซีพีอาร์ จำกัด",
+     "share": 30.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "G3/65|",
+   "block": "G3/65",
+   "contract": "3/2566/5",
+   "area": "Offshore",
+   "type": "PSC",
+   "issued": "2023-06-01",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTTEP Energy Development Co., Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. เอนเนอร์ยี่ ดีเวลลอปเมนท์ จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "S1|",
+   "block": "S1",
+   "contract": "1/2522/16",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "1979-03-15",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTTEP Siam,Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. สยาม จำกัด",
+     "share": 75.0,
+     "operator": true
+    },
+    {
+     "name": "PTT Exploration and Production Public Co., Ltd.",
+     "nameTh": "บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",
+     "share": 25.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "E5|Namphong Area",
+   "block": "E5",
+   "contract": "2/2522/17",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "1979-03-16",
+   "remark": "Namphong Area",
+   "holders": [
+    {
+     "name": "ExxonMobil Exploration and Production Khorat Inc.",
+     "nameTh": "บริษัท เอ็กซอนโมบิล เอ็กซ์โพลเรชั่น แอนด์ โพรดักชั่น โคราช อิงค์",
+     "share": 80.0,
+     "operator": true
+    },
+    {
+     "name": "PTT Exploration and Production Public Co., Ltd.",
+     "nameTh": "บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",
+     "share": 20.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "E5|Phu Horm Area",
+   "block": "E5",
+   "contract": "2/2522/17",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "1979-03-16",
+   "remark": "Phu Horm Area",
+   "holders": [
+    {
+     "name": "PTTEP SP Limited",
+     "nameTh": "บริษัท พีทีทีอีพี เอสพี ลิมิเต็ด",
+     "share": 35.0,
+     "operator": true
+    },
+    {
+     "name": "Apico LLC",
+     "nameTh": "อพิโก แอล แอล ซี",
+     "share": 35.0,
+     "operator": false
+    },
+    {
+     "name": "PTT Exploration and Production Public Co., Ltd.",
+     "nameTh": "บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",
+     "share": 20.0,
+     "operator": false
+    },
+    {
+     "name": "MH Energy Thailand LLC",
+     "nameTh": "เอ็มเอช เอเนอร์จี ไทยแลนด์ แอล แอล ซี",
+     "share": 10.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "EU1|",
+   "block": "EU1",
+   "contract": "1/2524/19",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "1981-06-03",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTTEP SP Limited",
+     "nameTh": "บริษัท พีทีทีอีพี เอสพี ลิมิเต็ด",
+     "share": 35.0,
+     "operator": true
+    },
+    {
+     "name": "Apico LLC",
+     "nameTh": "อพิโก แอล แอล ซี",
+     "share": 35.0,
+     "operator": false
+    },
+    {
+     "name": "PTTEP Siam,Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. สยาม จำกัด",
+     "share": 20.0,
+     "operator": false
+    },
+    {
+     "name": "MH Energy Thailand LLC",
+     "nameTh": "เอ็มเอช เอเนอร์จี ไทยแลนด์ แอล แอล ซี",
+     "share": 10.0,
+     "operator": false
+    }
+   ],
+   "operatorBasis": "marked"
+  },
+  {
+   "id": "SW1|",
+   "block": "SW1",
+   "contract": "1/2527/24",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "1984-07-24",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Eco Orient Energy (Thailand) Ltd.",
+     "nameTh": "อีโค่ โอเรียนท์ เอ็นเนอยี่ (ไทยแลนด์) ลิมิเต็ด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "PTTEP1|",
+   "block": "PTTEP1",
+   "contract": "2/2528/27",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "1985-02-05",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTTEP International Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. อินเตอร์เนชั่นแนล จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "L21/43|",
+   "block": "L21/43",
+   "contract": "1/2546/58",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "2003-07-17",
+   "remark": "",
+   "holders": [
+    {
+     "name": "CNPCHK (Thailand) Ltd.",
+     "nameTh": "บริษัท ซีเอ็นพีซีเอชเค (ไทยแลนด์) จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "L22/43|",
+   "block": "L22/43",
+   "contract": "2/2546/59",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "2003-07-17",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTTEP International Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. อินเตอร์เนชั่นแนล จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "L44/43|",
+   "block": "L44/43",
+   "contract": "3/2546/60",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "2003-07-17",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Eco Orient Resources (Thailand) Ltd.",
+     "nameTh": "บริษัท อีโค่ โอเรียนท์ รีซอสเซส (ประเทศไทย) จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "L33/43|",
+   "block": "L33/43",
+   "contract": "5/2546/62",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "2003-07-17",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Eco Orient Resources (Thailand) Ltd.",
+     "nameTh": "บริษัท อีโค่ โอเรียนท์ รีซอสเซส (ประเทศไทย) จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "L27/43|",
+   "block": "L27/43",
+   "contract": "9/2546/66",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "2003-09-25",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Apico (Khorat) Limited",
+     "nameTh": "บริษัท อพิโก้ (โคราช) จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "L10/43|",
+   "block": "L10/43",
+   "contract": "1/2547/67",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "2004-01-22",
+   "remark": "",
+   "holders": [
+    {
+     "name": "UAC Utilities Company Limited",
+     "nameTh": "บริษัท ยูเอซี ยูทิลิตีส์ จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "L11/43|",
+   "block": "L11/43",
+   "contract": "1/2547/67",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "2004-01-22",
+   "remark": "",
+   "holders": [
+    {
+     "name": "UAC Utilities Company Limited",
+     "nameTh": "บริษัท ยูเอซี ยูทิลิตีส์ จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "L53/43|",
+   "block": "L53/43",
+   "contract": "2/2547/68",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "2004-01-22",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTTEP International Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. อินเตอร์เนชั่นแนล จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "L54/43|",
+   "block": "L54/43",
+   "contract": "2/2547/68",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "2004-01-22",
+   "remark": "",
+   "holders": [
+    {
+     "name": "PTTEP International Ltd.",
+     "nameTh": "บริษัท ปตท.สผ. อินเตอร์เนชั่นแนล จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "L53/48|",
+   "block": "L53/48",
+   "contract": "1/2550/77",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "2007-01-08",
+   "remark": "",
+   "holders": [
+    {
+     "name": "Pan Orient Energy (Siam) Ltd.",
+     "nameTh": "แพน โอเรียนท์ เอ็นเนอยี่ (สยาม) ลิมิเต็ด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  },
+  {
+   "id": "L1/64|",
+   "block": "L1/64",
+   "contract": "1/2564/111",
+   "area": "Onshore",
+   "type": "Concession",
+   "issued": "2021-11-19",
+   "remark": "",
+   "holders": [
+    {
+     "name": "CNPCHK (Thailand) Ltd.",
+     "nameTh": "บริษัท ซีเอ็นพีซีเอชเค (ไทยแลนด์) จำกัด",
+     "share": 100.0,
+     "operator": true
+    }
+   ],
+   "operatorBasis": "sole"
+  }
+ ]
+}

@@ -9,6 +9,7 @@ import { SystemStatusView } from "@/components/SystemStatusView";
 import { FieldTrackerView } from "@/components/FieldTrackerView";
 import { MappingEditorView } from "@/components/MappingEditorView";
 import { AnalystStudioView } from "@/components/AnalystStudioView";
+import { ConcessionsView } from "@/components/ConcessionsView";
 
 // Import pre-aggregated JSON datasets
 import prodDataRaw from "../../public/data/production_master.json";
@@ -26,6 +27,7 @@ import {
 } from "@/types/hydrocarbon";
 import { YearsIndex, useYearRecords, yearsFromIndex } from "@/lib/year-data";
 import { toCalendarDayRates } from "@/lib/producing-days";
+import { applyOperatorChanges } from "@/lib/operator-changes";
 
 const prodBase = prodDataRaw as unknown as ProductionMasterData;
 const salesBase = salesDataRaw as unknown as SalesMasterData;
@@ -51,7 +53,11 @@ export default function Home() {
   const prodYears = useYearRecords<ProductionRecord>("production", prodBase.flat_records);
   const saleYears = useYearRecords<SalesRecord>("sales", salesBase.flat_records);
   // Every production view reads these: partial-month rows are weighted by their producing days
-  const prodRecords = useMemo(() => toCalendarDayRates(prodYears.records), [prodYears.records]);
+  // Past months also carry the operator of that time (see operator_changes.json)
+  const prodRecords = useMemo(
+    () => applyOperatorChanges(toCalendarDayRates(prodYears.records)),
+    [prodYears.records],
+  );
   const prodData = useMemo(
     () => ({ ...prodBase, flat_records: prodRecords }),
     [prodRecords],
@@ -127,6 +133,9 @@ export default function Home() {
 
         {/* Official field mapping editor (admins, commits to GitHub) */}
         {activeTab === "mapping" && <MappingEditorView rows={fieldGroups.rows} />}
+
+        {/* Concession holders and operators (DMF rights-holder list) */}
+        {activeTab === "concessions" && <ConcessionsView records={prodBase.flat_records} />}
 
         {/* Tab 2: Sales & Royalty Intelligence */}
         {activeTab === "sales" && (

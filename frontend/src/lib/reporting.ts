@@ -97,6 +97,7 @@ export function productionMatricesForYear(
           PTIT_Operator: "",
           PTIT_Group: record.PTIT_Operator_Field?.trim() || fieldName,
           PTIT_Operator_By_Month: {} as Record<number, string[]>,
+          PTIT_Group_By_Month: {} as Record<number, string>,
           PTIT_Order: Number(record.PTIT_Order) || 99,
         };
         groups.set(key, row);
@@ -110,6 +111,8 @@ export function productionMatricesForYear(
         row.PTIT_Concession = concession;
         row.PTIT_Group = record.PTIT_Operator_Field?.trim() || fieldName;
       }
+
+      row.PTIT_Group_By_Month[month] = record.PTIT_Operator_Field?.trim() || fieldName;
 
       const operator = record.ผู้ดำเนินการ?.trim();
       if (operator) (row.PTIT_Operator_By_Month[month] ||= []).push(operator);
