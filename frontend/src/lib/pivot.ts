@@ -1,6 +1,6 @@
 import { ProductionRecord } from "@/types/hydrocarbon";
 import { daysInMonth } from "@/lib/reporting";
-import { withoutOperator } from "@/lib/operator-history";
+import { monthLabel, withoutOperator } from "@/lib/operator-history";
 
 export type PivotDimension =
   | "ptit"
@@ -13,10 +13,19 @@ export type PivotDimension =
 
 export type PivotValueMode = "rate" | "volume";
 
+export interface PivotPeriod {
+  /** Month number in a monthly pivot, Buddhist year in an annual one */
+  key: number;
+  label: string;
+  /** Days covered by the data, used to turn a daily rate into a volume */
+  days: number;
+  monthCount: number;
+}
+
 export interface PivotRow {
   key: string;
   label: string;
-  /** Sum of calendar-day rates per month number */
+  /** Average daily rate per period key (a month number, or a year) */
   rates: Record<number, number>;
   /** Fields inside a PTIT group; filled only when the group holds more than one */
   children: PivotRow[];
@@ -41,9 +50,33 @@ export function sumPivotRows(rows: PivotRow[]): PivotRow {
 }
 
 /** Records must already hold calendar-day rates (see producing-days.ts). */
-export function buildPivot(records: ProductionRecord[], dimension: PivotDimension, metric: string) {
-  const months = Array.from(new Set(records.map((r) => Number(r.ลำดับเดือน)))).sort((a, b) => a - b);
+export function buildPivot(
+  records: ProductionRecord[],
+  dimension: PivotDimension,
+  metric: string,
+  by: "month" | "year" = "month",
+) {
   const yearBE = Number(records[0]?.ปี) || 0;
+  const monthsOf = new Map<number, Set<number>>();
+  records.forEach((r) => {
+    const year = Number(r.ปี);
+    if (!monthsOf.has(year)) monthsOf.set(year, new Set());
+    monthsOf.get(year)!.add(Number(r.ลำดับเดือน));
+  });
+  const daysOf = (year: number) =>
+    Array.from(monthsOf.get(year) || []).reduce((sum, m) => sum + daysInMonth(m, year), 0);
+  const periods: PivotPeriod[] =
+    by === "year"
+      ? Array.from(monthsOf.keys())
+          .sort((a, b) => a - b)
+          .map((year) => {
+            const monthCount = monthsOf.get(year)!.size;
+            return { key: year, label: `${year}${monthCount < 12 ? "*" : ""}`, days: daysOf(year), monthCount };
+          })
+      : Array.from(monthsOf.get(yearBE) || [])
+          .sort((a, b) => a - b)
+          .map((m) => ({ key: m, label: monthLabel(m), days: daysInMonth(m, yearBE), monthCount: 1 }));
+  const yearDays = new Map(Array.from(monthsOf.keys(), (year) => [year, daysOf(year)] as const));
   const groups = new Map<string, Omit<PivotRow, "fields"> & { fields: Map<string, PivotRow> }>();
 
   records.forEach((record) => {
@@ -59,15 +92,19 @@ export function buildPivot(records: ProductionRecord[], dimension: PivotDimensio
       groups.set(label, group);
     }
     const month = Number(record.ลำดับเดือน);
-    const rate = Number(raw[metric]) || 0;
-    addRate(group, month, rate);
+    const year = Number(record.ปี);
+    const monthRate = Number(raw[metric]) || 0;
+    // Annual cells hold the year's day-weighted average daily rate
+    const key = by === "year" ? year : month;
+    const rate = by === "year" ? (monthRate * daysInMonth(month, year)) / (yearDays.get(year) || 1) : monthRate;
+    addRate(group, key, rate);
     if (dimension === "ptit") {
       let child = group.fields.get(field);
       if (!child) {
         child = emptyRow(`${label}|${field}`, field);
         group.fields.set(field, child);
       }
-      addRate(child, month, rate);
+      addRate(child, key, rate);
     }
   });
 
@@ -76,7 +113,7 @@ export function buildPivot(records: ProductionRecord[], dimension: PivotDimensio
     fields: Array.from(fields.values()),
     children: fields.size > 1 ? Array.from(fields.values()) : [],
   }));
-  return { rows, months, yearBE };
+  return { rows, periods, yearBE };
 }
 
 /** Rates of one pivot indexed by group key and field key. */
@@ -137,16 +174,15 @@ export function filterPivot(rows: PivotRow[], query: string): PivotRow[] {
   });
 }
 
-export function pivotMath(months: number[], yearBE: number, metric: string) {
+export function pivotMath(periods: PivotPeriod[], metric: string) {
   const divisor = metric.startsWith("ก๊าซธรรมชาติ (") ? 1000 : 1_000_000;
-  const totalDays = months.reduce((sum, m) => sum + daysInMonth(m, yearBE), 0);
-  const volume = (row: PivotRow) =>
-    months.reduce((sum, m) => sum + (row.rates[m] || 0) * daysInMonth(m, yearBE), 0);
+  const totalDays = periods.reduce((sum, p) => sum + p.days, 0);
+  const volume = (row: PivotRow) => periods.reduce((sum, p) => sum + (row.rates[p.key] || 0) * p.days, 0);
   return {
-    /** Day-weighted average rate over the shown months */
+    /** Day-weighted average rate over the shown periods */
     average: (row: PivotRow) => (totalDays ? volume(row) / totalDays : 0),
     cumulative: (row: PivotRow) => volume(row) / divisor,
-    monthVolume: (row: PivotRow, m: number) => ((row.rates[m] || 0) * daysInMonth(m, yearBE)) / divisor,
+    periodVolume: (row: PivotRow, p: PivotPeriod) => ((row.rates[p.key] || 0) * p.days) / divisor,
     volume,
   };
 }

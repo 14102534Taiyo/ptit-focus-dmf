@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUp, Download, Minus, Plus, Search, Sliders } from "luci
 import { ProductionRecord } from "@/types/hydrocarbon";
 import { formatNumber } from "@/lib/utils";
 import { monthLabel } from "@/lib/operator-history";
+import { ReportingPeriod, THAI_MONTHS, daysInMonth } from "@/lib/reporting";
 import {
   PivotDimension,
   PivotRow,
@@ -22,8 +23,11 @@ import { ChartSeries, MAX_SERIES, PivotChart } from "@/components/PivotChart";
 import * as XLSX from "xlsx";
 
 interface DynamicPivotStudioProps {
-  records: ProductionRecord[];
-  /** Every loaded record, for comparisons with the previous month or year */
+  /** "monthly": January to the selected month. "annual": one column per year */
+  period: ReportingPeriod;
+  yearBE: number;
+  selectedMonth: string;
+  /** Every loaded record */
   allRecords: ProductionRecord[];
   availableYears: number[];
   ensureYears?: (years: number[]) => void;
@@ -58,7 +62,8 @@ interface PivotColumn {
   precision: number;
   tone?: "avg" | "cum";
   unit: string;
-  month?: number;
+  /** Set on period columns (a month or a year) */
+  period?: number;
   /** A signed percentage change */
   change?: boolean;
 }
@@ -68,12 +73,21 @@ type Sort = { id: string; descending: boolean };
 const selectClass =
   "min-h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200";
 
-export function DynamicPivotStudio({ records, allRecords, availableYears, ensureYears }: DynamicPivotStudioProps) {
+export function DynamicPivotStudio({
+  period,
+  yearBE,
+  selectedMonth,
+  allRecords,
+  availableYears,
+  ensureYears,
+}: DynamicPivotStudioProps) {
+  const annual = period === "annual";
+  const [range, setRange] = useState<10 | 0>(10); // years shown in the annual view; 0 = every year
   const [dimension, setDimension] = useState<PivotDimension>("ptit");
   const [metricKey, setMetricKey] = useState(METRIC_OPTIONS[0].key);
   const [mode, setMode] = useState<PivotValueMode>("rate");
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<Sort>({ id: "main", descending: true });
+  const [sort, setSort] = useState<Sort>({ id: "auto", descending: true });
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [topN, setTopN] = useState(0); // 0 = every row
   const [showMoM, setShowMoM] = useState(false);
@@ -85,41 +99,79 @@ export function DynamicPivotStudio({ records, allRecords, availableYears, ensure
 
   const metric = METRIC_OPTIONS.find((m) => m.key === metricKey) || METRIC_OPTIONS[0];
   const dimensionLabel = DIMENSION_OPTIONS.find((d) => d.key === dimension)?.label || "";
-  const modeLabel = MODE_OPTIONS.find((m) => m.key === mode)?.label || "";
+  const modeText = (key: PivotValueMode) =>
+    key === "volume" && annual ? "ปริมาณรายปี" : MODE_OPTIONS.find((m) => m.key === key)?.label || "";
+  const modeLabel = modeText(mode);
+  const step = annual ? "ปี" : "เดือน";
   const unit = mode === "rate" ? metric.rate : metric.volume;
 
-  const pivot = useMemo(() => buildPivot(records, dimension, metricKey), [records, dimension, metricKey]);
-  const { months, yearBE } = pivot;
-  const math = pivotMath(months, yearBE, metricKey);
+  const previousYear = yearBE - 1;
+  const hasPreviousYear = availableYears.includes(previousYear);
+  // Annual columns end at the selected year
+  const upToSelected = availableYears.filter((y) => y <= yearBE).sort((a, b) => a - b);
+  const rangeYears = range ? upToSelected.slice(-range) : upToSelected;
+  const compareActive = compareYear && !annual;
+  const needsHistory = showMoM || compareActive;
+  const wanted = annual
+    ? [...(showMoM && rangeYears.length && availableYears.includes(rangeYears[0] - 1) ? [rangeYears[0] - 1] : []), ...rangeYears]
+    : needsHistory && hasPreviousYear
+      ? [previousYear]
+      : [];
+  const wantedKey = wanted.join(",");
+  useEffect(() => {
+    if (wantedKey) ensureYears?.(wantedKey.split(",").map(Number));
+  }, [wantedKey, ensureYears]);
+
+  const selectedYearRecords = useMemo(
+    () => allRecords.filter((r) => Number(r.ปี) === yearBE),
+    [allRecords, yearBE],
+  );
+  const monthNumber = THAI_MONTHS.indexOf(selectedMonth) + 1;
+  const rangeKey = rangeYears.join(",");
+  const shownRecords = useMemo(() => {
+    if (!annual) return selectedYearRecords.filter((r) => Number(r.ลำดับเดือน) <= monthNumber);
+    const years = new Set(rangeKey.split(",").map(Number));
+    const inRange = allRecords.filter((r) => years.has(Number(r.ปี)));
+    // Older years follow the selected year's PTIT groups so one field stays on one row
+    return dimension === "ptit" ? alignPtitGroups(inRange, selectedYearRecords) : inRange;
+  }, [annual, allRecords, selectedYearRecords, monthNumber, rangeKey, dimension]);
+
+  const pivot = useMemo(
+    () => buildPivot(shownRecords, dimension, metricKey, annual ? "year" : "month"),
+    [shownRecords, dimension, metricKey, annual],
+  );
+  const { periods } = pivot;
+  const math = pivotMath(periods, metricKey);
   const country = sumPivotRows(pivot.rows);
+  const loadingYears = annual ? rangeYears.length - periods.length : 0;
+  const partial = annual ? periods.filter((p) => p.monthCount < 12) : [];
 
   const ratePrecision = metric.rate === "MMSCFD" ? 2 : 0;
   const percent = (part: number, whole: number) => (whole ? (part / whole) * 100 : 0);
 
-  // Same grouping over the whole current and previous year, for comparisons
-  const previousYear = yearBE - 1;
-  const hasPreviousYear = availableYears.includes(previousYear);
-  const needsHistory = showMoM || compareYear;
-  useEffect(() => {
-    if (needsHistory && hasPreviousYear) ensureYears?.([previousYear]);
-  }, [needsHistory, hasPreviousYear, previousYear, ensureYears]);
+  // The same grouping over whole years, for comparisons
   const history = useMemo(() => {
-    const current = allRecords.filter((r) => Number(r.ปี) === yearBE);
-    const before = allRecords.filter((r) => Number(r.ปี) === yearBE - 1);
-    const of = (list: ProductionRecord[]) => {
-      const rows = buildPivot(list, dimension, metricKey).rows;
+    const of = (list: ProductionRecord[], by: "month" | "year" = "month") => {
+      const rows = buildPivot(list, dimension, metricKey, by).rows;
       return { index: indexPivot(rows), all: sumPivotRows(rows).rates };
     };
+    const align = (list: ProductionRecord[]) =>
+      dimension === "ptit" ? alignPtitGroups(list, selectedYearRecords) : list;
     return {
-      current: of(current),
-      previous: of(dimension === "ptit" ? alignPtitGroups(before, current) : before),
+      current: of(selectedYearRecords),
+      previous: of(align(allRecords.filter((r) => Number(r.ปี) === yearBE - 1))),
+      annual: of(annual ? align(allRecords) : [], "year"),
     };
-  }, [allRecords, dimension, metricKey, yearBE]);
+  }, [allRecords, selectedYearRecords, dimension, metricKey, yearBE, annual]);
   const previousLoaded = history.previous.index.size > 0;
-  const previousMath = pivotMath(months, previousYear, metricKey);
+  // The same months of the previous year
+  const previousMath = pivotMath(
+    annual ? [] : periods.map((p) => ({ ...p, days: daysInMonth(p.key, previousYear) })),
+    metricKey,
+  );
 
-  /** A row's rates in the current or previous year's full data. */
-  const ratesIn = (row: PivotRow, side: "current" | "previous"): Record<number, number> | undefined => {
+  /** A row's rates in the full data of the selected year, the year before, or every year. */
+  const ratesIn = (row: PivotRow, side: "current" | "previous" | "annual"): Record<number, number> | undefined => {
     const { index, all } = history[side];
     if (!index.size) return undefined;
     // Unfiltered totals cover the whole country, including groups that no longer produce
@@ -142,48 +194,51 @@ export function DynamicPivotStudio({ records, allRecords, availableYears, ensure
     const before = previousAverage(row);
     return before > 0 ? ((math.average(row) - before) / before) * 100 : NaN;
   };
-  /** Change of the daily rate against the month before (December of the previous year for January). */
-  const monthChange = (row: PivotRow, month: number) => {
-    const rates = ratesIn(row, month > 1 ? "current" : "previous");
-    const before = rates?.[month > 1 ? month - 1 : 12] || 0;
-    return before > 0 ? (((row.rates[month] || 0) - before) / before) * 100 : NaN;
+  /** Change of the daily rate against the year before, or the month before (December for January). */
+  const periodChange = (row: PivotRow, key: number) => {
+    const rates = ratesIn(row, annual ? "annual" : key > 1 ? "current" : "previous");
+    const before = rates?.[annual || key > 1 ? key - 1 : 12] || 0;
+    return before > 0 ? (((row.rates[key] || 0) - before) / before) * 100 : NaN;
   };
 
   const columns: PivotColumn[] = [
-    ...months.map((m) => ({
-      id: `m${m}`,
-      label: monthLabel(m),
+    ...periods.map((p) => ({
+      id: `p${p.key}`,
+      label: p.label,
       unit,
-      month: m,
-      precision: mode === "rate" ? ratePrecision : 3,
-      value: (row: PivotRow) => (mode === "rate" ? row.rates[m] || 0 : math.monthVolume(row, m)),
+      period: p.key,
+      precision: mode === "rate" ? ratePrecision : annual ? 2 : 3,
+      value: (row: PivotRow) => (mode === "rate" ? row.rates[p.key] || 0 : math.periodVolume(row, p)),
     })),
     { id: mode === "rate" ? "main" : "avg", label: "เฉลี่ย/วัน", unit: metric.rate, precision: ratePrecision, tone: "avg" as const, value: math.average },
     { id: mode === "volume" ? "main" : "cum", label: "สะสม", unit: metric.volume, precision: 2, tone: "cum" as const, value: math.cumulative },
-    ...(compareYear
+    ...(compareActive
       ? [
           { id: "prev", label: `เฉลี่ย/วัน ปี ${previousYear}`, unit: metric.rate, precision: ratePrecision, value: previousAverage },
           { id: "yoy", label: "เปลี่ยนจากปีก่อน", unit: "%", precision: 1, change: true, value: yearChange },
         ]
       : []),
-    // Share of the whole country over the shown months, even when rows are filtered
+    // Share of the whole country over the shown periods, even when rows are filtered
     { id: "share", label: "สัดส่วน", unit: "%", precision: 1, value: (row: PivotRow) => percent(math.volume(row), math.volume(country)) },
   ];
 
+  // Until a header is clicked: the latest year in the annual view, the average in the monthly view
+  const preferred = sort.id === "auto" ? (annual ? `p${yearBE}` : "main") : sort.id;
+  const sortId = preferred === "name" || columns.some((c) => c.id === preferred) ? preferred : "main";
   const sortRows = (rows: PivotRow[]) => {
-    const column = columns.find((c) => c.id === sort.id) || columns.find((c) => c.id === "main")!;
+    const column = columns.find((c) => c.id === sortId) || columns.find((c) => c.id === "main")!;
     return [...rows].sort((a, b) => {
       // Rows without a comparison value sort below every number
       const rank = (row: PivotRow) => {
         const value = column.value(row);
         return Number.isFinite(value) ? value : -Number.MAX_VALUE;
       };
-      const order = sort.id === "name" ? a.label.localeCompare(b.label, "th") : rank(a) - rank(b);
+      const order = sortId === "name" ? a.label.localeCompare(b.label, "th") : rank(a) - rank(b);
       return sort.descending ? -order : order;
     });
   };
   const matched = filterPivot(pivot.rows, query);
-  // Top N by volume over the shown months; everything else folds into one row
+  // Top N by volume over the shown periods; everything else folds into one row
   const byVolume = [...matched].sort((a, b) => math.volume(b) - math.volume(a));
   const folded = topN > 0 && byVolume.length > topN ? byVolume.slice(topN) : [];
   const rows = [
@@ -203,7 +258,7 @@ export function DynamicPivotStudio({ records, allRecords, availableYears, ensure
       return next;
     });
   const sortBy = (id: string) =>
-    setSort((current) => ({ id, descending: current.id === id ? !current.descending : id !== "name" }));
+    setSort((current) => ({ id, descending: sortId === id ? !current.descending : id !== "name" }));
 
   // Rounded to 6 places so binary float drift does not change the displayed digit
   const clean = (value: number) => Math.round(value * 1e6) / 1e6;
@@ -220,17 +275,20 @@ export function DynamicPivotStudio({ records, allRecords, availableYears, ensure
       </span>
     );
   };
-  /** Blue wash relative to the row's own lowest and highest month. */
+  /** Blue wash relative to the row's own lowest and highest period. */
   const heat = (row: PivotRow, column: PivotColumn): React.CSSProperties | undefined => {
-    if (!heatmap || !column.month || months.length < 2) return undefined;
-    const values = columns.filter((c) => c.month).map((c) => c.value(row));
+    if (!heatmap || !column.period || periods.length < 2) return undefined;
+    const values = columns.filter((c) => c.period).map((c) => c.value(row));
     const low = Math.min(...values);
     const high = Math.max(...values);
     if (high <= 0) return undefined;
     const level = high > low ? (column.value(row) - low) / (high - low) : 0.5;
     return { backgroundColor: `rgba(37, 125, 224, ${(0.05 + level * 0.4).toFixed(3)})` };
   };
-  const period = months.length > 1 ? `${monthLabel(months[0])}–${monthLabel(months[months.length - 1])}` : monthLabel(months[0]);
+  const first = periods[0];
+  const last = periods[periods.length - 1];
+  const span = !first ? "" : first.key === last.key ? first.label : `${first.label}–${last.label}`;
+  const spanText = annual ? `ปี ${span}` : `${span} ${yearBE}`;
 
   const handleExport = () => {
     // The workbook carries every column, plus month-on-month change columns when shown
@@ -238,20 +296,20 @@ export function DynamicPivotStudio({ records, allRecords, availableYears, ensure
       label,
       ...columns.flatMap((c) => {
         const value = Number.isFinite(c.value(row)) ? clean(c.value(row)) : "-";
-        if (!showMoM || !c.month) return [value];
-        const change = monthChange(row, c.month);
+        if (!showMoM || !c.period) return [value];
+        const change = periodChange(row, c.period);
         return [value, Number.isFinite(change) ? Math.round(change * 10) / 10 : "-"];
       }),
     ];
     const sheet: (string | number)[][] = [
       [`PTIT PIVOT · ${metric.label} · ${modeLabel} (${unit})`],
-      [`จัดกลุ่มตาม ${dimensionLabel} · ${period} ${yearBE}`],
+      [`จัดกลุ่มตาม ${dimensionLabel} · ${spanText}`],
       [],
       [
         dimensionLabel,
         ...columns.flatMap((c) => {
           const header = `${c.label} (${c.unit})`;
-          return showMoM && c.month ? [header, `${c.label} เปลี่ยนจากเดือนก่อน (%)`] : [header];
+          return showMoM && c.period ? [header, `${c.label} เปลี่ยนจาก${step}ก่อน (%)`] : [header];
         }),
       ],
     ];
@@ -262,7 +320,7 @@ export function DynamicPivotStudio({ records, allRecords, availableYears, ensure
     sheet.push(line("ยอดรวม", total));
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(sheet), "Pivot_Summary");
-    XLSX.writeFile(workbook, `PTIT_Pivot_${dimension}_${mode}_${yearBE}.xlsx`);
+    XLSX.writeFile(workbook, `PTIT_Pivot_${dimension}_${mode}_${annual ? "annual" : "monthly"}_${yearBE}.xlsx`);
   };
 
   const toneClass = (column: PivotColumn) =>
@@ -280,7 +338,7 @@ export function DynamicPivotStudio({ records, allRecords, availableYears, ensure
   const series: ChartSeries[] = slots.flatMap((key, slot) => {
     const row = key ? candidates.find((c) => c.key === key) : undefined;
     if (!row) return [];
-    return [{ key: row.key, label: row.label, slot, values: columns.filter((c) => c.month).map((c) => c.value(row)) }];
+    return [{ key: row.key, label: row.label, slot, values: columns.filter((c) => c.period).map((c) => c.value(row)) }];
   });
   const togglePick = (key: string) => {
     const next = [...slots];
@@ -310,7 +368,7 @@ export function DynamicPivotStudio({ records, allRecords, availableYears, ensure
   };
 
   const sortHeader = (id: string, label: React.ReactNode, className: string, align: "left" | "right") => {
-    const active = sort.id === id;
+    const active = sortId === id;
     const Arrow = sort.descending ? ArrowDown : ArrowUp;
     return (
       <th key={id} scope="col" aria-sort={active ? (sort.descending ? "descending" : "ascending") : undefined} className={className}>
@@ -335,7 +393,7 @@ export function DynamicPivotStudio({ records, allRecords, availableYears, ensure
         className={`px-2.5 py-2.5 text-right tabular-nums ${toneClass(column)}`}
       >
         {column.change ? showChange(column.value(row)) : show(column.value(row), column.precision)}
-        {showMoM && column.month && <span className="mt-0.5 block text-[10px]">{showChange(monthChange(row, column.month))}</span>}
+        {showMoM && column.period && <span className="mt-0.5 block text-[10px]">{showChange(periodChange(row, column.period))}</span>}
       </td>
     ));
 
@@ -347,7 +405,7 @@ export function DynamicPivotStudio({ records, allRecords, availableYears, ensure
           Dynamic Pivot Studio (วิเคราะห์และจัดกลุ่มข้อมูลตามมิติ)
         </h2>
         <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-          {metric.label} · {modeLabel} ({unit}) · {period} {yearBE}
+          {metric.label} · {modeLabel} ({unit}) · {spanText}
         </p>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -386,7 +444,7 @@ export function DynamicPivotStudio({ records, allRecords, availableYears, ensure
                   mode === option.key ? "bg-sky-700 text-white shadow-sm" : "text-slate-600 hover:text-slate-900 dark:text-slate-300"
                 }`}
               >
-                {option.label}
+                {modeText(option.key)}
               </button>
             ))}
           </div>
@@ -431,10 +489,26 @@ export function DynamicPivotStudio({ records, allRecords, availableYears, ensure
             <option value={10}>Top 10 + อื่น ๆ</option>
           </select>
         </label>
+        {annual && (
+          <div role="group" aria-label="ช่วงปีใน Pivot" className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-700 dark:bg-slate-900">
+            {([[10, "10 ปี"], [0, "ทุกปี"]] as const).map(([value, text]) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={range === value}
+                onClick={() => setRange(value)}
+                className={`min-h-9 rounded-lg px-3 text-sm font-semibold ${range === value ? "bg-sky-700 text-white shadow-sm" : "text-slate-600 dark:text-slate-300"}`}
+              >
+                {text}
+              </button>
+            ))}
+          </div>
+        )}
         {[
-          { label: "เปลี่ยนจากเดือนก่อน", checked: showMoM, set: setShowMoM, disabled: false },
-          { label: "ระบายสีตามค่า", checked: heatmap, set: setHeatmap, disabled: months.length < 2 },
-          { label: "เทียบปีก่อน", checked: compareYear, set: setCompareYear, disabled: !hasPreviousYear },
+          { label: `เปลี่ยนจาก${step}ก่อน`, checked: showMoM, set: setShowMoM, disabled: false },
+          { label: "ระบายสีตามค่า", checked: heatmap, set: setHeatmap, disabled: periods.length < 2 },
+          // The annual columns already compare years
+          ...(annual ? [] : [{ label: "เทียบปีก่อน", checked: compareYear, set: setCompareYear, disabled: !hasPreviousYear }]),
           { label: "แสดงกราฟ", checked: showChart, set: setShowChart, disabled: false },
         ].map((option) => (
           <label key={option.label} className={`flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200 ${option.disabled ? "opacity-50" : ""}`}>
@@ -446,10 +520,10 @@ export function DynamicPivotStudio({ records, allRecords, availableYears, ensure
 
       {showChart && series.length > 0 && (
         <PivotChart
-          title={`${metric.label} · ${modeLabel} · ${period} ${yearBE}`}
+          title={`${metric.label} · ${modeLabel} · ${spanText}`}
           unit={unit}
-          precision={mode === "rate" ? ratePrecision : 3}
-          labels={months.map(monthLabel)}
+          precision={mode === "rate" ? ratePrecision : annual ? 2 : 3}
+          labels={periods.map((p) => p.label)}
           series={series}
         />
       )}
@@ -458,12 +532,15 @@ export function DynamicPivotStudio({ records, allRecords, availableYears, ensure
       )}
 
       <div className="mt-4 rounded-xl bg-slate-100 px-3 py-2 text-xs text-slate-600 dark:bg-slate-900 dark:text-slate-300" role="status">
-        <strong>หน่วย:</strong> คอลัมน์เดือน = {unit}
-        {mode === "volume" && " (ปริมาณของเดือนนั้น)"} · เฉลี่ย/วัน = {metric.rate} · สะสม = {metric.volume} · สัดส่วน = % ของทั้งประเทศ
-        {showMoM && " · ▲▼ = % เปลี่ยนจากเดือนก่อน คิดจากอัตราต่อวัน"}
-        {heatmap && months.length > 1 && " · สีเข้ม = เดือนที่ค่าสูงในแถวเดียวกัน"}
-        {compareYear && ` · เทียบปีก่อนใช้เดือนเดียวกันของปี ${previousYear}`}
-        {needsHistory && hasPreviousYear && !previousLoaded && ` · กำลังโหลดข้อมูลปี ${previousYear}…`}
+        <strong>หน่วย:</strong> คอลัมน์{step} = {unit}
+        {mode === "volume" && ` (ปริมาณของ${step}นั้น)`} · เฉลี่ย/วัน = {metric.rate} · สะสม = {metric.volume}
+        {annual ? " (รวมทุกปีที่แสดง)" : ""} · สัดส่วน = % ของทั้งประเทศ
+        {partial.map((p) => ` · * ปี ${p.key} มีข้อมูล ${p.monthCount} เดือน`)}
+        {showMoM && ` · ▲▼ = % เปลี่ยนจาก${step}ก่อน คิดจากอัตราต่อวัน`}
+        {heatmap && periods.length > 1 && ` · สีเข้ม = ${step}ที่ค่าสูงในแถวเดียวกัน`}
+        {compareActive && ` · เทียบปีก่อนใช้เดือนเดียวกันของปี ${previousYear}`}
+        {!annual && needsHistory && hasPreviousYear && !previousLoaded && ` · กำลังโหลดข้อมูลปี ${previousYear}…`}
+        {loadingYears > 0 && ` · ยังโหลดข้อมูลไม่ครบ ${loadingYears} ปี`}
         {showChart && ` · ติ๊กเลือกแถวเพื่อแสดงในกราฟ ได้สูงสุด ${MAX_SERIES} แถว`}
       </div>
 

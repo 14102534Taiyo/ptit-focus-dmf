@@ -136,7 +136,9 @@ export function ProductionReportView({
           />
 
           <DynamicPivotStudio
-            records={summary.records}
+            period={period}
+            yearBE={yearBE}
+            selectedMonth={selectedMonth}
             allRecords={data.flat_records}
             availableYears={yearsBE}
             ensureYears={ensureYears}
