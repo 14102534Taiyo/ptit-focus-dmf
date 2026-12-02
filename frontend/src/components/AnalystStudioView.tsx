@@ -33,6 +33,7 @@ import {
   StudioState,
   ValueMode,
   buildStudioCatalog,
+  groupActiveSeries,
   groupMonthlySeries,
   isStudioState,
   orderGroups,
@@ -42,6 +43,8 @@ import {
   sumSeries,
   toPeriods,
 } from "@/lib/analyst-studio";
+import { combinedDays } from "@/lib/producing-days";
+import { daysInMonth } from "@/lib/reporting";
 import { clearHash, fromBase64Url, loadCustomGroups, toBase64Url } from "@/lib/custom-groups";
 import { FieldTrendChart } from "@/components/FieldTrendChart";
 import { formatInteger, formatNumber } from "@/lib/utils";
@@ -388,22 +391,35 @@ export function AnalystStudioView({
     () => (rangeLoaded && assign ? groupMonthlySeries(records, assign, timeline, metric) : new Map<string, (number | null)[]>()),
     [records, assign, timeline, metric, rangeLoaded],
   );
+  const activeByGroup = useMemo(
+    () => (rangeLoaded && assign ? groupActiveSeries(records, assign, timeline, metric) : new Map<string, (number | null)[]>()),
+    [records, assign, timeline, metric, rangeLoaded],
+  );
   const groupSummary = useMemo(() => {
     const summary = new Map<string, { averageRate: number; volume: number }>();
-    monthlyByGroup.forEach((values, group) => summary.set(group, rangeSummary(values, timeline, metric)));
+    monthlyByGroup.forEach((values, group) => summary.set(group, rangeSummary(values, timeline, metric, activeByGroup.get(group))));
     return summary;
-  }, [monthlyByGroup, timeline, metric]);
+  }, [monthlyByGroup, activeByGroup, timeline, metric]);
 
   const pivot = useMemo(() => {
     const empty = new Array(timeline.length).fill(null);
     const rows = groups.map((group) => {
-      const result = toPeriods(monthlyByGroup.get(group) || empty, timeline, granularity, mode, metric);
+      const result = toPeriods(monthlyByGroup.get(group) || empty, timeline, granularity, mode, metric, activeByGroup.get(group));
       return { group, values: result.values, periods: result.periods };
     });
     const periods = rows[0]?.periods || toPeriods(empty, timeline, granularity, mode, metric).periods;
-    const total = sumSeries(rows.map((r) => r.values), periods.length);
-    return { rows, periods, total };
-  }, [groups, monthlyByGroup, timeline, granularity, mode, metric]);
+    // A total is worked out from the summed months, never by adding the groups' averages (their divisors differ)
+    const combine = (names: string[]) => {
+      const monthly = sumSeries(names.map((n) => monthlyByGroup.get(n) || empty), timeline.length);
+      const active = timeline.map((_, i) => {
+        const days = names.map((n) => activeByGroup.get(n)?.[i] ?? null).filter((d): d is number => d !== null);
+        // Groups that ran the same days count once, different days add up (see combinedDays)
+        return days.length ? combinedDays(days, daysInMonth(timeline[i].month, timeline[i].year)) : null;
+      });
+      return toPeriods(monthly, timeline, granularity, mode, metric, active).values;
+    };
+    return { rows, periods, total: combine(groups), combine };
+  }, [groups, monthlyByGroup, activeByGroup, timeline, granularity, mode, metric]);
 
   const spec = TRACKER_METRICS[metric];
   const unit = mode === "rate" ? spec.unit : spec.volumeUnit;
@@ -428,7 +444,7 @@ export function AnalystStudioView({
     chartSeries.push({
       name: `อื่นๆ (${hiddenGroups.length} กลุ่ม)`,
       color: theme === "dark" ? "#6b7280" : "#a3a3a3",
-      values: sumSeries(hiddenGroups.map((r) => r.values), pivot.periods.length),
+      values: pivot.combine(hiddenGroups.map((r) => r.group)),
     });
   }
   if (showTotal && canShowTotal) {

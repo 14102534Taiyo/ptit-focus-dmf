@@ -1,5 +1,6 @@
 import { ProductionRecord } from "@/types/hydrocarbon";
 import { daysInMonth } from "@/lib/reporting";
+import { monthlyProducingDays } from "@/lib/producing-days";
 
 export type TrackerMetric = "boed" | "gas" | "condensate" | "crude";
 
@@ -183,6 +184,42 @@ export function monthlySeriesWhere(
   });
 }
 
+/**
+ * Producing days per month for the matching rows (DMF "จำนวนวันที่ผลิต"; split periods of a field add up,
+ * fields that ran the same days count once). 0/null when there is no row or only zero output.
+ */
+export function activeDaysWhere(
+  records: ProductionRecord[],
+  match: (record: ProductionRecord) => boolean,
+  timeline: TimelinePoint[],
+  metric: TrackerMetric,
+): (number | null)[] {
+  const column = TRACKER_METRICS[metric].column;
+  // Rows with no output for this product do not count as producing days
+  const days = monthlyProducingDays(
+    records.filter((record) => match(record) && (Number(record[column]) || 0) > 0),
+    (record) => fieldKey(record),
+  );
+  return timeline.map(({ year, month }) => days.get(`${year}-${month}`) ?? null);
+}
+
+/**
+ * Monthly series (calendar-day rates, see toCalendarDayRates) shown per producing day:
+ * volume ÷ producing days. G2N Mar 2566 produced 24 days → 108,731, not the calendar-day 84,179.
+ */
+export function perProducingDay(
+  monthly: (number | null)[],
+  timeline: TimelinePoint[],
+  active: (number | null)[],
+): (number | null)[] {
+  return monthly.map((value, index) => {
+    if (value === null) return null;
+    const days = active[index];
+    if (!days) return value ? value : 0;
+    return (value * daysInMonth(timeline[index].month, timeline[index].year)) / days;
+  });
+}
+
 export interface AnnualPoint {
   year: number;
   /** Day-weighted average rate over the months DMF published that year (absent months = 0). */
@@ -195,15 +232,18 @@ export interface AnnualPoint {
 export function annualSeries(
   monthly: (number | null)[],
   timeline: TimelinePoint[],
+  /** Producing days per month; when not given, the calendar days of reported months are used */
+  active?: (number | null)[],
 ): AnnualPoint[] {
   const byYear = new Map<number, { volume: number; days: number; months: number; reported: boolean }>();
   timeline.forEach(({ year, month }, index) => {
     const entry = byYear.get(year) || { volume: 0, days: 0, months: 0, reported: false };
     const days = daysInMonth(month, year);
     const value = monthly[index];
-    entry.days += days;
     entry.months += 1;
     if (value !== null) {
+      // The divisor is the days the field produced; a month with no output adds nothing
+      entry.days += active ? active[index] ?? 0 : days;
       entry.volume += value * days;
       entry.reported = true;
     }

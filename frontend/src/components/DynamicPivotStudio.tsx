@@ -17,7 +17,9 @@ import {
   indexPivot,
   matchRates,
   pivotMath,
+  subtractRateSets,
   sumPivotRows,
+  type RateSet,
 } from "@/lib/pivot";
 import { ChartSeries, MAX_SERIES, PivotChart } from "@/components/PivotChart";
 import * as XLSX from "xlsx";
@@ -153,7 +155,7 @@ export function DynamicPivotStudio({
   const history = useMemo(() => {
     const of = (list: ProductionRecord[], by: "month" | "year" = "month") => {
       const rows = buildPivot(list, dimension, metricKey, by).rows;
-      return { index: indexPivot(rows), all: sumPivotRows(rows).rates };
+      return { index: indexPivot(rows), all: sumPivotRows(rows) as RateSet };
     };
     const align = (list: ProductionRecord[]) =>
       dimension === "ptit" ? alignPtitGroups(list, selectedYearRecords) : list;
@@ -171,24 +173,22 @@ export function DynamicPivotStudio({
   );
 
   /** A row's rates in the full data of the selected year, the year before, or every year. */
-  const ratesIn = (row: PivotRow, side: "current" | "previous" | "annual"): Record<number, number> | undefined => {
+  const ratesIn = (row: PivotRow, side: "current" | "previous" | "annual"): RateSet | undefined => {
     const { index, all } = history[side];
     if (!index.size) return undefined;
     // Unfiltered totals cover the whole country, including groups that no longer produce
     if (!query.trim()) {
       if (row.key === "__total") return all;
       if (row.key === "__others") {
-        const shown = rows.filter((r) => r.key !== "__others").map((r) => matchRates(r, index) || {});
-        return Object.fromEntries(
-          Object.entries(all).map(([m, rate]) => [m, rate - shown.reduce((sum, r) => sum + (r[Number(m)] || 0), 0)]),
-        );
+        const shown = rows.filter((r) => r.key !== "__others").map((r) => matchRates(r, index) || { rates: {} });
+        return subtractRateSets(all, shown);
       }
     }
     return matchRates(row, index);
   };
   const previousAverage = (row: PivotRow) => {
-    const rates = ratesIn(row, "previous");
-    return rates ? previousMath.average({ ...row, rates }) : NaN;
+    const set = ratesIn(row, "previous");
+    return set ? previousMath.average({ ...row, ...set }) : NaN;
   };
   const yearChange = (row: PivotRow) => {
     const before = previousAverage(row);
@@ -196,8 +196,8 @@ export function DynamicPivotStudio({
   };
   /** Change of the daily rate against the year before, or the month before (December for January). */
   const periodChange = (row: PivotRow, key: number) => {
-    const rates = ratesIn(row, annual ? "annual" : key > 1 ? "current" : "previous");
-    const before = rates?.[annual || key > 1 ? key - 1 : 12] || 0;
+    const set = ratesIn(row, annual ? "annual" : key > 1 ? "current" : "previous");
+    const before = set?.rates[annual || key > 1 ? key - 1 : 12] || 0;
     return before > 0 ? (((row.rates[key] || 0) - before) / before) * 100 : NaN;
   };
 
@@ -533,7 +533,7 @@ export function DynamicPivotStudio({
 
       <div className="mt-4 rounded-xl bg-slate-100 px-3 py-2 text-xs text-slate-600 dark:bg-slate-900 dark:text-slate-300" role="status">
         <strong>หน่วย:</strong> คอลัมน์{step} = {unit}
-        {mode === "volume" && ` (ปริมาณของ${step}นั้น)`} · เฉลี่ย/วัน = {metric.rate} · สะสม = {metric.volume}
+        {mode === "volume" && ` (ปริมาณของ${step}นั้น)`} · เฉลี่ย/วัน = {metric.rate} Σ(อัตรา × วันผลิต) ÷ Σ วันผลิตจริงตาม DMF (เดือนที่ไม่ผลิตไม่นับวัน) · สะสม = {metric.volume}
         {annual ? " (รวมทุกปีที่แสดง)" : ""} · สัดส่วน = % ของทั้งประเทศ
         {partial.map((p) => ` · * ปี ${p.key} มีข้อมูล ${p.monthCount} เดือน`)}
         {showMoM && ` · ▲▼ = % เปลี่ยนจาก${step}ก่อน คิดจากอัตราต่อวัน`}

@@ -1,11 +1,13 @@
 import { ProductionRecord } from "@/types/hydrocarbon";
 import { daysInMonth } from "@/lib/reporting";
+import { monthlyProducingDays } from "@/lib/producing-days";
 import {
   TRACKER_METRICS,
   TimelinePoint,
   TrackerMetric,
   annualSeries,
   fieldKey,
+  perProducingDay,
 } from "@/lib/field-tracker";
 
 /**
@@ -169,6 +171,29 @@ export function groupMonthlySeries(
   return series;
 }
 
+/** Producing days per month for each group (see monthlyProducingDays). */
+export function groupActiveSeries(
+  records: ProductionRecord[],
+  assign: Record<string, string>,
+  timeline: TimelinePoint[],
+  metric: TrackerMetric,
+): Map<string, (number | null)[]> {
+  const column = TRACKER_METRICS[metric].column;
+  const byGroup = new Map<string, ProductionRecord[]>();
+  records.forEach((record) => {
+    const group = assign[fieldKey(record)];
+    // Rows with no output for this product do not count as producing days
+    if (group === undefined || !((Number(record[column]) || 0) > 0)) return;
+    byGroup.set(group, [...(byGroup.get(group) || []), record]);
+  });
+  const result = new Map<string, (number | null)[]>();
+  byGroup.forEach((list, group) => {
+    const days = monthlyProducingDays(list, (record) => fieldKey(record));
+    result.set(group, timeline.map(({ year, month }) => days.get(`${year}-${month}`) ?? null));
+  });
+  return result;
+}
+
 export type Granularity = "monthly" | "annual";
 export type ValueMode = "rate" | "volume";
 
@@ -194,21 +219,24 @@ export function toPeriods(
   granularity: Granularity,
   mode: ValueMode,
   metric: TrackerMetric,
+  /** Producing days per month, the divisor of annual averages */
+  active?: (number | null)[],
 ): { periods: PivotPeriod[]; values: (number | null)[] } {
   const divisor = TRACKER_METRICS[metric].volumeDivisor;
   if (granularity === "monthly") {
+    const rates = active ? perProducingDay(monthly, timeline, active) : monthly;
     return {
       periods: timeline.map((p) => ({ ...p, label: `${SHORT_MONTHS[p.month - 1]} ${p.year}`, complete: true })),
       values: monthly.map((value, index) =>
         value === null
           ? null
           : mode === "rate"
-            ? value
+            ? rates[index]
             : (value * daysInMonth(timeline[index].month, timeline[index].year)) / divisor,
       ),
     };
   }
-  const annual = annualSeries(monthly, timeline);
+  const annual = annualSeries(monthly, timeline, active);
   return {
     periods: annual.map((a) => ({
       year: a.year,
@@ -235,13 +263,21 @@ export function sumSeries(all: (number | null)[][], length: number): (number | n
 }
 
 /** Summary over the whole range for one group: average daily rate and total volume. */
-export function rangeSummary(monthly: (number | null)[], timeline: TimelinePoint[], metric: TrackerMetric) {
+export function rangeSummary(
+  monthly: (number | null)[],
+  timeline: TimelinePoint[],
+  metric: TrackerMetric,
+  active?: (number | null)[],
+) {
   let volume = 0;
   let days = 0;
   monthly.forEach((value, index) => {
     const d = daysInMonth(timeline[index].month, timeline[index].year);
-    days += d;
-    if (value !== null) volume += value * d;
+    // The divisor is the days the group produced, so a group that ran for a few months is not diluted
+    if (value !== null) {
+      days += active ? active[index] ?? 0 : d;
+      volume += value * d;
+    }
   });
   return { averageRate: days ? volume / days : 0, volume: volume / TRACKER_METRICS[metric].volumeDivisor };
 }

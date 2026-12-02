@@ -9,6 +9,7 @@ import {
   daysInMonth,
   productionMatricesForYear,
 } from "@/lib/reporting";
+import { combinedDays } from "@/lib/producing-days";
 import { OperatorSegment, monthLabel, monthRange, summarizeOperators, withoutOperator } from "@/lib/operator-history";
 import { ProductionMasterData, MatrixRow } from "@/types/hydrocarbon";
 import { formatNumber } from "@/lib/utils";
@@ -118,11 +119,39 @@ export function ProductionPeriodTable({
   const cellValue = (index: number, column: TableColumn) =>
     Number(matrices[column.metric].rows[index]?.[column.field]) || 0;
 
+  const volumeIn = (row: MatrixRow | undefined, month: number) =>
+    ((row?.PTIT_Volume_By_Month || {}) as Record<number, number>)[month] || 0;
+  const activeIn = (row: MatrixRow | undefined, month: number) =>
+    ((row?.PTIT_Active_By_Month || {}) as Record<number, number>)[month] || 0;
+  /** Volume and producing days of several rows in one month; rows that ran the same days count once. */
+  const monthTotals = (members: (MatrixRow | undefined)[], month: number) => ({
+    volume: members.reduce((sum, row) => sum + volumeIn(row, month), 0),
+    days: combinedDays(members.map((row) => activeIn(row, month)), daysInMonth(month, yearBE)),
+  });
+  // Rounded to 6 places so binary float drift does not change the displayed digit
+  const tidy = (value: number) => Math.round(value * 1e6) / 1e6;
+
   const sumRows = (items: { index: number }[]) =>
-    columns.map((column) =>
-      // Rounded to 6 places so binary float drift does not change the displayed digit
-      Math.round(items.reduce((sum, { index }) => sum + cellValue(index, column), 0) * 1e6) / 1e6,
-    );
+    columns.map((column) => {
+      const members = items.map(({ index }) => matrices[column.metric].rows[index]);
+      const month = THAI_MONTHS.indexOf(column.field) + 1;
+      if (month > 0) {
+        // Σ volume ÷ producing days; G2N + G2S (24 days each) = 108,731 + 80,480
+        const { volume, days } = monthTotals(members, month);
+        return days ? tidy(volume / days) : 0;
+      }
+      if (column.field === "เฉลี่ยทั้งปี") {
+        let volume = 0;
+        let days = 0;
+        THAI_MONTHS.forEach((_, i) => {
+          const totals = monthTotals(members, i + 1);
+          volume += totals.volume;
+          days += totals.days;
+        });
+        return days ? tidy(volume / days) : 0;
+      }
+      return tidy(items.reduce((sum, { index }) => sum + cellValue(index, column), 0));
+    });
 
   const onshoreTotals = sumRows(onshoreRows);
   const offshoreTotals = sumRows(offshoreRows);
@@ -178,9 +207,9 @@ export function ProductionPeriodTable({
       const month = THAI_MONTHS.indexOf(column.field) + 1;
       return months.includes(month) ? rateOf(month) : 0;
     }
-    const volume = months.reduce((sum, month) => sum + rateOf(month) * daysInMonth(month, yearBE), 0);
+    const volume = months.reduce((sum, month) => sum + volumeIn(row, month), 0);
     if (column.tone === "cum") return volume / (column.metric === "gas_mmscfd" ? 1000 : 1_000_000);
-    const days = months.reduce((sum, month) => sum + daysInMonth(month, yearBE), 0);
+    const days = months.reduce((sum, month) => sum + activeIn(row, month), 0);
     return days > 0 ? volume / days : 0;
   };
 
@@ -574,7 +603,7 @@ export function ProductionPeriodTable({
         </table>
       </div>
       <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-        {isCompleteYear ? "ยอดรวมทั้งปี" : "ยอดสะสม YTD"} คำนวณจากอัตรารายวัน × จำนวนวันในเดือนที่มีข้อมูล · ก๊าซเป็น BCF, ของเหลวเป็น MMbbl และ BOED เป็น MMBOE · ที่มา: DMF / DEDP · PTIT
+        {isCompleteYear ? "ยอดรวมทั้งปี" : "ยอดสะสม YTD"} คำนวณจากอัตรารายวัน × จำนวนวันในเดือนที่มีข้อมูล · ค่ารายเดือนและเฉลี่ย/วัน = Σ(อัตรา × วันผลิต) ÷ Σ วันผลิตจริงตาม DMF (เดือนที่ไม่ผลิตไม่นับวัน) · แถวกลุ่มรวมค่าแหล่งย่อยที่ผลิตวันเดียวกัน ส่วนช่วงที่ผลิตต่อกันจะบวกวันกัน · ก๊าซเป็น BCF, ของเหลวเป็น MMbbl และ BOED เป็น MMBOE · ที่มา: DMF / DEDP · PTIT
       </p>
     </section>
   );

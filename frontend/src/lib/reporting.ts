@@ -69,10 +69,6 @@ export function productionMatricesForYear(
   const activeMonths = Array.from(
     new Set(yearRecords.map((record) => Number(record.ลำดับเดือน))),
   ).sort((a, b) => a - b);
-  const yearDays = activeMonths.reduce(
-    (sum, month) => sum + daysInMonth(month, yearBE),
-    0,
-  );
 
   const matrices = {} as ProductionMasterData["matrices"];
   const fieldKey = fieldKeyBuilder(yearRecords);
@@ -117,18 +113,35 @@ export function productionMatricesForYear(
       const operator = record.ผู้ดำเนินการ?.trim();
       if (operator) (row.PTIT_Operator_By_Month[month] ||= []).push(operator);
       if (operator) groupOperators.get(key)?.add(operator);
+      // Records hold calendar-day rates (toCalendarDayRates), so rate × calendar days = DMF rate × producing days
       const value = Number(record[metricColumn as keyof ProductionRecord]) || 0;
-      row[record.เดือน] = (Number(row[record.เดือน]) || 0) + value;
+      const calendarDays = daysInMonth(month, yearBE);
+      const volumes = (row.PTIT_Volume_By_Month ||= {}) as Record<number, number>;
+      volumes[month] = (volumes[month] || 0) + value * calendarDays;
+      // Producing days as DMF reports them; split periods of the field add up, a zero report adds nothing
+      const reported = Number(record.จำนวนวันที่ผลิต);
+      const producing = reported > 0 ? Math.min(reported, calendarDays) : calendarDays;
+      const active = (row.PTIT_Active_By_Month ||= {}) as Record<number, number>;
+      active[month] = Math.min(calendarDays, (active[month] || 0) + (value > 0 ? producing : 0));
     });
 
     const rows = Array.from(groups.entries()).map(([key, row]) => {
       row.PTIT_Operator = Array.from(groupOperators.get(key) || []).join(", ");
       let totalVolume = 0;
+      let dataDays = 0;
+      const volumes = (row.PTIT_Volume_By_Month || {}) as Record<number, number>;
+      const actives = (row.PTIT_Active_By_Month || {}) as Record<number, number>;
       activeMonths.forEach((month) => {
-        const monthName = THAI_MONTHS[month - 1];
-        totalVolume += (Number(row[monthName]) || 0) * daysInMonth(month, yearBE);
+        if (volumes[month] === undefined) return;
+        const days = actives[month] || 0;
+        // Month value = Σ(DMF rate × producing days) ÷ Σ producing days (G2N Mar 2566: 24 days → 108,731)
+        row[THAI_MONTHS[month - 1]] = days > 0 ? volumes[month] / days : 0;
+        totalVolume += volumes[month];
+        // Months with no output add no days
+        dataDays += days;
       });
-      row["เฉลี่ยทั้งปี"] = yearDays > 0 ? totalVolume / yearDays : 0;
+      row["วันที่มีข้อมูล"] = dataDays;
+      row["เฉลี่ยทั้งปี"] = dataDays > 0 ? totalVolume / dataDays : 0;
       row["สะสมทั้งปี"] =
         totalVolume /
         (metric === "gas_mmscfd" ? 1000 : 1_000_000);

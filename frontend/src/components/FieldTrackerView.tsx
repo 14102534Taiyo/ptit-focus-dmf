@@ -8,7 +8,9 @@ import {
   FieldGroupRow,
   TRACKER_METRICS,
   TrackerMetric,
+  activeDaysWhere,
   annualSeries,
+  perProducingDay,
   buildFieldCatalog,
   buildTimeline,
   confirmedGroupLookup,
@@ -212,10 +214,22 @@ export function FieldTrackerView({
         .map((id) => {
           const custom = customById.get(id);
           const members = custom ? new Set(custom.members) : null;
+          const matcher = members
+            ? (record: ProductionRecord) => members.has(fieldKey(record))
+            : (record: ProductionRecord) => keyOf(record) === id;
           const monthly = members
-            ? monthlySeriesWhere(records, (record) => members.has(fieldKey(record)), timeline, metric)
+            ? monthlySeriesWhere(records, matcher, timeline, metric)
             : monthlySeries(records, id, timeline, metric, keyOf);
-          return { id, name: labelOf(id), color: palette[slots[id] ?? 0], monthly, annual: annualSeries(monthly, timeline) };
+          const active = activeDaysWhere(records, matcher, timeline, metric);
+          return {
+            id,
+            name: labelOf(id),
+            color: palette[slots[id] ?? 0],
+            monthly,
+            // Per producing day: Σ(rate × days) ÷ Σ producing days
+            daily: perProducingDay(monthly, timeline, active),
+            annual: annualSeries(monthly, timeline, active),
+          };
         }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [selected, records, timeline, metric, palette, slots, keyOf, customById],
@@ -228,7 +242,7 @@ export function FieldTrackerView({
   const chartSeries = fieldSeries.map((s) => ({
     name: s.name,
     color: s.color,
-    values: granularity === "monthly" ? s.monthly : s.annual.map((a) => a.averageRate),
+    values: granularity === "monthly" ? s.daily : s.annual.map((a) => a.averageRate),
   }));
 
   const fmt = (v: number | null) => (v === null ? "-" : decimals ? formatNumber(v, decimals) : formatInteger(v));
@@ -248,7 +262,7 @@ export function FieldTrackerView({
     const monthlyRows = timeline.map((p, index) => {
       const row: Record<string, string | number> = { ปี: p.year, เดือน: p.month };
       fieldSeries.forEach((s) => {
-        row[`${s.name} (${cfg.unit})`] = s.monthly[index] ?? "";
+        row[`${s.name} (${cfg.unit})`] = s.daily[index] ?? "";
       });
       return row;
     });
@@ -510,8 +524,8 @@ export function FieldTrackerView({
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {granularity === "monthly"
-                  ? "เส้นขาดช่วง = เดือนที่แหล่งนั้นไม่มีในรายงาน DMF"
-                  : `ค่าเฉลี่ยถ่วงตามจำนวนวัน (เดือนที่ไม่มีรายงานนับเป็น 0)${latestPartial ? ` · ปี ${toYear} เป็นค่าสะสมถึงเดือนล่าสุด` : ""}`}
+                  ? "ค่าต่อวันที่ผลิตจริงตาม DMF · เส้นขาดช่วง = เดือนที่แหล่งนั้นไม่มีในรายงาน DMF"
+                  : `ปริมาณรวมของปี ÷ วันที่ผลิตจริง (เดือนที่ไม่ผลิตไม่นับวัน)${latestPartial ? ` · ปี ${toYear} เป็นค่าสะสมถึงเดือนล่าสุด` : ""}`}
               </p>
             </div>
             {fieldSeries.length > 0 ? (

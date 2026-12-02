@@ -12,6 +12,7 @@ import { ProductionPeriodTable } from "@/components/ProductionPeriodTable";
 import { PtitMonthlyReport } from "@/components/PtitMonthlyReport";
 import { ProductionTrendCharts } from "@/components/ProductionTrendCharts";
 import { ProductionKpiOverview } from "@/components/ProductionKpiOverview";
+import { CalculationNotes } from "@/components/CalculationNotes";
 import { ReportingPeriodControls } from "@/components/ReportingPeriodControls";
 import { YearLoadStatus } from "@/components/YearLoadStatus";
 
@@ -134,6 +135,8 @@ export function ProductionReportView({
             period={period}
             selectedMonth={selectedMonth}
           />
+
+          <CalculationNotes />
 
           <DynamicPivotStudio
             period={period}
