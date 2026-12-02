@@ -10,7 +10,6 @@ on:
     paths:
       - 'field_group_mapping.xlsx'
       - 'field_group_mapping.json'
-      - 'fang_production_master.xlsx'
       - 'fang_production_master.json'
       - 'master_mapping.xlsx'
       - 'sale_master_mapping.xlsx'

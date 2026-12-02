@@ -119,7 +119,7 @@ export function Header({
             { id: "sales", label: "ยอดจำหน่ายและค่าภาคหลวง (Sales & Royalty)", icon: Database },
             { id: "converter", label: "แปลงหน่วยพลังงานมาตรฐาน PTIT", icon: RefreshCw },
             { id: "system", label: "ระบบ Auto-Sync (GitHub Actions ETL)", icon: ShieldCheck },
-            { id: "mapping", label: "จัดการ Mapping (ผู้ดูแล)", icon: GitMerge },
+            { id: "admin", label: "ผู้ดูแลระบบ (ข้อมูลฝาง · Mapping)", icon: GitMerge },
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;

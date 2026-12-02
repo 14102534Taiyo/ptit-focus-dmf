@@ -25,7 +25,7 @@
      - ถ้าต้องการดาวน์โหลดใหม่ทุกปี ให้รัน workflow ด้วยตัวเลือก `force_refresh` หรือตั้ง `FORCE_REFRESH=1` ตอนรัน `python .github/scripts/sync_dmf.py`
      - หน้าเว็บโหลดปีล่าสุดมาก่อน ส่วนปีอื่นจะโหลดจาก `frontend/public/data/<production|sales>/<ปี>.json` เมื่อเลือกปีนั้น
      - ตาราง Excel รวมทุกปีอยู่ที่ `output/petroleum_production_flat_table_all_years.xlsx` และ `output/petroleum_sale_flat_table_all_years.xlsx`
-     - ข้อมูลน้ำมันดิบแหล่งฝาง (DEDP) รวมเฉพาะปีที่มีค่าใน `fang_production_master.*`
+     - ข้อมูลน้ำมันดิบแหล่งฝาง (DEDP) รวมเฉพาะปีที่มีค่าใน `fang_production_master.json`
 4. **มาตรฐานรายงาน PTIT (Domestic Production Report):**
    - ส่งออกรายงานการผลิตในประเทศรูปแบบทางการตามมาตรฐานสิ่งพิมพ์ PTIT (.xlsx)
 5. **ติดตามรายแหล่งข้ามปี & ตาราง Mapping แหล่ง (Field Group Mapping):**
@@ -35,7 +35,7 @@
    - หรือแก้ที่แอป Streamlit (Admin) → การผลิตปิโตรเลียม → แท็บ **จัดการ Master List** → **🔀 3. จับคู่แหล่งข้ามปี** หรือเปิดไฟล์ Excel แก้ตรงๆ
    - **กลุ่มของฉัน (ผู้ชมทุกคน):** ในหน้า Field Tracker กด "สร้างกลุ่มใหม่" เลือกแหล่งใดก็ได้และตั้งชื่อเอง — เก็บในเบราว์เซอร์ของผู้ชมเท่านั้น ไม่กระทบ Mapping ทางการ · กด "แชร์ลิงก์" เพื่อส่งกลุ่มให้คนอื่นเปิดดูได้
    - ระบบใช้เฉพาะแถวที่ **สถานะ = ยืนยันแล้ว** · แถว **ร่าง** แสดงบนเว็บเป็นข้อเสนอแต่ไม่ถูกคำนวณ · ชื่อแหล่งใหม่จาก DMF จะถูกเพิ่มเป็น "ร่าง" ให้อัตโนมัติ
-   - เมื่อ push ไฟล์ Mapping (หรือ `fang_production_master.*`, `master_mapping.xlsx`) ขึ้น GitHub ระบบซิงก์จะรันเองและอัปเดตเว็บภายในไม่กี่นาที
+   - เมื่อ push ไฟล์ Mapping (หรือ `fang_production_master.json`, `master_mapping.xlsx`) ขึ้น GitHub ระบบซิงก์จะรันเองและอัปเดตเว็บภายในไม่กี่นาที
    - ไฟล์ Excel รวมทุกปีมีคอลัมน์ `กลุ่มติดตาม` สำหรับนักวิเคราะห์
 
 ---

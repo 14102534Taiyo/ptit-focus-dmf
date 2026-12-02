@@ -43,7 +43,7 @@ const METRIC_OPTIONS = [
 const DIMENSION_OPTIONS: { key: PivotDimension; label: string }[] = [
   { key: "ptit", label: "กลุ่ม PTIT" },
   { key: "แหล่ง_ไฟล์ดิบ", label: "ชื่อแหล่งผลิต (Field)" },
-  { key: "ผู้ดำเนินการ", label: "ผู้ดำเนินการ (Operator)" },
+  // "ผู้ดำเนินการ" (operator) is left out until each field's operator is mapped for every year
   { key: "แอ่งปิโตรเลียม", label: "แอ่งปิโตรเลียม (Basin)" },
   { key: "ประเภทสัญญา", label: "ประเภทสัญญา (Contract Type)" },
   { key: "พื้นที่", label: "พื้นที่ (บนบก / ในทะเล)" },

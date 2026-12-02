@@ -50,7 +50,6 @@ REPO_ROOT = SCRIPT_DIR.parent.parent
 MASTER_MAPPING_FILE = REPO_ROOT / "master_mapping.xlsx"
 SALE_MAPPING_FILE = REPO_ROOT / "sale_master_mapping.xlsx"
 FANG_MASTER_JSON = REPO_ROOT / "fang_production_master.json"
-FANG_MASTER_XLSX = REPO_ROOT / "fang_production_master.xlsx"
 
 # Output Locations
 DATA_DIR = REPO_ROOT / "data"
@@ -144,48 +143,36 @@ def load_sale_master_mapping():
     return pd.DataFrame(columns=cols)
 
 def load_fang_master():
-    default_data = {
-        "2569": {
-            "มกราคม": 0.0, "กุมภาพันธ์": 0.0, "มีนาคม": 0.0, "เมษายน": 0.0,
-            "พฤษภาคม": 0.0, "มิถุนายน": 610.4, "กรกฎาคม": 0.0, "สิงหาคม": 0.0,
-            "กันยายน": 0.0, "ตุลาคม": 0.0, "พฤศจิกายน": 0.0, "ธันวาคม": 0.0
-        }
-    }
-    if os.path.exists(FANG_MASTER_XLSX):
-        try:
-            wb = openpyxl.load_workbook(FANG_MASTER_XLSX, data_only=True)
-            ws = wb.active
-            rows = list(ws.iter_rows(values_only=True))
-            if len(rows) > 1:
-                res = {}
-                hdr = [str(c or '').strip() for c in rows[0]]
-                idx_y = hdr.index("ปี") if "ปี" in hdr else 0
-                idx_m = hdr.index("เดือน") if "เดือน" in hdr else 2
-                idx_val = len(hdr) - 1
-                for i, h in enumerate(hdr):
-                    if "ค่าน้ำมันดิบ" in h or "BPD" in h:
-                        idx_val = i
-                        break
-                for r in rows[1:]:
-                    if r[idx_y] is not None and r[idx_m] is not None:
-                        y = str(r[idx_y]).strip()
-                        m = str(r[idx_m]).strip()
-                        v = float(r[idx_val]) if r[idx_val] is not None and str(r[idx_val]).replace('.', '', 1).isdigit() else 0.0
-                        if y not in res:
-                            res[y] = {}
-                        res[y][m] = v
-                if res:
-                    return res
-        except Exception:
-            pass
+    """Fang monthly crude (BPD) from fang_production_master.json, the single source written by the web admin page.
 
-    if os.path.exists(FANG_MASTER_JSON):
-        try:
-            with open(FANG_MASTER_JSON, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception:
-            pass
-    return default_data
+    A missing or malformed file stops the run on purpose: carrying on would publish Fang as 0 or as stale
+    figures, while a failed run leaves the last good data on the site and shows red in GitHub Actions."""
+    if not os.path.exists(FANG_MASTER_JSON):
+        raise RuntimeError(f"fang_production_master.json not found at {FANG_MASTER_JSON}; stopping so no wrong Fang figures are published")
+    try:
+        with open(FANG_MASTER_JSON, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception as ex:
+        raise RuntimeError(f"fang_production_master.json is not valid JSON ({ex}); stopping so no wrong Fang figures are published") from ex
+
+    if not isinstance(data, dict) or not data:
+        raise RuntimeError("fang_production_master.json must be an object of years; stopping")
+    clean = {}
+    for year, months in data.items():
+        if not str(year).isdigit() or not isinstance(months, dict):
+            raise RuntimeError(f"fang_production_master.json: bad year entry {year!r}; stopping")
+        clean[str(year)] = {}
+        for month, value in months.items():
+            if month not in MONTH_ORDER:
+                raise RuntimeError(f"fang_production_master.json: unknown month {month!r} in {year}; stopping")
+            try:
+                number = float(value)
+            except (TypeError, ValueError) as ex:
+                raise RuntimeError(f"fang_production_master.json: {month} {year} is not a number ({value!r}); stopping") from ex
+            if not math.isfinite(number) or number < 0:
+                raise RuntimeError(f"fang_production_master.json: {month} {year} must be 0 or more ({value!r}); stopping")
+            clean[str(year)][month] = number
+    return clean
 
 def inject_fang_to_dataframe(df_source):
     if df_source is None or df_source.empty:

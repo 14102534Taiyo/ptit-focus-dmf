@@ -7,7 +7,7 @@ import { SalesRoyaltyView } from "@/components/SalesRoyaltyView";
 import { PetroleumUnitConverter } from "@/components/PetroleumUnitConverter";
 import { SystemStatusView } from "@/components/SystemStatusView";
 import { FieldTrackerView } from "@/components/FieldTrackerView";
-import { MappingEditorView } from "@/components/MappingEditorView";
+import { AdminView } from "@/components/AdminView";
 import { AnalystStudioView } from "@/components/AnalystStudioView";
 import { ConcessionsView } from "@/components/ConcessionsView";
 
@@ -132,7 +132,13 @@ export default function Home() {
         )}
 
         {/* Official field mapping editor (admins, commits to GitHub) */}
-        {activeTab === "mapping" && <MappingEditorView rows={fieldGroups.rows} />}
+        {activeTab === "admin" && (
+          <AdminView
+            mappingRows={fieldGroups.rows}
+            records={prodRecords}
+            latestYear={prodData.kpis.reporting_year_be}
+          />
+        )}
 
         {/* Concession holders and operators (DMF rights-holder list) */}
         {activeTab === "concessions" && <ConcessionsView records={prodBase.flat_records} />}
