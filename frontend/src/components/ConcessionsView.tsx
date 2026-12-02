@@ -7,16 +7,16 @@ import { ProductionRecord } from "@/types/hydrocarbon";
 import {
   ConcessionData,
   OVERLAP_REMARK,
-  OperatorChange,
   fieldsByBlock,
   operatorOf,
   thaiDate,
 } from "@/lib/concessions";
 import concessionsRaw from "@/data/concessions.json";
-import changesRaw from "@/data/operator_changes.json";
+import { derivedChanges } from "@/lib/operator-periods";
+import { operatorHistory } from "@/lib/operator-changes";
 
 const data = concessionsRaw as unknown as ConcessionData;
-const changes = changesRaw as OperatorChange[];
+const changes = derivedChanges(operatorHistory.periods);
 
 const TYPE_LABEL: Record<string, string> = { Concession: "สัมปทาน", PSC: "PSC" };
 const AREA_LABEL = { Onshore: "บนบก", Offshore: "ในทะเล" };

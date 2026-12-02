@@ -26,19 +26,6 @@ export interface ConcessionData {
   blocks: ConcessionBlock[];
 }
 
-export interface OperatorChange {
-  effective: string;
-  block: string;
-  fields: string;
-  from: string;
-  to: string;
-  detail: string;
-  sourceLabel: string;
-  sourceUrl: string;
-  /** How the change appears in production tables: the field and the short operator names */
-  production?: { field: string; from: string; to: string };
-}
-
 export const OVERLAP_REMARK = "Thailand-Cambodia Overlapping Area";
 
 export const operatorOf = (block: ConcessionBlock) => block.holders.find((h) => h.operator);

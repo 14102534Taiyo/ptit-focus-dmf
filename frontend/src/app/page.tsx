@@ -137,6 +137,10 @@ export default function Home() {
             mappingRows={fieldGroups.rows}
             records={prodRecords}
             latestYear={prodData.kpis.reporting_year_be}
+            rawRecords={prodYears.records}
+            availableYears={productionYears}
+            loadedYears={prodYears.loadedYears}
+            ensureYears={prodYears.ensureYears}
           />
         )}
 

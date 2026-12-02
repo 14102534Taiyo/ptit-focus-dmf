@@ -5,20 +5,27 @@ import { ProductionRecord } from "@/types/hydrocarbon";
 import { FieldGroupRow } from "@/lib/field-tracker";
 import { FangAdminView } from "@/components/FangAdminView";
 import { MappingEditorView } from "@/components/MappingEditorView";
+import { OperatorsAdminView } from "@/components/OperatorsAdminView";
 
 interface AdminViewProps {
   mappingRows: FieldGroupRow[];
   records: ProductionRecord[];
   latestYear: number;
+  /** Production records before any operator history is applied, all loaded years */
+  rawRecords: ProductionRecord[];
+  availableYears: number[];
+  loadedYears: Set<number>;
+  ensureYears?: (years: number[]) => void;
 }
 
 const SECTIONS = [
   { id: "fang", label: "ข้อมูลฝาง" },
+  { id: "operators", label: "ผู้ดำเนินการ (ตามแหล่ง/ช่วงเวลา)" },
   { id: "mapping", label: "กลุ่มแหล่งผลิต (Mapping)" },
 ] as const;
 
 /** One place for everything an administrator maintains. */
-export function AdminView({ mappingRows, records, latestYear }: AdminViewProps) {
+export function AdminView({ mappingRows, records, latestYear, rawRecords, availableYears, loadedYears, ensureYears }: AdminViewProps) {
   const [section, setSection] = useState<(typeof SECTIONS)[number]["id"]>("fang");
   return (
     <div className="space-y-6">
@@ -37,6 +44,9 @@ export function AdminView({ mappingRows, records, latestYear }: AdminViewProps) 
         ))}
       </div>
       {section === "fang" && <FangAdminView records={records} latestYear={latestYear} />}
+      {section === "operators" && (
+        <OperatorsAdminView rawRecords={rawRecords} availableYears={availableYears} loadedYears={loadedYears} ensureYears={ensureYears} />
+      )}
       {section === "mapping" && <MappingEditorView rows={mappingRows} />}
     </div>
   );
