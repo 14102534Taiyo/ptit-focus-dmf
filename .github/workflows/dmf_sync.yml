@@ -13,6 +13,7 @@ on:
       - 'fang_production_master.json'
       - 'master_mapping.xlsx'
       - 'sale_master_mapping.xlsx'
+      - 'data/uploads/**'
   workflow_dispatch:
     inputs:
       force_refresh:

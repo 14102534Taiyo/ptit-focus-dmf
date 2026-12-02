@@ -6,6 +6,7 @@ import { FieldGroupRow } from "@/lib/field-tracker";
 import { FangAdminView } from "@/components/FangAdminView";
 import { MappingEditorView } from "@/components/MappingEditorView";
 import { OperatorsAdminView } from "@/components/OperatorsAdminView";
+import { ProductionUploadAdminView } from "@/components/ProductionUploadAdminView";
 
 interface AdminViewProps {
   mappingRows: FieldGroupRow[];
@@ -20,6 +21,7 @@ interface AdminViewProps {
 
 const SECTIONS = [
   { id: "fang", label: "ข้อมูลฝาง" },
+  { id: "upload", label: "อัปโหลดข้อมูลการผลิต (CSV)" },
   { id: "operators", label: "ผู้ดำเนินการ (ตามแหล่ง/ช่วงเวลา)" },
   { id: "mapping", label: "กลุ่มแหล่งผลิต (Mapping)" },
 ] as const;
@@ -44,6 +46,9 @@ export function AdminView({ mappingRows, records, latestYear, rawRecords, availa
         ))}
       </div>
       {section === "fang" && <FangAdminView records={records} latestYear={latestYear} />}
+      {section === "upload" && (
+        <ProductionUploadAdminView rawRecords={rawRecords} availableYears={availableYears} loadedYears={loadedYears} ensureYears={ensureYears} />
+      )}
       {section === "operators" && (
         <OperatorsAdminView rawRecords={rawRecords} availableYears={availableYears} loadedYears={loadedYears} ensureYears={ensureYears} />
       )}

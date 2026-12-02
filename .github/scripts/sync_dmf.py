@@ -591,6 +591,153 @@ def collect_monthly(kind, items, fetch_fn, parse_fn, year_is_str):
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
 
 
+UPLOADS_DIR = DATA_DIR / "uploads" / "production"
+UPLOAD_SETTINGS_JSON = DATA_DIR / "uploads" / "production_settings.json"
+UPLOAD_STATUS_NAME = "upload_status.json"
+PRODUCT_COLUMNS = {
+    'gas_mmscfd': 'ก๊าซธรรมชาติ (ล้านลบ.ฟุต/วัน)',
+    'condensate_bpd': 'ก๊าซธรรมชาติเหลว (บาร์เรล/วัน)',
+    'crude_bpd': 'น้ำมันดิบ (บาร์เรล/วัน)',
+    'total_boed': 'รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)',
+}
+
+
+def load_production_uploads():
+    """Admin-uploaded months (data/uploads/production/YYYY-MM.json, written by the web admin page)."""
+    uploads = []
+    for p in sorted(UPLOADS_DIR.glob('*.json')):
+        try:
+            with open(p, 'r', encoding='utf-8') as f:
+                payload = json.load(f)
+            year, month = int(payload['year']), int(payload['month'])
+            if not payload.get('rows') or not 1 <= month <= 12:
+                raise ValueError('no rows or bad month')
+            uploads.append((year, month, payload))
+        except Exception as ex:
+            print(f"   [WARN] Skipping upload {p.name}: {ex}")
+    settings = {}
+    if UPLOAD_SETTINGS_JSON.exists():
+        try:
+            with open(UPLOAD_SETTINGS_JSON, 'r', encoding='utf-8') as f:
+                settings = json.load(f).get('use', {}) or {}
+        except Exception as ex:
+            print(f"   [WARN] {UPLOAD_SETTINGS_JSON.name} unreadable, every month falls back to DMF: {ex}")
+    return uploads, settings
+
+
+def upload_frame(year, month, payload):
+    """Upload rows in the same raw layout parse_excel_file produces."""
+    label = f"UPLOAD_{payload.get('source_file') or f'{year}-{month:02d}.csv'}"
+    records = []
+    for r in payload['rows']:
+        area, block, field = (normalize_text(r.get(k)) for k in ('area', 'block', 'field'))
+        gas_boed, cond_boed, crude = (clean_number(r.get(k)) for k in ('gas_boed', 'cond_boed', 'crude_bpd'))
+        days = clean_number(r.get('days'))
+        records.append({
+            'Lookup_Key': f"{area}_{block}_{field}",
+            'ปี': year,
+            'เดือน': THAI_MONTHS[month - 1],
+            'ลำดับเดือน': month,
+            'พื้นที่': area,
+            'แปลง_ไฟล์ดิบ': block,
+            'แหล่ง_ไฟล์ดิบ': field,
+            'ก๊าซธรรมชาติ (ล้านลบ.ฟุต/วัน)': clean_number(r.get('gas_mmscfd')),
+            'ก๊าซธรรมชาติ_เทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)': gas_boed,
+            'ก๊าซธรรมชาติเหลว (บาร์เรล/วัน)': clean_number(r.get('cond_bpd')),
+            'ก๊าซธรรมชาติเหลว_เทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)': cond_boed,
+            'น้ำมันดิบ (บาร์เรล/วัน)': crude,
+            'รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)': gas_boed + cond_boed + crude,
+            'จำนวนวันที่ผลิต': int(days) if days else 0,
+            'หมายเหตุ': normalize_text(r.get('notes')),
+            'ไฟล์ที่มา': label,
+        })
+    return pd.DataFrame(records)
+
+
+def month_totals(df, year, month):
+    """National daily rates of one month: sum(rate x producing days) / calendar days, as DMF totals it."""
+    calendar_days = get_days_in_month(THAI_MONTHS[month - 1], year)
+    days = df['จำนวนวันที่ผลิต'].astype(float)
+    days = days.where((days > 0) & (days <= calendar_days), calendar_days)
+    return {key: round(float((df[col].astype(float) * days).sum()) / calendar_days, 4) for key, col in PRODUCT_COLUMNS.items()}
+
+
+def compare_upload(df_dmf, df_up):
+    """Fields whose rate or producing days differ, plus fields found on one side only."""
+    def per_field(df):
+        out = {}
+        for _, r in df.iterrows():
+            entry = out.setdefault(r['Lookup_Key'], {
+                'area': r['พื้นที่'], 'block': r['แปลง_ไฟล์ดิบ'], 'field': r['แหล่ง_ไฟล์ดิบ'],
+                'boed': 0.0, 'gas': 0.0, 'days': [],
+            })
+            entry['boed'] += float(r['รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)'] or 0)
+            entry['gas'] += float(r['ก๊าซธรรมชาติ (ล้านลบ.ฟุต/วัน)'] or 0)
+            entry['days'].append(int(float(r['จำนวนวันที่ผลิต'] or 0)))
+        return out
+
+    def close(a, b):
+        return abs(a - b) <= max(0.011, abs(b) * 0.0005)
+
+    dmf_fields, up_fields = per_field(df_dmf), per_field(df_up)
+    diffs = []
+    for key in sorted(set(dmf_fields) | set(up_fields)):
+        d, u = dmf_fields.get(key), up_fields.get(key)
+        base = d or u
+        item = {'area': base['area'], 'block': base['block'], 'field': base['field'],
+                'dmf_boed': round(d['boed'], 2) if d else None, 'upload_boed': round(u['boed'], 2) if u else None}
+        if not d or not u:
+            item['issue'] = 'only_upload' if u else 'only_dmf'
+        elif not close(u['boed'], d['boed']) or not close(u['gas'], d['gas']):
+            item['issue'] = 'value'
+        elif sorted(u['days']) != sorted(d['days']):
+            item['issue'] = 'days'
+        else:
+            continue
+        diffs.append(item)
+    return diffs
+
+
+def apply_production_uploads(df_raw):
+    """
+    Puts admin-uploaded months into the raw production data. DMF wins by default: an upload fills a month DMF
+    has not published, or replaces DMF only when the admin ticked "use upload" for that month. Every run compares
+    each upload with DMF again, so a month DMF publishes later is checked automatically.
+    """
+    uploads, settings = load_production_uploads()
+    status = {'checked_at': datetime.datetime.now().isoformat(), 'months': []}
+    for year, month, payload in uploads:
+        key = f"{year}-{month:02d}"
+        df_up = upload_frame(year, month, payload)
+        if df_raw.empty:
+            in_month = pd.Series(dtype=bool)
+            df_dmf = pd.DataFrame()
+        else:
+            in_month = (df_raw['ปี'].astype(int) == year) & (df_raw['ลำดับเดือน'].astype(int) == month)
+            df_dmf = df_raw[in_month]
+            df_dmf = df_dmf[df_dmf['ไฟล์ที่มา'].astype(str).str.startswith('DMF_')]
+        preference = settings.get(key, 'dmf')
+        used = 'upload' if df_dmf.empty or preference == 'upload' else 'dmf'
+        diffs = compare_upload(df_dmf, df_up) if not df_dmf.empty else []
+        if used == 'upload':
+            rest = df_raw[~in_month] if not df_raw.empty else df_raw
+            df_raw = pd.concat([rest, df_up], ignore_index=True)
+        status['months'].append({
+            'key': key, 'year': year, 'month': month,
+            'source_file': payload.get('source_file'),
+            'uploaded_at': payload.get('uploaded_at'),
+            'uploaded_by': payload.get('uploaded_by'),
+            'preference': preference, 'used': used, 'dmf_available': not df_dmf.empty,
+            'upload_rows': len(df_up), 'dmf_rows': len(df_dmf),
+            'upload_totals': month_totals(df_up, year, month),
+            'dmf_totals': month_totals(df_dmf, year, month) if not df_dmf.empty else None,
+            'differences': diffs[:100], 'difference_count': len(diffs),
+        })
+        note = 'DMF not published yet' if df_dmf.empty else f"{len(diffs)} field differences vs DMF"
+        print(f"   [UPLOAD] {key}: using {used.upper()} ({note})")
+    return df_raw, status
+
+
 def discover_inventory():
     """All-years DMF inventory -> ([(year_be, month, arg)], [(year_be, month, arg)], is_live)."""
     if dmf is None:
@@ -794,6 +941,8 @@ def run_etl():
     # 2. Extract (cached per year) & transform
     print("[PROD] Collecting production months...")
     df_raw_prod = collect_monthly('production', prod_items, fetch_production, parse_excel_file, year_is_str=False)
+    # Admin uploads (CSV from the web admin page): fill months DMF lacks, or replace where the admin chose so
+    df_raw_prod, upload_status = apply_production_uploads(df_raw_prod)
     print("[SALE] Collecting sales months...")
     df_raw_sales = collect_monthly('sales', sale_items, fetch_sales, parse_sales_file, year_is_str=True)
 
@@ -845,6 +994,7 @@ def run_etl():
             write_json(target_dir / "production_master.json", prod_result)
             write_json(target_dir / "sales_master.json", sales_result)
             write_json(target_dir / YEARS_INDEX_NAME, years_index)
+            write_json(target_dir / UPLOAD_STATUS_NAME, upload_status)
             if field_mapping:
                 df_map = field_mapping.merge_with_inventory(field_mapping.load_mapping(), field_mapping.field_inventory())
                 write_json(target_dir / "field_groups.json", field_mapping.public_payload(df_map))

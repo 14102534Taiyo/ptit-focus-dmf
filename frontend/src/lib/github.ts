@@ -77,8 +77,8 @@ export async function readFile(token: string, path: string) {
 
 export interface FileChange {
   path: string;
-  /** UTF-8 text, or raw bytes for binary files such as .xlsx */
-  content: string | Uint8Array;
+  /** UTF-8 text, raw bytes for binary files such as .xlsx, or null to delete the file */
+  content: string | Uint8Array | null;
 }
 
 /** Commit several files at once on top of the branch head (one commit → one ETL run). */
@@ -88,14 +88,17 @@ export async function commitFiles(token: string, message: string, files: FileCha
     const head = await gh<{ tree: { sha: string } }>(token, `/git/commits/${ref.object.sha}`);
     const blobs = await Promise.all(
       files.map((f) =>
-        gh<{ sha: string }>(token, "/git/blobs", {
-          method: "POST",
-          body: JSON.stringify(
-            typeof f.content === "string"
-              ? { content: f.content, encoding: "utf-8" }
-              : { content: bytesToBase64(f.content), encoding: "base64" },
-          ),
-        }),
+        // A null sha in the tree removes the file
+        f.content === null
+          ? Promise.resolve({ sha: null })
+          : gh<{ sha: string }>(token, "/git/blobs", {
+              method: "POST",
+              body: JSON.stringify(
+                typeof f.content === "string"
+                  ? { content: f.content, encoding: "utf-8" }
+                  : { content: bytesToBase64(f.content as Uint8Array), encoding: "base64" },
+              ),
+            }),
       ),
     );
     const tree = await gh<{ sha: string }>(token, "/git/trees", {
@@ -119,6 +122,21 @@ export async function commitFiles(token: string, message: string, files: FileCha
   }
   throw new Error("commit failed");
 }
+
+/** Files in a repository folder (empty when the folder does not exist). Works without a token for this public repo. */
+export async function listDir(token: string, path: string): Promise<{ name: string; path: string; sha: string }[]> {
+  const url = `${API}/contents/${path}?ref=${REPO.branch}`;
+  try {
+    if (token) return await gh<{ name: string; path: string; sha: string }[]>(token, url);
+    const response = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+    return response.ok ? await response.json() : [];
+  } catch (error) {
+    if (String((error as Error).message).startsWith("404")) return [];
+    throw error;
+  }
+}
+
+export const RAW_URL = `https://raw.githubusercontent.com/${REPO.owner}/${REPO.name}/${REPO.branch}`;
 
 export const ACTIONS_URL = `https://github.com/${REPO.owner}/${REPO.name}/actions`;
 export const NEW_TOKEN_URL =
