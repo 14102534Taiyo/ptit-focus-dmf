@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-04T05:04:30.143361",
-  "execution_duration_sec": 249.61,
+  "timestamp": "2026-12-05T13:04:14.548445",
+  "execution_duration_sec": 240.53,
   "status": "success",
   "is_live_dmf": true,
   "production_records": 347,
@@ -10,6 +10,6 @@
   "production_records_all_years": 11864,
   "sales_records_all_years": 26749,
   "latest_production_month": "ตุลาคม",
-  "checksum_prod": "229d39212a48352fc83c96608d694195",
-  "checksum_sale": "708323e24eac4daf34a291aea8f481b3"
+  "checksum_prod": "f0fe60c4d3629e14fc529c0b7d485f22",
+  "checksum_sale": "8e158a009017d57f951ac4258b245d54"
 }
