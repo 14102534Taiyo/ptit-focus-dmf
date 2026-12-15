@@ -1,4 +1,4 @@
-import { ProductionRecord } from "@/types/hydrocarbon";
+import { ProductionRecord, SalesRecord } from "@/types/hydrocarbon";
 import { UNKNOWN_OPERATOR, monthLabel, withoutOperator } from "@/lib/operator-history";
 
 export const HISTORY_PATH = "frontend/src/data/operator_history.json";
@@ -20,6 +20,10 @@ export interface OperatorPeriod {
   note?: string;
   sourceLabel?: string;
   sourceUrl?: string;
+  /** PTIT English field name (Field Name [PEIT]); the Sales page matches periods on it */
+  fieldEn?: string;
+  /** "draft" = copied from older mappings without evidence; still to be confirmed. Absent = confirmed. */
+  status?: "draft";
 }
 
 export interface OperatorHistoryFile {
@@ -223,4 +227,38 @@ export function coverage(infos: FieldInfo[], periods: OperatorPeriod[]) {
     if (missing) gaps.push({ info, months: missing });
   });
   return { known, total, gaps, percent: total ? (known / total) * 100 : 100 };
+}
+
+export type OperatorStatus = "confirmed" | "draft" | "mapping";
+
+/**
+ * Sales rows get the operator of their month from the same history as production: a period matches on the PTIT
+ * English field name (fieldEn) or on the DMF field name. Months no period covers keep the sales mapping's operator.
+ */
+export function applySalesOperatorPeriods(records: SalesRecord[], periods: OperatorPeriod[]): SalesRecord[] {
+  const byKey = new Map<string, OperatorPeriod[]>();
+  periods.forEach((p) => {
+    [p.fieldEn, p.field].forEach((key) => {
+      const k = key?.trim();
+      if (k) byKey.set(k, [...(byKey.get(k) || []), p]);
+    });
+  });
+  return records.map((record) => {
+    const stamp = Number(record.ปี) * 100 + Number(record.ลำดับเดือน);
+    const candidates = [
+      ...(byKey.get(String(record.Field_EN || "").trim()) || []),
+      ...(byKey.get(String(record.แหล่ง_ไฟล์ดิบ || "").trim()) || []),
+    ];
+    // A confirmed period beats a draft one for the same month
+    const inMonth = candidates.filter((p) => stamp >= low(p) && stamp <= high(p));
+    const period = inMonth.find((p) => p.status !== "draft") || inMonth[0];
+    if (!period) return { ...record, ผู้ดำเนินการ_สถานะ: "mapping" as OperatorStatus };
+    const field = record.Field_EN || record.แหล่ง_ไฟล์ดิบ;
+    return {
+      ...record,
+      ผู้ดำเนินการ: period.operator,
+      Operator_Field_EN: `${period.operator} / ${field}`,
+      ผู้ดำเนินการ_สถานะ: (period.status === "draft" ? "draft" : "confirmed") as OperatorStatus,
+    };
+  });
 }

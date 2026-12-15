@@ -29,7 +29,7 @@ import {
 } from "@/types/hydrocarbon";
 import { YearsIndex, useYearRecords, yearsFromIndex } from "@/lib/year-data";
 import { toCalendarDayRates } from "@/lib/producing-days";
-import { applyOperatorChanges } from "@/lib/operator-changes";
+import { applyOperatorChanges, applySalesOperatorChanges } from "@/lib/operator-changes";
 
 const prodBase = prodDataRaw as unknown as ProductionMasterData;
 const salesBase = salesDataRaw as unknown as SalesMasterData;
@@ -66,7 +66,7 @@ export default function Home() {
     [prodRecords],
   );
   const salesData = useMemo(
-    () => ({ ...salesBase, flat_records: saleYears.records }),
+    () => ({ ...salesBase, flat_records: applySalesOperatorChanges(saleYears.records) }),
     [saleYears.records],
   );
 

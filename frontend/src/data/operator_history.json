@@ -7,7 +7,8 @@
       "to": "2568-07",
       "operator": "ExxonMobil",
       "legalName": "ExxonMobil Exploration and Production Khorat Inc.",
-      "note": "ผู้ดำเนินการเดิมก่อนการซื้อกิจการเสร็จเมื่อ 1 ส.ค. 2568"
+      "note": "ผู้ดำเนินการเดิมก่อนการซื้อกิจการเสร็จเมื่อ 1 ส.ค. 2568",
+      "fieldEn": "Nam Phong"
     },
     {
       "id": "nam-phong-mh-energy",
@@ -18,7 +19,352 @@
       "legalName": "MH Energy Thailand LLC",
       "note": "Horizon Oil (75%) และ Matahio Energy (25%) ซื้อกิจการบริษัทผู้ดำเนินการจาก ExxonMobil โดย Matahio ดูแลการดำเนินงานแหล่งน้ำพองในนามกลุ่มผู้ซื้อ ประกาศระบุว่าจะเปลี่ยนชื่อบริษัทเป็น MH Energy Thailand LLC หลังการซื้อเสร็จไม่นาน",
       "sourceLabel": "ประกาศ Horizon Oil (ASX) 1 ส.ค. 2025",
-      "sourceUrl": "https://www.listcorp.com/asx/hzn/horizon-oil-limited/news/completion-of-thailand-acquisition-3221325.html"
+      "sourceUrl": "https://www.listcorp.com/asx/hzn/horizon-oil-limited/news/completion-of-thailand-acquisition-3221325.html",
+      "fieldEn": "Nam Phong"
+    },
+    {
+      "id": "draft-sirikit-lpg",
+      "field": "สิริกิติ์_(LPG*,_kgs.)",
+      "fieldEn": "Sirikit (LPG)",
+      "operator": "PTTEP Siam",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · sale_master_mapping (หน้า Sales เดิม): PTTEP Siam"
+    },
+    {
+      "id": "draft-sirikit",
+      "field": "S1_NGV",
+      "fieldEn": "Sirikit",
+      "operator": "PTTEP Siam",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · sale_master_mapping (หน้า Sales เดิม): PTTEP Siam"
+    },
+    {
+      "id": "draft-sinphuhorm",
+      "field": "สินภูฮ่อม",
+      "fieldEn": "Sinphuhorm",
+      "operator": "PTTEP SP",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP SP; master_mapping (หน้าการผลิต): PTTEP SP; sale_master_mapping (หน้า Sales เดิม): PTTEP SP"
+    },
+    {
+      "id": "draft-kamphaeng-saen",
+      "field": "กำแพงแสน",
+      "fieldEn": "Kamphaeng Saen",
+      "operator": "PTTEPI",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI"
+    },
+    {
+      "id": "draft-u-thong",
+      "field": "อู่ทอง",
+      "fieldEn": "U Thong",
+      "operator": "PTTEPI",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI"
+    },
+    {
+      "id": "draft-sangkajai",
+      "field": "สังขจาย",
+      "fieldEn": "Sangkajai",
+      "operator": "PTTEPI",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI"
+    },
+    {
+      "id": "draft-nong-phak-chi",
+      "field": "หนองผักชี จี",
+      "fieldEn": "Nong Phak Chi",
+      "operator": "PTTEPI",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI"
+    },
+    {
+      "id": "draft-wang-phai-sung",
+      "field": "วังไผ่สูง",
+      "fieldEn": "Wang Phai Sung",
+      "operator": "PTTEPI",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI"
+    },
+    {
+      "id": "draft-wichian-buri-extension",
+      "field": "WBEXT-3",
+      "fieldEn": "Wichian Buri (Extension)",
+      "operator": "Eco Orient",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Eco Orient; sale_master_mapping (หน้า Sales เดิม): Eco Orient"
+    },
+    {
+      "id": "draft-wichian-buri-srithep",
+      "field": "วิเชียรบุรีศรีเทพ",
+      "fieldEn": "Wichian Buri & Srithep",
+      "operator": "Eco Orient",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Eco Orient; sale_master_mapping (หน้า Sales เดิม): Eco Orient"
+    },
+    {
+      "id": "draft-east-na-sanun",
+      "field": "นาสนุนตะวันออก",
+      "fieldEn": "East Na Sanun",
+      "operator": "Eco Orient",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Eco Orient; master_mapping (หน้าการผลิต): Eco Orient; sale_master_mapping (หน้า Sales เดิม): Eco Orient"
+    },
+    {
+      "id": "draft-north-borang",
+      "field": "บ่อรังเหนือ",
+      "fieldEn": "North Borang",
+      "operator": "Eco Orient",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Eco Orient; master_mapping (หน้าการผลิต): Eco Orient; sale_master_mapping (หน้า Sales เดิม): Eco Orient"
+    },
+    {
+      "id": "draft-l33",
+      "field": "L33",
+      "fieldEn": "L33",
+      "operator": "Eco Orient",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Eco Orient; master_mapping (หน้าการผลิต): Eco Orient; sale_master_mapping (หน้า Sales เดิม): Eco Orient"
+    },
+    {
+      "id": "draft-l53",
+      "field": "AA",
+      "fieldEn": "L53",
+      "operator": "Pan Orient",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Pan Orient; master_mapping (หน้าการผลิต): Pan Orient; sale_master_mapping (หน้า Sales เดิม): CNPCHK, PTTEPI, Pan Orient"
+    },
+    {
+      "id": "draft-burapa",
+      "field": "บูรพา",
+      "fieldEn": "Burapa",
+      "operator": "UAC Utilities",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Siam MOECO; master_mapping (หน้าการผลิต): UAC Utilities; sale_master_mapping (หน้า Sales เดิม): UAC Utilities"
+    },
+    {
+      "id": "draft-arunothai",
+      "field": "อรุโณทัย",
+      "fieldEn": "Arunothai",
+      "operator": "UAC Utilities",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: UAC Utilities; master_mapping (หน้าการผลิต): UAC Utilities; sale_master_mapping (หน้า Sales เดิม): UAC Utilities"
+    },
+    {
+      "id": "draft-bung-ya-l1-64",
+      "field": "L1/64 บึงหญ้า",
+      "fieldEn": "Bung Ya (L1/64)",
+      "operator": "CNPCHK",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: CNPCHK; master_mapping (หน้าการผลิต): CNPCHK; sale_master_mapping (หน้า Sales เดิม): CNPCHK"
+    },
+    {
+      "id": "draft-west-bung-ya-nong-sa",
+      "field": "บึงหญ้าหนองสา",
+      "fieldEn": "West Bung Ya & Nong Sa",
+      "operator": "CNPCHK",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: CNPCHK; master_mapping (หน้าการผลิต): CNPCHK; sale_master_mapping (หน้า Sales เดิม): CNPCHK"
+    },
+    {
+      "id": "draft-10a-11a",
+      "field": "ตราด",
+      "fieldEn": "10A & 11A",
+      "operator": "Chevron Thailand",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Thailand; master_mapping (หน้าการผลิต): Chevron Thailand; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand"
+    },
+    {
+      "id": "draft-pailin",
+      "field": "ไพลิน",
+      "fieldEn": "Pailin",
+      "operator": "Chevron Thailand",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Thailand; master_mapping (หน้าการผลิต): Chevron Thailand; sale_master_mapping (หน้า Sales เดิม): Chevron Offshore"
+    },
+    {
+      "id": "draft-morakot",
+      "field": "มรกต",
+      "fieldEn": "Morakot",
+      "operator": "Chevron Thailand",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Thailand; master_mapping (หน้าการผลิต): Chevron Thailand; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand"
+    },
+    {
+      "id": "draft-morakot-g7-50",
+      "field": "มรกต_G7/50",
+      "fieldEn": "Morakot G7/50",
+      "operator": "Chevron Thailand",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · sale_master_mapping (หน้า Sales เดิม): Chevron Thailand"
+    },
+    {
+      "id": "draft-north-pailin",
+      "field": "ไพลินเหนือ",
+      "fieldEn": "North Pailin",
+      "operator": "Chevron Thailand",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Thailand; master_mapping (หน้าการผลิต): Chevron Thailand; sale_master_mapping (หน้า Sales เดิม): Chevron Offshore"
+    },
+    {
+      "id": "draft-benchamas",
+      "field": "เบญจมาศ",
+      "fieldEn": "Benchamas",
+      "operator": "Chevron Offshore",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Offshore; master_mapping (หน้าการผลิต): Chevron Offshore; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand"
+    },
+    {
+      "id": "draft-maliwan",
+      "field": "มะลิวัลย์",
+      "fieldEn": "Maliwan",
+      "operator": "Chevron Offshore",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Offshore; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand"
+    },
+    {
+      "id": "draft-chaba",
+      "field": "ชบา",
+      "fieldEn": "Chaba",
+      "operator": "Chevron Offshore",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Offshore; master_mapping (หน้าการผลิต): Chevron Offshore; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand"
+    },
+    {
+      "id": "draft-lanta",
+      "field": "ลันตา",
+      "fieldEn": "Lanta",
+      "operator": "Chevron Offshore",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Offshore; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand"
+    },
+    {
+      "id": "draft-surin",
+      "field": "สุรินทร์",
+      "fieldEn": "Surin",
+      "operator": "Chevron Offshore",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Offshore; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand"
+    },
+    {
+      "id": "draft-yungthong",
+      "field": "ยุงทอง",
+      "fieldEn": "Yungthong",
+      "operator": "Chevron Pattani",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Pattani; master_mapping (หน้าการผลิต): Chevron Pattani; sale_master_mapping (หน้า Sales เดิม): PTTEP Siam"
+    },
+    {
+      "id": "draft-arthit",
+      "field": "อาทิตย์",
+      "fieldEn": "Arthit",
+      "operator": "PTTEP",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP; master_mapping (หน้าการผลิต): PTTEP; sale_master_mapping (หน้า Sales เดิม): PTTEP"
+    },
+    {
+      "id": "draft-g8-50",
+      "field": "G8/50",
+      "fieldEn": "G8/50",
+      "operator": "PTTEPI",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI"
+    },
+    {
+      "id": "draft-g12-48",
+      "field": "G12/48",
+      "fieldEn": "G12/48",
+      "operator": "PTTEPI",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI"
+    },
+    {
+      "id": "draft-g1-61",
+      "field": "G1/61",
+      "fieldEn": "G1/61",
+      "operator": "PTTEP ED",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP ED; master_mapping (หน้าการผลิต): PTTEP ED; sale_master_mapping (หน้า Sales เดิม): PTTEP ED"
+    },
+    {
+      "id": "draft-g2-61",
+      "field": "G2/61",
+      "fieldEn": "G2/61",
+      "operator": "PTTEP ED",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP ED; master_mapping (หน้าการผลิต): PTTEP ED; sale_master_mapping (หน้า Sales เดิม): PTTEP ED"
+    },
+    {
+      "id": "draft-jasmine",
+      "field": "จัสมิน",
+      "fieldEn": "Jasmine",
+      "operator": "Valeura",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Busarakram, Valeura; master_mapping (หน้าการผลิต): Valeura Energy Jasmine; sale_master_mapping (หน้า Sales เดิม): Valeura"
+    },
+    {
+      "id": "draft-manora",
+      "field": "มโนราห์",
+      "fieldEn": "Manora",
+      "operator": "Valeura",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Busarakram, Valeura; master_mapping (หน้าการผลิต): Valeura; sale_master_mapping (หน้า Sales เดิม): Valeura"
+    },
+    {
+      "id": "draft-nongyao",
+      "field": "นงเยาว์",
+      "fieldEn": "Nongyao",
+      "operator": "Valeura",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Busarakram, Valeura; master_mapping (หน้าการผลิต): Valeura; sale_master_mapping (หน้า Sales เดิม): Valeura"
+    },
+    {
+      "id": "draft-bualuang",
+      "field": "บัวหลวง",
+      "fieldEn": "Bualuang",
+      "operator": "Medco",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Medco; master_mapping (หน้าการผลิต): Medco; sale_master_mapping (หน้า Sales เดิม): Medco"
+    },
+    {
+      "id": "draft-rossukon",
+      "field": "รสสุคนธ์",
+      "fieldEn": "Rossukon",
+      "operator": "Northern Gulf Petroleum",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Northern Gulf Petroleum; master_mapping (หน้าการผลิต): Northern Gulf Petroleum; sale_master_mapping (หน้า Sales เดิม): Valeura"
+    },
+    {
+      "id": "draft-vasana",
+      "field": "วาสนา",
+      "fieldEn": "Vasana",
+      "operator": "Valeura",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Valeura; master_mapping (หน้าการผลิต): Valeura; sale_master_mapping (หน้า Sales เดิม): Valeura"
+    },
+    {
+      "id": "draft-bongkot-jv-b16-17",
+      "field": "Bongkot_JV(B16 17)",
+      "fieldEn": "Bongkot JV (B16 17)",
+      "operator": "PTTEP",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP"
+    },
+    {
+      "id": "draft-bongkot-sole-risk",
+      "field": "Bongkot Sole-Risk",
+      "fieldEn": "Bongkot Sole-Risk",
+      "operator": "PTTEP",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP"
+    },
+    {
+      "id": "draft-south-bongkot",
+      "field": "บงกตใต้",
+      "fieldEn": "South Bongkot",
+      "operator": "PTTEP",
+      "status": "draft",
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP"
     }
   ]
 }

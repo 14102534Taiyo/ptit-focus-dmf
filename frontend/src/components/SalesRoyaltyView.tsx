@@ -468,7 +468,7 @@ export function SalesRoyaltyView({
               สถิติยอดจำหน่ายปิโตรเลียมและค่าภาคหลวง (Petroleum Sales & Royalty)
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              ข้อมูลจากแบบรายงานการจำหน่ายปิโตรเลียม กรมเชื้อเพลิงธรรมชาติ (DMF)
+              ข้อมูลจากแบบรายงานการจำหน่ายปิโตรเลียม กรมเชื้อเพลิงธรรมชาติ (DMF) · * ผู้ดำเนินการยังเป็นค่าร่าง รอยืนยัน
             </p>
           </div>
 
@@ -540,6 +540,9 @@ export function SalesRoyaltyView({
                   </td>
                   <td className="py-2 px-3 text-slate-600 dark:text-slate-400">
                     {r.ผู้ดำเนินการ}
+                    {r.ผู้ดำเนินการ_สถานะ === "draft" && (
+                      <span title="ผู้ดำเนินการยังเป็นค่าร่าง รอยืนยัน" className="ml-1 text-amber-700 dark:text-amber-300">*</span>
+                    )}
                   </td>
                   <td className="py-2 px-3">
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">

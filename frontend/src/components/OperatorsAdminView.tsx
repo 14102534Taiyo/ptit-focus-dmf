@@ -1,5 +1,6 @@
 "use client";
 
+import { OperatorRecheckList } from "@/components/OperatorRecheckList";
 import React, { useEffect, useMemo, useState } from "react";
 import { History, Loader2, Plus, Save, Search, Trash2, TriangleAlert, ExternalLink } from "lucide-react";
 import { ProductionRecord } from "@/types/hydrocarbon";
@@ -253,6 +254,8 @@ export function OperatorsAdminView({ rawRecords, availableYears, loadedYears, en
 
       <GithubAccessPanel access={access} />
 
+      <OperatorRecheckList />
+
       {/* Coverage */}
       <section className="glass-panel flex flex-wrap items-center gap-4 p-4" aria-label="ความครบถ้วน">
         <div className="min-w-60 flex-1">
@@ -397,6 +400,15 @@ export function OperatorsAdminView({ rawRecords, availableYears, loadedYears, en
                   {periods.map((p) => (
                     <fieldset key={p.id} disabled={readOnly} className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
                       <legend className="px-1 text-xs font-semibold text-slate-500 dark:text-slate-400">{ymText(p.from) || "ตั้งแต่ต้น"} – {ymText(p.to) || "ปัจจุบัน"}</legend>
+                      {p.status === "draft" && (
+                        <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+                          <span className="font-semibold">ค่าร่าง รอยืนยัน</span>
+                          <span>คัดลอกมาจาก Mapping เดิม ยังไม่มีหลักฐาน</span>
+                          <button type="button" onClick={() => update(p.id, { status: undefined })} className="ml-auto min-h-9 rounded-lg border border-amber-300 bg-white px-3 font-semibold text-amber-900 hover:bg-amber-100 dark:border-amber-500/40 dark:bg-transparent dark:text-amber-200">
+                            ยืนยันแล้ว
+                          </button>
+                        </div>
+                      )}
                       <div className="grid gap-3 lg:grid-cols-[1fr_1fr_1fr]">
                         <div>
                           <span className="text-xs font-medium text-slate-500 dark:text-slate-400">ตั้งแต่</span>

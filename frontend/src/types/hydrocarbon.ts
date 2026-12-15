@@ -103,6 +103,14 @@ export interface SalesRecord {
   ส่งออก_บาร์เรล?: number | null;
   ส่งออก_มูลค่า_บาท?: number | null;
   ส่งออก_ค่าภาคหลวง_บาท?: number | null;
+  /** PTIT English field name, area and report order (data/sale_field_names.json) */
+  Field_EN?: string;
+  PTIT_Area?: string;
+  PTIT_Order?: number;
+  Operator_Field_EN?: string;
+  ชื่ออังกฤษ_ที่มา?: string;
+  /** confirmed = recorded period, draft = period still to be confirmed, mapping = old sales mapping only */
+  ผู้ดำเนินการ_สถานะ?: "confirmed" | "draft" | "mapping";
   /** Crude only: total − export. */
   ในประเทศ_บาร์เรล?: number | null;
   ในประเทศ_มูลค่า_บาท?: number | null;

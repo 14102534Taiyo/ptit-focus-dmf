@@ -1,0 +1,399 @@
+{
+  "note": "คู่ผู้ดำเนินการที่ต้องตรวจซ้ำ — แหล่งข้อมูลขัดกัน ต้องหาหลักฐาน (เช่น ประกาศกรมเชื้อเพลิงธรรมชาติ, รายงานบริษัท) แล้วบันทึกผลใน finding และแก้ช่วงผู้ดำเนินการในหน้า admin",
+  "created": "2026-12-15",
+  "items": [
+    {
+      "id": "recheck-l53",
+      "field_en": "L53",
+      "field_th": [
+        "AA",
+        "L53A",
+        "L53D",
+        "L53G",
+        "ดีดี",
+        "L53-2",
+        "South AA",
+        "แอล 53 บี"
+      ],
+      "draft": "Pan Orient",
+      "candidates": [
+        {
+          "operator": "Pan Orient",
+          "sources": [
+            "PTIT Sale_Dec25",
+            "master_mapping (หน้าการผลิต)",
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        },
+        {
+          "operator": "CNPCHK",
+          "sources": [
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        },
+        {
+          "operator": "PTTEPI",
+          "sources": [
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        }
+      ],
+      "status": "ต้องตรวจสอบ",
+      "finding": "",
+      "question": "ไฟล์ DMF แยกแหล่งย่อย AA, L53A และ ดีดี ซึ่งไฟล์หน้า Sales เดิมให้ผู้ดำเนินการต่างกัน (CNPCHK / Pan Orient / PTTEPI) แต่ PTIT รวมเป็น Pan Orient / L53 ทั้งหมด — แต่ละแหล่งย่อยอยู่ในแปลงไหนและใครเป็นผู้ดำเนินการ"
+    },
+    {
+      "id": "recheck-burapa",
+      "field_en": "Burapa",
+      "field_th": [
+        "บูรพา"
+      ],
+      "draft": "UAC Utilities",
+      "candidates": [
+        {
+          "operator": "Siam MOECO",
+          "sources": [
+            "PTIT Sale_Dec25"
+          ]
+        },
+        {
+          "operator": "UAC Utilities",
+          "sources": [
+            "master_mapping (หน้าการผลิต)",
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        }
+      ],
+      "status": "ต้องตรวจสอบ",
+      "finding": "",
+      "question": "Siam MOECO (ชีต PTIT) หรือ UAC Utilities (ไฟล์หน้าการผลิต) — ผู้ดำเนินการปัจจุบันของแปลงบูรพาคือใคร และเปลี่ยนเมื่อไร"
+    },
+    {
+      "id": "recheck-pailin",
+      "field_en": "Pailin",
+      "field_th": [
+        "ไพลิน"
+      ],
+      "draft": "Chevron Thailand",
+      "candidates": [
+        {
+          "operator": "Chevron Thailand",
+          "sources": [
+            "PTIT Sale_Dec25",
+            "master_mapping (หน้าการผลิต)"
+          ]
+        },
+        {
+          "operator": "Chevron Offshore",
+          "sources": [
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        }
+      ],
+      "status": "ต้องตรวจสอบ",
+      "finding": "",
+      "question": "Chevron Thailand หรือ Chevron Offshore — ตรวจว่าแหล่งนี้อยู่ในสัญญาของบริษัทใด"
+    },
+    {
+      "id": "recheck-north-pailin",
+      "field_en": "North Pailin",
+      "field_th": [
+        "ไพลินเหนือ"
+      ],
+      "draft": "Chevron Thailand",
+      "candidates": [
+        {
+          "operator": "Chevron Thailand",
+          "sources": [
+            "PTIT Sale_Dec25",
+            "master_mapping (หน้าการผลิต)"
+          ]
+        },
+        {
+          "operator": "Chevron Offshore",
+          "sources": [
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        }
+      ],
+      "status": "ต้องตรวจสอบ",
+      "finding": "",
+      "question": "Chevron Thailand หรือ Chevron Offshore — ตรวจว่าแหล่งนี้อยู่ในสัญญาของบริษัทใด"
+    },
+    {
+      "id": "recheck-benchamas",
+      "field_en": "Benchamas",
+      "field_th": [
+        "เบญจมาศ"
+      ],
+      "draft": "Chevron Offshore",
+      "candidates": [
+        {
+          "operator": "Chevron Offshore",
+          "sources": [
+            "PTIT Sale_Dec25",
+            "master_mapping (หน้าการผลิต)"
+          ]
+        },
+        {
+          "operator": "Chevron Thailand",
+          "sources": [
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        }
+      ],
+      "status": "ต้องตรวจสอบ",
+      "finding": "",
+      "question": "Chevron Thailand หรือ Chevron Offshore — ตรวจว่าแหล่งนี้อยู่ในสัญญาของบริษัทใด"
+    },
+    {
+      "id": "recheck-maliwan",
+      "field_en": "Maliwan",
+      "field_th": [
+        "มะลิวัลย์"
+      ],
+      "draft": "Chevron Offshore",
+      "candidates": [
+        {
+          "operator": "Chevron Offshore",
+          "sources": [
+            "PTIT Sale_Dec25"
+          ]
+        },
+        {
+          "operator": "Chevron Thailand",
+          "sources": [
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        }
+      ],
+      "status": "ต้องตรวจสอบ",
+      "finding": "",
+      "question": "Chevron Thailand หรือ Chevron Offshore — ตรวจว่าแหล่งนี้อยู่ในสัญญาของบริษัทใด"
+    },
+    {
+      "id": "recheck-chaba",
+      "field_en": "Chaba",
+      "field_th": [
+        "ชบา"
+      ],
+      "draft": "Chevron Offshore",
+      "candidates": [
+        {
+          "operator": "Chevron Offshore",
+          "sources": [
+            "PTIT Sale_Dec25",
+            "master_mapping (หน้าการผลิต)"
+          ]
+        },
+        {
+          "operator": "Chevron Thailand",
+          "sources": [
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        }
+      ],
+      "status": "ต้องตรวจสอบ",
+      "finding": "",
+      "question": "Chevron Thailand หรือ Chevron Offshore — ตรวจว่าแหล่งนี้อยู่ในสัญญาของบริษัทใด"
+    },
+    {
+      "id": "recheck-lanta",
+      "field_en": "Lanta",
+      "field_th": [
+        "ลันตา"
+      ],
+      "draft": "Chevron Offshore",
+      "candidates": [
+        {
+          "operator": "Chevron Offshore",
+          "sources": [
+            "PTIT Sale_Dec25"
+          ]
+        },
+        {
+          "operator": "Chevron Thailand",
+          "sources": [
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        }
+      ],
+      "status": "ต้องตรวจสอบ",
+      "finding": "",
+      "question": "Chevron Thailand หรือ Chevron Offshore — ตรวจว่าแหล่งนี้อยู่ในสัญญาของบริษัทใด"
+    },
+    {
+      "id": "recheck-surin",
+      "field_en": "Surin",
+      "field_th": [
+        "สุรินทร์"
+      ],
+      "draft": "Chevron Offshore",
+      "candidates": [
+        {
+          "operator": "Chevron Offshore",
+          "sources": [
+            "PTIT Sale_Dec25"
+          ]
+        },
+        {
+          "operator": "Chevron Thailand",
+          "sources": [
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        }
+      ],
+      "status": "ต้องตรวจสอบ",
+      "finding": "",
+      "question": "Chevron Thailand หรือ Chevron Offshore — ตรวจว่าแหล่งนี้อยู่ในสัญญาของบริษัทใด"
+    },
+    {
+      "id": "recheck-yungthong",
+      "field_en": "Yungthong",
+      "field_th": [
+        "ยุงทอง"
+      ],
+      "draft": "Chevron Pattani",
+      "candidates": [
+        {
+          "operator": "Chevron Pattani",
+          "sources": [
+            "PTIT Sale_Dec25",
+            "master_mapping (หน้าการผลิต)"
+          ]
+        },
+        {
+          "operator": "PTTEP Siam",
+          "sources": [
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        }
+      ],
+      "status": "ต้องตรวจสอบ",
+      "finding": "",
+      "question": "Chevron Pattani หรือ PTTEP Siam — ตรวจผู้ดำเนินการแปลงที่แหล่งยุงทองอยู่"
+    },
+    {
+      "id": "recheck-jasmine",
+      "field_en": "Jasmine",
+      "field_th": [
+        "จัสมิน"
+      ],
+      "draft": "Valeura",
+      "candidates": [
+        {
+          "operator": "Busarakram",
+          "sources": [
+            "PTIT Sale_Dec25"
+          ]
+        },
+        {
+          "operator": "Valeura",
+          "sources": [
+            "PTIT Sale_Dec25",
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        },
+        {
+          "operator": "Valeura Energy Jasmine",
+          "sources": [
+            "master_mapping (หน้าการผลิต)"
+          ]
+        }
+      ],
+      "status": "ต้องตรวจสอบ",
+      "finding": "",
+      "question": "เปลี่ยนจาก Busarakram เป็น Valeura เมื่อไร (ชีตข้อมูล PTIT ให้วันที่ไม่ตรงกัน) และควรแสดงชื่อ Valeura หรือชื่อบริษัทย่อย"
+    },
+    {
+      "id": "recheck-manora",
+      "field_en": "Manora",
+      "field_th": [
+        "มโนราห์"
+      ],
+      "draft": "Valeura",
+      "candidates": [
+        {
+          "operator": "Busarakram",
+          "sources": [
+            "PTIT Sale_Dec25"
+          ]
+        },
+        {
+          "operator": "Valeura",
+          "sources": [
+            "PTIT Sale_Dec25",
+            "master_mapping (หน้าการผลิต)",
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        }
+      ],
+      "status": "ต้องตรวจสอบ",
+      "finding": "",
+      "question": "เปลี่ยนจาก Busarakram เป็น Valeura เมื่อไร (ชีตข้อมูล PTIT ให้วันที่ไม่ตรงกัน) และควรแสดงชื่อ Valeura หรือชื่อบริษัทย่อย"
+    },
+    {
+      "id": "recheck-nongyao",
+      "field_en": "Nongyao",
+      "field_th": [
+        "นงเยาว์"
+      ],
+      "draft": "Valeura",
+      "candidates": [
+        {
+          "operator": "Busarakram",
+          "sources": [
+            "PTIT Sale_Dec25"
+          ]
+        },
+        {
+          "operator": "Valeura",
+          "sources": [
+            "PTIT Sale_Dec25",
+            "master_mapping (หน้าการผลิต)",
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        }
+      ],
+      "status": "ต้องตรวจสอบ",
+      "finding": "",
+      "question": "เปลี่ยนจาก Busarakram เป็น Valeura เมื่อไร (ชีตข้อมูล PTIT ให้วันที่ไม่ตรงกัน) และควรแสดงชื่อ Valeura หรือชื่อบริษัทย่อย"
+    },
+    {
+      "id": "recheck-rossukon",
+      "field_en": "Rossukon",
+      "field_th": [
+        "รสสุคนธ์"
+      ],
+      "draft": "Northern Gulf Petroleum",
+      "candidates": [
+        {
+          "operator": "Northern Gulf Petroleum",
+          "sources": [
+            "PTIT Sale_Dec25",
+            "master_mapping (หน้าการผลิต)"
+          ]
+        },
+        {
+          "operator": "Valeura",
+          "sources": [
+            "sale_master_mapping (หน้า Sales เดิม)"
+          ]
+        }
+      ],
+      "status": "ต้องตรวจสอบ",
+      "finding": "",
+      "question": "Northern Gulf Petroleum หรือ Valeura — ตรวจผู้ถือสิทธิ/ผู้ดำเนินการของแปลง G6/48"
+    },
+    {
+      "id": "recheck-old-fields",
+      "field_en": "แหล่งเก่าที่ไม่มีในไฟล์ PTIT",
+      "field_th": [],
+      "draft": "",
+      "candidates": [],
+      "status": "ต้องตรวจสอบ",
+      "finding": "",
+      "question": "แหล่งเก่า (หยุดขายก่อนปี 2566) เช่น Erawan, Platong, Satun, Bongkot, Songkhla ยังไม่มีผู้ดำเนินการรายช่วงเวลา และชื่ออังกฤษของแหล่งเหล่านี้เป็นชื่อเสนอ รอยืนยัน"
+    }
+  ]
+}
