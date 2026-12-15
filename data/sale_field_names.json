@@ -1,0 +1,857 @@
+{
+ "note": "ชื่อแหล่งภาษาอังกฤษและลำดับตามรายงาน Sale ของ PTIT (Field Name [PEIT], ลำดับ A.Sirikit … ZM.Vasana). source \"PTIT Sale 2023–2025\" = จากไฟล์ PTIT; \"เสนอ — รอยืนยัน\" = แหล่งเก่าที่ไฟล์ PTIT ไม่มี ต้องให้ทีม PTIT ตรวจ. order = ลำดับในรายงาน (บนบกและทะเลแยกกันตาม area)",
+ "fields": {
+  "AA": {
+   "field_en": "L53",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 14
+  },
+  "Bongkot Sole-Risk": {
+   "field_en": "Bongkot Sole-Risk",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 107
+  },
+  "Bongkot_JV(B16 17)": {
+   "field_en": "Bongkot JV (B16 17)",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 106
+  },
+  "G1/61": {
+   "field_en": "G1/61",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 33
+  },
+  "G12/48": {
+   "field_en": "G12/48",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 32
+  },
+  "G2/61": {
+   "field_en": "G2/61",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 34
+  },
+  "G8/50": {
+   "field_en": "G8/50",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 31
+  },
+  "L1/64 บึงหญ้า": {
+   "field_en": "Bung Ya (L1/64)",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 17
+  },
+  "L1/64_บึงหญ้า": {
+   "field_en": "Bung Ya (L1/64)",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 17
+  },
+  "L33": {
+   "field_en": "L33",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 13
+  },
+  "L33-8": {
+   "field_en": "L33",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 13
+  },
+  "L53-2": {
+   "field_en": "L53",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 14
+  },
+  "L53A": {
+   "field_en": "L53",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 14
+  },
+  "L53D": {
+   "field_en": "L53",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 14
+  },
+  "L53G": {
+   "field_en": "L53",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 14
+  },
+  "North Trat U3": {
+   "field_en": "North Trat",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 121
+  },
+  "North Trat U5": {
+   "field_en": "North Trat",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 121
+  },
+  "North West Moragot": {
+   "field_en": "Northwest Morakot",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 122
+  },
+  "POE Na Sanun East": {
+   "field_en": "East Na Sanun",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 11
+  },
+  "S1_EGAT": {
+   "field_en": "Sirikit",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 1
+  },
+  "S1_NGV": {
+   "field_en": "Sirikit",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 1
+  },
+  "S1_Nongtoom-A": {
+   "field_en": "Sirikit",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 1
+  },
+  "S1_Pratu Tao-A": {
+   "field_en": "Sirikit",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 1
+  },
+  "S1_Thai Housewives": {
+   "field_en": "Sirikit",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 1
+  },
+  "S1_เสาเถียร": {
+   "field_en": "Sirikit",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 1
+  },
+  "South AA": {
+   "field_en": "L53",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 14
+  },
+  "WBEXT-3": {
+   "field_en": "Wichian Buri (Extension)",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 9
+  },
+  "กะพง": {
+   "field_en": "Kaphong",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 114
+  },
+  "กะพง 10A": {
+   "field_en": "Kaphong",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 114
+  },
+  "กะพง U3": {
+   "field_en": "Kaphong",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 114
+  },
+  "กะพง_10A": {
+   "field_en": "Kaphong",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 114
+  },
+  "กะพง_U3": {
+   "field_en": "Kaphong",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 114
+  },
+  "กำแพงแสน": {
+   "field_en": "Kamphaeng Saen",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 4
+  },
+  "กุ้ง": {
+   "field_en": "Kung",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 115
+  },
+  "กุ้งเหนือ": {
+   "field_en": "North Kung",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 120
+  },
+  "จักรวาล": {
+   "field_en": "Jakrawan",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 113
+  },
+  "จักรวาลตะวันตก": {
+   "field_en": "West Jakrawan",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 146
+  },
+  "จัสมิน": {
+   "field_en": "Jasmine",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 35
+  },
+  "จามจุรีเหนือ": {
+   "field_en": "North Jamjuree",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 119
+  },
+  "ชบา": {
+   "field_en": "Chaba",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 26
+  },
+  "ดารา": {
+   "field_en": "Dara",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 108
+  },
+  "ดีดี": {
+   "field_en": "L53",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 14
+  },
+  "ตราด": {
+   "field_en": "10A & 11A",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 19
+  },
+  "ตราด 11A": {
+   "field_en": "Trat",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 145
+  },
+  "ตราด U3": {
+   "field_en": "Trat",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 145
+  },
+  "ตราด_11A": {
+   "field_en": "10A & 11A",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 19
+  },
+  "ตราด_U3": {
+   "field_en": "Trat",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 145
+  },
+  "ตราดเหนือ_U3": {
+   "field_en": "North Trat",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 121
+  },
+  "ตราดเหนือ_U5": {
+   "field_en": "10A & 11A",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 19
+  },
+  "ตราดเหนือด้านตะวันออก_U3": {
+   "field_en": "East North Trat",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 109
+  },
+  "ตราดใต้": {
+   "field_en": "South Trat",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 141
+  },
+  "ทานตะวัน": {
+   "field_en": "Tantawan",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 144
+  },
+  "นงเยาว์": {
+   "field_en": "Nongyao",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 37
+  },
+  "นางนวล": {
+   "field_en": "Nang Nuan",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 116
+  },
+  "นาสนุนตะวันออก": {
+   "field_en": "East Na Sanun",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 11
+  },
+  "น้ำพอง": {
+   "field_en": "Nam Phong",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 2
+  },
+  "บงกช": {
+   "field_en": "Bongkot",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 105
+  },
+  "บงกตใต้": {
+   "field_en": "South Bongkot",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 135
+  },
+  "บรรพต": {
+   "field_en": "Banpot",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 104
+  },
+  "บรรพตใต้": {
+   "field_en": "South Banpot",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 134
+  },
+  "บัวหลวง": {
+   "field_en": "Bualuang",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 38
+  },
+  "บึงกระเทียม": {
+   "field_en": "Bung Krathiam",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 101
+  },
+  "บึงม่วง": {
+   "field_en": "Bung Muang",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 102
+  },
+  "บึงหญ้า": {
+   "field_en": "Bung Ya",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 103
+  },
+  "บึงหญ้าหนองสา": {
+   "field_en": "West Bung Ya & Nong Sa",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 18
+  },
+  "บูรพา": {
+   "field_en": "Burapa",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 15
+  },
+  "บ่อรังเหนือ": {
+   "field_en": "North Borang",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 12
+  },
+  "บ้านดอนสนวน": {
+   "field_en": "Ban Don Sanuan",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 100
+  },
+  "ปลาทอง": {
+   "field_en": "Platong",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 126
+  },
+  "ปลาทอง U2 ตะวันตกเฉียงใต้": {
+   "field_en": "Southwest Platong",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 142
+  },
+  "ปลาทอง U3": {
+   "field_en": "Platong",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 126
+  },
+  "ปลาทอง_U3": {
+   "field_en": "Platong",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 126
+  },
+  "ปลาทองตะวันตกเฉียงใต้": {
+   "field_en": "Southwest Platong",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 142
+  },
+  "ปลาทองตะวันตกเฉียงใต้_U2": {
+   "field_en": "Southwest Platong",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 142
+  },
+  "ปลาทองใต้": {
+   "field_en": "South Platong",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 139
+  },
+  "ปลาหมึก": {
+   "field_en": "Plamuk",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 125
+  },
+  "ปลาแดง": {
+   "field_en": "Pladang",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 124
+  },
+  "ปะการัง": {
+   "field_en": "Pakarang",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 123
+  },
+  "ปะการังใต้": {
+   "field_en": "South Pakarang",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 138
+  },
+  "ฟูนาน": {
+   "field_en": "Funan",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 111
+  },
+  "มรกต": {
+   "field_en": "Morakot",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 21
+  },
+  "มรกต_G7/50": {
+   "field_en": "Morakot G7/50",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 22
+  },
+  "มรกตตะวันตกเฉียงเหนือ": {
+   "field_en": "Northwest Morakot",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 122
+  },
+  "มะลิวัลย์": {
+   "field_en": "Maliwan",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 25
+  },
+  "มโนราห์": {
+   "field_en": "Manora",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 36
+  },
+  "ยะลา": {
+   "field_en": "Yala",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 147
+  },
+  "ยะลา 10A": {
+   "field_en": "Yala",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 147
+  },
+  "ยะลา U2": {
+   "field_en": "Yala",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 147
+  },
+  "ยะลา U3": {
+   "field_en": "Yala",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 147
+  },
+  "ยะลา_10A": {
+   "field_en": "10A & 11A",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 19
+  },
+  "ยะลา_U2": {
+   "field_en": "Yala",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 147
+  },
+  "ยะลา_U3": {
+   "field_en": "Yala",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 147
+  },
+  "ยุงทอง": {
+   "field_en": "Yungthong",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 29
+  },
+  "รสสุคนธ์": {
+   "field_en": "Rossukon",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 39
+  },
+  "ราชพฤกษ์": {
+   "field_en": "Ratchaphruek",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 127
+  },
+  "ลันตา": {
+   "field_en": "Lanta",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 27
+  },
+  "วังไผ่สูง": {
+   "field_en": "Wang Phai Sung",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 8
+  },
+  "วาสนา": {
+   "field_en": "Vasana",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 40
+  },
+  "วิเชียรบุรีศรีเทพ": {
+   "field_en": "Wichian Buri & Srithep",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 10
+  },
+  "วิเชียรบุรีส่วนขยาย-3": {
+   "field_en": "Wichian Buri (Extension)",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 9
+  },
+  "สงขลา": {
+   "field_en": "Songkhla",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 129
+  },
+  "สงขลา จี": {
+   "field_en": "Songkhla G",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 133
+  },
+  "สงขลา ซี": {
+   "field_en": "Songkhla C",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 130
+  },
+  "สงขลา ดี": {
+   "field_en": "Songkhla D",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 131
+  },
+  "สงขลา อี": {
+   "field_en": "Songkhla E",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 132
+  },
+  "สตูล": {
+   "field_en": "Satun",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 128
+  },
+  "สตูลใต้": {
+   "field_en": "South Satun",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 140
+  },
+  "สังขจาย": {
+   "field_en": "Sangkajai",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 6
+  },
+  "สังขจาย C": {
+   "field_en": "Sangkajai",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 6
+  },
+  "สินภูฮ่อม": {
+   "field_en": "Sinphuhorm",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 3
+  },
+  "สินภูฮ่อม_E5N": {
+   "field_en": "Sinphuhorm",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 3
+  },
+  "สินภูฮ่อม_EU1": {
+   "field_en": "Sinphuhorm",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 3
+  },
+  "สิริกิติ์": {
+   "field_en": "Sirikit",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 1
+  },
+  "สิริกิติ์ (LPG*, kgs.)": {
+   "field_en": "Sirikit",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 1
+  },
+  "สิริกิติ์_(LPG*,_kgs.)": {
+   "field_en": "Sirikit (LPG)",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 1
+  },
+  "สิริกิติ์_EGAT": {
+   "field_en": "Sirikit",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 1
+  },
+  "สิริกิติ์_NGV": {
+   "field_en": "Sirikit",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 1
+  },
+  "สิริกิติ์_กลุ่มแม่บ้าน": {
+   "field_en": "Sirikit",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 1
+  },
+  "สิริกิติ์_ประดู่เฒ่า_A": {
+   "field_en": "Sirikit",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 1
+  },
+  "สิริกิติ์_หนองตูม_A": {
+   "field_en": "Sirikit",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 1
+  },
+  "สิริกิติ์_เสาเถียร": {
+   "field_en": "Sirikit",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 1
+  },
+  "สุราษฏร์": {
+   "field_en": "Surat",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 143
+  },
+  "สุรินทร์": {
+   "field_en": "Surin",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 28
+  },
+  "หนองผักชี จี": {
+   "field_en": "Nong Phak Chi",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 7
+  },
+  "หนองผักชี_จี": {
+   "field_en": "Nong Phak Chi",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 7
+  },
+  "หนองผักชี_ซี": {
+   "field_en": "Nong Phak Chi",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 7
+  },
+  "หนองผักชี_ดี": {
+   "field_en": "Nong Phak Chi",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 7
+  },
+  "หนองผักชี_บี": {
+   "field_en": "Nong Phak Chi",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 7
+  },
+  "หนองผักชี_เอ": {
+   "field_en": "Nong Phak Chi",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 7
+  },
+  "อรุโณทัย": {
+   "field_en": "Arunothai",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 16
+  },
+  "อาทิตย์": {
+   "field_en": "Arthit",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 30
+  },
+  "อาทิตย์เหนือ": {
+   "field_en": "North Arthit",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 117
+  },
+  "อู่ทอง": {
+   "field_en": "U Thong",
+   "area": "Onshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 5
+  },
+  "เบญจมาศ": {
+   "field_en": "Benchamas",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 24
+  },
+  "เบญจมาศเหนือ": {
+   "field_en": "North Benchamas",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 118
+  },
+  "เอราวัณ": {
+   "field_en": "Erawan",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 110
+  },
+  "แอล 53 บี": {
+   "field_en": "L53",
+   "area": "Onshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 14
+  },
+  "โกมินทร์": {
+   "field_en": "Gomin",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 112
+  },
+  "โกมินทร์ใต้": {
+   "field_en": "South Gomin",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 136
+  },
+  "ไพลิน": {
+   "field_en": "Pailin",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 20
+  },
+  "ไพลินเหนือ": {
+   "field_en": "North Pailin",
+   "area": "Offshore",
+   "source": "PTIT Sale 2023–2025",
+   "order": 23
+  },
+  "ไพลินใต้": {
+   "field_en": "South Pailin",
+   "area": "Offshore",
+   "source": "เสนอ — รอยืนยัน",
+   "order": 137
+  }
+ }
+}

@@ -1045,6 +1045,38 @@ def build_production_payload(df_year):
     })
 
 
+SALE_FIELD_NAMES_JSON = DATA_DIR / "sale_field_names.json"
+
+
+def load_sale_field_names():
+    """Thai DMF field name -> PTIT English name, area and report order (from the PTIT Sale workbooks)."""
+    try:
+        with open(SALE_FIELD_NAMES_JSON, 'r', encoding='utf-8') as f:
+            return json.load(f).get('fields', {})
+    except FileNotFoundError:
+        return {}
+    except Exception as ex:
+        print(f"   [WARN] Could not read {SALE_FIELD_NAMES_JSON.name}: {ex}")
+        return {}
+
+
+def add_ptit_field_names(df):
+    names = load_sale_field_names()
+    raw = df['แหล่ง_ไฟล์ดิบ'].astype(str)
+    info = raw.map(lambda n: names.get(n) or names.get(n.strip()) or {})
+    df['Field_EN'] = [i.get('field_en') or n for i, n in zip(info, raw)]
+    df['PTIT_Area'] = [i.get('area') or ('Onshore' if a == 'บนบก' else 'Offshore' if a == 'ในทะเล' else '')
+                       for i, a in zip(info, df['พื้นที่'])]
+    df['PTIT_Order'] = [int(i.get('order', 999)) for i in info]
+    df['ชื่ออังกฤษ_ที่มา'] = [i.get('source', 'ไม่มีในตารางชื่อ') for i in info]
+    df['Operator_Field_EN'] = [f"{op} / {fe}" if op and op != 'ไม่ระบุ' else fe
+                               for op, fe in zip(df['ผู้ดำเนินการ'], df['Field_EN'])]
+    unnamed = sorted(set(raw[info.map(len) == 0]))
+    if unnamed:
+        print(f"   [WARN] {len(unnamed)} sales fields lack a PTIT English name: {', '.join(unnamed[:20])}")
+    return df
+
+
 def enrich_sales(df_raw_sales, df_sale_master):
     master = df_sale_master.drop_duplicates('แหล่ง_ไฟล์ดิบ') if 'แหล่ง_ไฟล์ดิบ' in df_sale_master.columns else df_sale_master
     df = pd.merge(df_raw_sales, master, on='แหล่ง_ไฟล์ดิบ', how='left')
@@ -1052,6 +1084,7 @@ def enrich_sales(df_raw_sales, df_sale_master):
         if col not in df.columns:
             df[col] = None
         df[col] = df[col].fillna('ไม่ระบุ')
+    df = add_ptit_field_names(df)
     df['_y'] = df['ปี'].astype(int)
     df = df.sort_values(['_y', 'ลำดับเดือน', 'ประเภทปิโตรเลียม', 'แหล่ง_ไฟล์ดิบ']).drop(columns=['_y'])
     return df.reset_index(drop=True)
