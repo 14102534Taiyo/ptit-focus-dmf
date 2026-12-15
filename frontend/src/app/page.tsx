@@ -17,6 +17,8 @@ import salesDataRaw from "../../public/data/sales_master.json";
 import manifestRaw from "../../public/data/sync_manifest.json";
 import yearsIndexRaw from "../../public/data/years_index.json";
 import fieldGroupsRaw from "../../public/data/field_groups.json";
+import exportSummaryRaw from "../../public/data/sales_export_summary.json";
+import { ExportSummaryData } from "@/lib/sales-export";
 import { FieldGroupRow } from "@/lib/field-tracker";
 import {
   ProductionMasterData,
@@ -31,6 +33,7 @@ import { applyOperatorChanges } from "@/lib/operator-changes";
 
 const prodBase = prodDataRaw as unknown as ProductionMasterData;
 const salesBase = salesDataRaw as unknown as SalesMasterData;
+const exportSummary = exportSummaryRaw as unknown as ExportSummaryData;
 const manifest = manifestRaw as unknown as SyncManifest;
 const yearsIndex = yearsIndexRaw as unknown as YearsIndex;
 const fieldGroups = fieldGroupsRaw as unknown as { generated?: string; rows: FieldGroupRow[] };
@@ -155,6 +158,7 @@ export default function Home() {
             onYearSelected={saleYears.ensureYear}
             loadingYear={saleYears.loadingYear}
             errorYear={saleYears.errorYear}
+            exportYears={exportSummary.years}
           />
         )}
 

@@ -19,6 +19,7 @@ import math
 from pathlib import Path
 
 import openpyxl
+import numpy as np
 import pandas as pd
 
 # Ensure UTF-8 stdout for Windows consoles
@@ -434,6 +435,80 @@ def parse_sales_file(file_input, filename_label):
         records.append(rec)
 
     return pd.DataFrame(records)
+
+
+# DMF sales files list each crude field's total sales (domestic + export), then repeat the exported part in a
+# separate table at the bottom ("1) บัวหลวง ส่งออกน้ำมันดิบ"). Those rows are a subset of the field rows, so they
+# are folded into the field row as columns instead of being kept as extra rows (which double counted export).
+EXPORT_ROW_RE = re.compile(r'^\s*\d+\s*\)\s*(.+?)\s*ส่งออก\S*\s*$')
+EXPORT_COLUMNS = {
+    'ส่งออก_บาร์เรล': 'ปริมาณการขาย_บาร์เรล',
+    'ส่งออก_มูลค่า_บาท': 'มูลค่าการขาย_บาท',
+    'ส่งออก_ค่าภาคหลวง_บาท': 'ค่าภาคหลวง_บาท',
+}
+DOMESTIC_COLUMNS = {
+    'ในประเทศ_บาร์เรล': 'ส่งออก_บาร์เรล',
+    'ในประเทศ_มูลค่า_บาท': 'ส่งออก_มูลค่า_บาท',
+    'ในประเทศ_ค่าภาคหลวง_บาท': 'ส่งออก_ค่าภาคหลวง_บาท',
+}
+CRUDE = 'น้ำมันดิบ'
+
+
+def field_key(name):
+    return re.sub(r'\s+', '', str(name or ''))
+
+
+def fold_sales_exports(df):
+    """Move export-table rows onto their crude field row as ส่งออก_* columns and add ในประเทศ_* = total − export."""
+    if df is None or df.empty:
+        return df
+    names = df['แหล่ง_ไฟล์ดิบ'].fillna('').astype(str)
+    export_field = names.str.extract(EXPORT_ROW_RE)[0]
+    is_export = export_field.notna()
+    exports = df[is_export].assign(_field=export_field[is_export])
+    out = df[~is_export].copy().reset_index(drop=True)
+
+    crude = out['ประเภทปิโตรเลียม'] == CRUDE
+    for col in EXPORT_COLUMNS:
+        out[col] = np.where(crude, 0.0, np.nan)
+    index = {(str(r['ปี']), int(r['ลำดับเดือน']), field_key(r['แหล่ง_ไฟล์ดิบ'])): i
+             for i, r in out[crude].iterrows()}
+
+    extra, unmatched, over = [], [], []
+    for _, r in exports.iterrows():
+        values = {col: float(r[src] or 0.0) for col, src in EXPORT_COLUMNS.items()}
+        if not any(values.values()):
+            continue  # an empty line in the export table
+        key = (str(r['ปี']), int(r['ลำดับเดือน']), field_key(r['_field']))
+        i = index.get(key)
+        if i is None:
+            # No field row to attach to: keep it as an export-only crude row so the volume is not lost
+            row = r.drop(labels=['_field']).to_dict()
+            row['แหล่ง_ไฟล์ดิบ'] = r['_field']
+            row.update(values)
+            extra.append(row)
+            unmatched.append(f"{key[1]}/{key[0]} {r['_field']}")
+            continue
+        for col, v in values.items():
+            out.at[i, col] += v
+        if out.at[i, 'ส่งออก_บาร์เรล'] > float(out.at[i, 'ปริมาณการขาย_บาร์เรล'] or 0.0) + 0.5:
+            over.append(f"{key[1]}/{key[0]} {r['_field']}")
+
+    if extra:
+        out = pd.concat([out, pd.DataFrame(extra)], ignore_index=True)
+    is_crude = out['ประเภทปิโตรเลียม'] == CRUDE
+    for col, export_col in DOMESTIC_COLUMNS.items():
+        total = out[EXPORT_COLUMNS[export_col]].fillna(0.0)
+        out[col] = np.where(is_crude, total - out[export_col].fillna(0.0), np.nan)
+
+    print(f"   [SALE] Export rows folded into field rows: {int(is_export.sum())} "
+          f"(export-only rows kept {len(extra)})")
+    if unmatched:
+        print(f"   [WARN] Export rows without a matching crude field: {', '.join(unmatched[:20])}")
+    if over:
+        print(f"   [WARN] Export larger than the field's total sales: {', '.join(over[:20])}")
+    return out
+
 
 def build_12month_matrix(df_wide, metric_col, days_dict):
     """
@@ -1005,6 +1080,23 @@ def build_sales_payload(df_year):
     })
 
 
+def build_export_summary(df_sales):
+    """Crude oil sales per year split into export and domestic (for the long-run trend on the Sales page)."""
+    crude = df_sales[df_sales['ประเภทปิโตรเลียม'] == CRUDE]
+    cols = ['ปริมาณการขาย_บาร์เรล', 'มูลค่าการขาย_บาท', 'ค่าภาคหลวง_บาท', *EXPORT_COLUMNS, *DOMESTIC_COLUMNS]
+    years = []
+    for y, g in crude.groupby(crude['ปี'].astype(int)):
+        sums = {c: float(g[c].fillna(0.0).sum()) for c in cols if c in g.columns}
+        exporters = g[g['ส่งออก_บาร์เรล'].fillna(0.0) > 0]['แหล่ง_ไฟล์ดิบ'].nunique()
+        years.append({'year': int(y), 'months': sorted({int(m) for m in g['ลำดับเดือน']}),
+                      'export_fields': int(exporters), **sums})
+    return clean_for_json({
+        'generated': datetime.datetime.now().isoformat(),
+        'note': 'น้ำมันดิบ: ยอดขายของแหล่ง (รวมส่งออก) · ส่งออกจากตารางส่งออกท้ายไฟล์ DMF · ในประเทศ = รวม − ส่งออก',
+        'years': years,
+    })
+
+
 def months_by_year(df):
     if df is None or df.empty:
         return {}
@@ -1046,7 +1138,8 @@ def run_etl():
     revision_log = update_revision_log()
     df_raw_prod, upload_status = apply_production_uploads(df_raw_prod, revision_log)
     print("[SALE] Collecting sales months...")
-    df_raw_sales = collect_monthly('sales', sale_items, fetch_sales, parse_sales_file, year_is_str=True)
+    df_raw_sales = fold_sales_exports(
+        collect_monthly('sales', sale_items, fetch_sales, parse_sales_file, year_is_str=True))
 
     target_dirs = [DATA_DIR, FRONTEND_DATA_DIR]
     public_dirs = [FRONTEND_DATA_DIR]
@@ -1081,9 +1174,11 @@ def run_etl():
         write_excel(EXCEL_SALE_OUTPUT, {'Sale_Flat_Table': df_latest_s, 'Sale_Master_Mapping': df_sale_master})
         write_excel(EXCEL_OUTPUT_DIR / "petroleum_sale_flat_table_all_years.xlsx",
                     {'Sale_Flat_All_Years': df_sales, 'Sale_Master_Mapping': df_sale_master})
+        export_summary = build_export_summary(df_sales)
         for pub in public_dirs:
             for y, df_y in df_sales.groupby(sale_years):
                 write_json(pub / 'sales' / f"{int(y)}.json", df_to_columnar(frame_for_json(df_y)), compact=True)
+            write_json(pub / 'sales_export_summary.json', export_summary)
 
     # 3. Latest-year masters (same schema as before) + index of every available year
     years_index = {

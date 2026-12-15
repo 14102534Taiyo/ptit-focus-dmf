@@ -9,6 +9,15 @@ import { ReportingPeriodControls } from "@/components/ReportingPeriodControls";
 import { YearLoadStatus } from "@/components/YearLoadStatus";
 import { SalesVolumeSummary } from "@/components/SalesVolumeSummary";
 import { summarizeSalesVolumes } from "@/lib/sales-reporting";
+import { SalesExportPanel } from "@/components/SalesExportPanel";
+import {
+  ExportYearSummary,
+  MARKET_LABELS,
+  SalesMarket,
+  exportPart,
+  isCrude,
+  marketRecord,
+} from "@/lib/sales-export";
 import * as XLSX from "xlsx";
 
 const THAI_SHORT_MONTHS: Record<string, string> = {
@@ -33,6 +42,8 @@ interface SalesRoyaltyViewProps {
   onYearSelected?: (year: number) => void;
   loadingYear?: number | null;
   errorYear?: number | null;
+  /** Crude export by year (sales_export_summary.json). */
+  exportYears?: ExportYearSummary[];
 }
 
 export function SalesRoyaltyView({
@@ -41,7 +52,9 @@ export function SalesRoyaltyView({
   onYearSelected,
   loadingYear,
   errorYear,
+  exportYears = [],
 }: SalesRoyaltyViewProps) {
+  const [market, setMarket] = useState<SalesMarket>("all");
   const [selectedProduct, setSelectedProduct] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const yearOptions = useMemo(() => {
@@ -55,16 +68,24 @@ export function SalesRoyaltyView({
   const [period, setPeriod] = useState<ReportingPeriod>("annual");
   const [month, setMonth] = useState("");
 
-  const yearRecords = useMemo(
+  const allYearRecords = useMemo(
     () => salesData.flat_records.filter((record) => Number(record.ปี) === yearBE),
     [salesData.flat_records, yearBE],
   );
   const months = useMemo(
     () =>
       THAI_MONTHS.filter((monthName) =>
-        yearRecords.some((record) => record.เดือน === monthName),
+        allYearRecords.some((record) => record.เดือน === monthName),
       ),
-    [yearRecords],
+    [allYearRecords],
+  );
+  // ในประเทศ / ส่งออก keep only the matching part of crude rows (DMF splits export for crude only)
+  const yearRecords = useMemo(
+    () =>
+      allYearRecords
+        .map((record) => marketRecord(record, market))
+        .filter((record): record is NonNullable<typeof record> => record !== null),
+    [allYearRecords, market],
   );
   const selectedMonth = months.includes(month) ? month : months[months.length - 1] || "";
 
@@ -150,6 +171,15 @@ export function SalesRoyaltyView({
       หน่วย: r.หน่วยปริมาณ,
       "มูลค่าการขาย (บาท)": r.มูลค่าการขาย_บาท,
       "ค่าภาคหลวง (บาท)": r.ค่าภาคหลวง_บาท,
+      ...(market === "all" && isCrude(r)
+        ? {
+            "ส่งออก (บาร์เรล)": exportPart(r).volume,
+            "ในประเทศ (บาร์เรล)": (Number(r.ปริมาณการขาย_บาร์เรล) || 0) - exportPart(r).volume,
+            "มูลค่าส่งออก (บาท)": exportPart(r).value,
+            "ค่าภาคหลวงส่งออก (บาท)": exportPart(r).royalty,
+          }
+        : {}),
+      ตลาด: MARKET_LABELS[market],
       ราคาปากหลุม: r.ราคาปากหลุม_Wellhead_Price,
       หน่วยราคาปากหลุม: r.หน่วยราคาปากหลุม,
       "อัตราค่าภาคหลวง (%)": r.อัตราค่าภาคหลวงที่แท้จริง_Pct,
@@ -208,7 +238,8 @@ export function SalesRoyaltyView({
         : months.includes("ธันวาคม")
           ? "Annual"
           : "YTD";
-    XLSX.writeFile(wb, `PTIT_Petroleum_Sales_Royalty_${yearBE}_${periodLabel}.xlsx`);
+    const marketSuffix = market === "all" ? "" : market === "export" ? "_Export" : "_Domestic";
+    XLSX.writeFile(wb, `PTIT_Petroleum_Sales_Royalty_${yearBE}_${periodLabel}${marketSuffix}.xlsx`);
   };
 
   return (
@@ -240,6 +271,36 @@ export function SalesRoyaltyView({
         months={months}
         latestMonth={months[months.length - 1] || "-"}
       />
+
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="text-xs font-bold text-slate-600 dark:text-slate-300">ตลาด</span>
+        <div role="radiogroup" aria-label="ตลาด" className="inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-950">
+          {(Object.keys(MARKET_LABELS) as SalesMarket[]).map((key) => (
+            <button
+              key={key}
+              type="button"
+              role="radio"
+              aria-checked={market === key}
+              onClick={() => {
+                setMarket(key);
+                if (key !== "all") setSelectedProduct("all");
+              }}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                market === key
+                  ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
+                  : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-900"
+              }`}
+            >
+              {MARKET_LABELS[key]}
+            </button>
+          ))}
+        </div>
+        {market !== "all" && (
+          <span className="text-xs text-slate-500 dark:text-slate-400">
+            แสดงเฉพาะน้ำมันดิบ{market === "export" ? "ส่งออก" : "ที่ขายในประเทศ (ยอดรวม − ส่งออก)"} · DMF แยกส่งออกเฉพาะน้ำมันดิบ
+          </span>
+        )}
+      </div>
 
       <YearLoadStatus
         yearBE={yearBE}
@@ -331,7 +392,7 @@ export function SalesRoyaltyView({
               แนวโน้มมูลค่าการจำหน่ายและค่าภาคหลวง
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              ทุกผลิตภัณฑ์ · เปรียบเทียบรายเดือน · ล้านบาท · ปี {yearBE} ({yearBE - 543})
+              {market === "all" ? "ทุกผลิตภัณฑ์" : `น้ำมันดิบ${MARKET_LABELS[market]}`} · เปรียบเทียบรายเดือน · ล้านบาท · ปี {yearBE} ({yearBE - 543})
             </p>
           </div>
           <span className="text-xs font-medium text-slate-500">
@@ -388,6 +449,15 @@ export function SalesRoyaltyView({
         selectedMonth={selectedMonth}
         period={period}
         yearBE={yearBE}
+      />
+
+      <SalesExportPanel
+        records={allYearRecords}
+        months={months}
+        selectedMonth={selectedMonth}
+        period={period}
+        yearBE={yearBE}
+        years={exportYears}
       />
 
       {/* Main Table Panel */}
@@ -450,6 +520,7 @@ export function SalesRoyaltyView({
                 <th className="py-2.5 px-3">ประเภทปิโตรเลียม</th>
                 <th className="py-2.5 px-3">เดือน</th>
                 <th className="py-2.5 px-3 text-right">ปริมาณการจำหน่าย</th>
+                {market === "all" && <th className="py-2.5 px-3 text-right">ในนั้นส่งออก (บาร์เรล)</th>}
                 <th className="py-2.5 px-3 text-right">มูลค่าการขาย (บาท)</th>
                 <th className="py-2.5 px-3 text-right">ค่าภาคหลวง (บาท)</th>
                 <th className="py-2.5 px-3 text-right">ราคาปากหลุม</th>
@@ -481,6 +552,11 @@ export function SalesRoyaltyView({
                   <td className="py-2 px-3 text-right tabular-nums">
                     {formatNumber(r.ปริมาณการขาย_หน่วยหลัก, 1)} {r.หน่วยปริมาณ}
                   </td>
+                  {market === "all" && (
+                    <td className="py-2 px-3 text-right tabular-nums text-indigo-700 dark:text-indigo-300">
+                      {exportPart(r).volume > 0 ? formatNumber(exportPart(r).volume, 0) : "-"}
+                    </td>
+                  )}
                   <td className="py-2 px-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white">
                     {formatNumber(r.มูลค่าการขาย_บาท, 0)}
                   </td>

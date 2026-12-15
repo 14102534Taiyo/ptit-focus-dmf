@@ -99,6 +99,14 @@ export interface SalesRecord {
   อัตราค่าภาคหลวงที่แท้จริง_Pct: number;
   ราคาเฉลี่ยต่อหน่วย_บาท: number;
   ไฟล์ที่มา: string;
+  /** Crude only: exported part of this field's sales (from the export table in the DMF file). */
+  ส่งออก_บาร์เรล?: number | null;
+  ส่งออก_มูลค่า_บาท?: number | null;
+  ส่งออก_ค่าภาคหลวง_บาท?: number | null;
+  /** Crude only: total − export. */
+  ในประเทศ_บาร์เรล?: number | null;
+  ในประเทศ_มูลค่า_บาท?: number | null;
+  ในประเทศ_ค่าภาคหลวง_บาท?: number | null;
 }
 
 export interface SalesMasterData {
