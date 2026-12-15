@@ -71,6 +71,37 @@ export interface UploadStatusMonth {
   dmf_totals: Totals | null;
   differences: FieldDifference[];
   difference_count: number;
+  /** DMF changed this month after the upload (see dmf_revisions.json) */
+  dmf_revised_after_upload?: { detected_at: string; change_count: number; dmf_updated?: string }[];
+}
+
+export const REVISIONS_PATH = "frontend/public/data/dmf_revisions.json";
+
+/** One value DMF changed in a month it had already published. */
+export interface RevisionChange {
+  area: string;
+  block: string;
+  field: string;
+  change: "value" | "added" | "removed" | "rows";
+  column: string;
+  days?: number;
+  before: number | null;
+  after: number | null;
+}
+
+/** A month DMF revised, found by the daily sync (latest two years are re-downloaded every run). */
+export interface DmfRevision {
+  detected_at: string;
+  kind: "production";
+  key: string;
+  year: number;
+  month: number;
+  dmf_updated?: string;
+  source_file?: string;
+  change_count: number;
+  changes: RevisionChange[];
+  total_boed_before: number;
+  total_boed_after: number;
 }
 
 export interface UploadStatus {

@@ -549,6 +549,15 @@ export function ProductionUploadAdminView({ rawRecords, availableYears, loadedYe
                       </button>
                     )}
                   </div>
+                  {s?.dmf_revised_after_upload?.length ? (
+                    <p role="alert" className="flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">
+                      <TriangleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span>
+                        DMF แก้ข้อมูลเดือนนี้หลังจากอัปโหลด ({s.dmf_revised_after_upload.map((r) => `${new Date(r.detected_at).toLocaleDateString("th-TH")} · ${r.change_count} ค่า`).join(", ")})
+                        {useUpload ? " · เว็บยังใช้ไฟล์อัปโหลดอยู่ ตรวจว่ายังควรใช้หรือไม่ (ดูแท็บ DMF แก้ไขย้อนหลัง)" : " · เว็บใช้ข้อมูล DMF ฉบับใหม่แล้ว"}
+                      </span>
+                    </p>
+                  ) : null}
                   {s && s.dmf_available && (
                     <details className="text-sm">
                       <summary className="min-h-11 cursor-pointer py-2 font-semibold text-sky-700 dark:text-sky-300">ดูผลเทียบกับ DMF</summary>

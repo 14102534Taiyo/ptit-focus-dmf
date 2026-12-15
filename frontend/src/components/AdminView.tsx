@@ -7,6 +7,7 @@ import { FangAdminView } from "@/components/FangAdminView";
 import { MappingEditorView } from "@/components/MappingEditorView";
 import { OperatorsAdminView } from "@/components/OperatorsAdminView";
 import { ProductionUploadAdminView } from "@/components/ProductionUploadAdminView";
+import { DmfRevisionsView } from "@/components/DmfRevisionsView";
 
 interface AdminViewProps {
   mappingRows: FieldGroupRow[];
@@ -22,6 +23,7 @@ interface AdminViewProps {
 const SECTIONS = [
   { id: "fang", label: "ข้อมูลฝาง" },
   { id: "upload", label: "อัปโหลดข้อมูลการผลิต (CSV)" },
+  { id: "revisions", label: "DMF แก้ไขย้อนหลัง" },
   { id: "operators", label: "ผู้ดำเนินการ (ตามแหล่ง/ช่วงเวลา)" },
   { id: "mapping", label: "กลุ่มแหล่งผลิต (Mapping)" },
 ] as const;
@@ -49,6 +51,7 @@ export function AdminView({ mappingRows, records, latestYear, rawRecords, availa
       {section === "upload" && (
         <ProductionUploadAdminView rawRecords={rawRecords} availableYears={availableYears} loadedYears={loadedYears} ensureYears={ensureYears} />
       )}
+      {section === "revisions" && <DmfRevisionsView />}
       {section === "operators" && (
         <OperatorsAdminView rawRecords={rawRecords} availableYears={availableYears} loadedYears={loadedYears} ensureYears={ensureYears} />
       )}

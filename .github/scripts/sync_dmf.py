@@ -237,15 +237,15 @@ def parse_excel_file(file_input, filename_label):
         raise ValueError(f"ไม่พบหัวตารางในไฟล์ {filename_label}")
 
     month_name, year_val = '', '2569'
+    dmf_updated = ''
     for r in range(1, header_row_idx):
         for c in range(1, ws.max_column + 1):
             val = str(ws.cell(r, c).value or '')
+            if not dmf_updated and ('ปรับปรุง' in val or 'แก้ไข' in val):
+                dmf_updated = normalize_text(val)
             match = re.search(r'เดือน\s*([^\s]+)\s*ปี\s*(\d+)', val)
-            if match:
+            if match and not month_name:
                 month_name, year_val = match.group(1), match.group(2)
-                break
-        if month_name:
-            break
 
     col_map = {}
     for c in range(1, ws.max_column + 1):
@@ -318,7 +318,10 @@ def parse_excel_file(file_input, filename_label):
             'ไฟล์ที่มา': filename_label
         })
 
-    return pd.DataFrame(records)
+    df = pd.DataFrame(records)
+    # Read by collect_monthly for the revision log; not stored in the data
+    df.attrs['dmf_updated'] = dmf_updated
+    return df
 
 def parse_sales_file(file_input, filename_label):
     wb = openpyxl.load_workbook(file_input, data_only=True)
@@ -566,6 +569,15 @@ def collect_monthly(kind, items, fetch_fn, parse_fn, year_is_str):
         df_m['เดือน'] = THAI_MONTHS[m_num - 1]
         df_m['ปี'] = str(y_be) if year_is_str else y_be
         base = cache.get(y_be)
+        if kind == 'production' and y_be in refresh_years and base is not None and not base.empty:
+            old_month = base[base['ลำดับเดือน'].astype(int) == m_num]
+            if not old_month.empty:
+                revision = month_revision(old_month, df_m, y_be, m_num)
+                if revision:
+                    revision['dmf_updated'] = df_m.attrs.get('dmf_updated', '')
+                    revision['source_file'] = fname
+                    REVISIONS_FOUND.append(revision)
+                    print(f"   [REVISED] {kind} {m_num}/{y_be}: DMF changed {revision['change_count']} values")
         if base is not None and not base.empty:
             base = base[base['ลำดับเดือน'].astype(int) != m_num]
             df_m = pd.concat([base, df_m], ignore_index=True)
@@ -698,7 +710,89 @@ def compare_upload(df_dmf, df_up):
     return diffs
 
 
-def apply_production_uploads(df_raw):
+REVISIONS_NAME = "dmf_revisions.json"
+REVISIONS_JSON = DATA_DIR / REVISIONS_NAME
+REVISIONS_FOUND = []
+REVISION_COLUMNS = [
+    'ก๊าซธรรมชาติ (ล้านลบ.ฟุต/วัน)',
+    'ก๊าซธรรมชาติ_เทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)',
+    'ก๊าซธรรมชาติเหลว (บาร์เรล/วัน)',
+    'ก๊าซธรรมชาติเหลว_เทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)',
+    'น้ำมันดิบ (บาร์เรล/วัน)',
+    'จำนวนวันที่ผลิต',
+]
+
+
+def month_revision(old, new, year, month):
+    """
+    What DMF changed in a month it had already published: values per field (rows of a field are paired in order of
+    producing days), plus fields added or removed. Returns None when nothing changed.
+    """
+    def by_field(df):
+        out = {}
+        for _, r in df.iterrows():
+            out.setdefault(str(r.get('Lookup_Key', '')), []).append(r)
+        for rows in out.values():
+            rows.sort(key=lambda r: float(r.get('จำนวนวันที่ผลิต') or 0))
+        return out
+
+    def num(r, col):
+        try:
+            return float(r.get(col) or 0)
+        except (TypeError, ValueError):
+            return 0.0
+
+    def boed(rows):
+        return round(sum(num(r, 'รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)') for r in rows), 2)
+
+    before, after = by_field(old), by_field(new)
+    changes = []
+    for key in sorted(set(before) | set(after)):
+        a, b = before.get(key, []), after.get(key, [])
+        base = (a or b)[0]
+        ident = {'area': normalize_text(base.get('พื้นที่')), 'block': normalize_text(base.get('แปลง_ไฟล์ดิบ')),
+                 'field': normalize_text(base.get('แหล่ง_ไฟล์ดิบ'))}
+        if not a or not b or len(a) != len(b):
+            change = 'added' if not a else 'removed' if not b else 'rows'
+            changes.append({**ident, 'change': change, 'column': 'รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)',
+                            'before': boed(a) if a else None, 'after': boed(b) if b else None})
+            continue
+        for ra, rb in zip(a, b):
+            for col in REVISION_COLUMNS:
+                va, vb = num(ra, col), num(rb, col)
+                if abs(va - vb) > max(0.005, abs(va) * 1e-7):
+                    changes.append({**ident, 'change': 'value', 'column': col, 'days': int(num(rb, 'จำนวนวันที่ผลิต')),
+                                    'before': round(va, 4), 'after': round(vb, 4)})
+    if not changes:
+        return None
+    return {
+        'detected_at': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
+        'kind': 'production',
+        'key': f"{year}-{month:02d}",
+        'year': year,
+        'month': month,
+        'change_count': len(changes),
+        'changes': changes[:300],
+        'total_boed_before': month_totals(old, year, month)['total_boed'],
+        'total_boed_after': month_totals(new, year, month)['total_boed'],
+    }
+
+
+def update_revision_log():
+    """Appends this run's revisions to data/dmf_revisions.json and returns the whole log (oldest first)."""
+    log = []
+    if REVISIONS_JSON.exists():
+        try:
+            with open(REVISIONS_JSON, 'r', encoding='utf-8') as f:
+                log = json.load(f).get('entries', [])
+        except Exception as ex:
+            print(f"   [WARN] {REVISIONS_NAME} unreadable, starting a new log: {ex}")
+    log.extend(REVISIONS_FOUND)
+    print(f"   [REVISIONS] {len(REVISIONS_FOUND)} months revised by DMF this run · {len(log)} in the log")
+    return log
+
+
+def apply_production_uploads(df_raw, revisions=()):
     """
     Puts admin-uploaded months into the raw production data. DMF wins by default: an upload fills a month DMF
     has not published, or replaces DMF only when the admin ticked "use upload" for that month. Every run compares
@@ -733,6 +827,13 @@ def apply_production_uploads(df_raw):
             'dmf_totals': month_totals(df_dmf, year, month) if not df_dmf.empty else None,
             'differences': diffs[:100], 'difference_count': len(diffs),
         })
+        # DMF changed this month after the admin uploaded it: worth a second look when the upload is in use
+        later = [r for r in revisions if r.get('key') == key and str(r.get('detected_at', '')) > str(payload.get('uploaded_at') or '')]
+        status['months'][-1]['dmf_revised_after_upload'] = [
+            {'detected_at': r['detected_at'], 'change_count': r['change_count'], 'dmf_updated': r.get('dmf_updated', '')} for r in later
+        ]
+        if later and used == 'upload':
+            print(f"   [WARN] {key}: DMF revised this month after the upload that is in use")
         note = 'DMF not published yet' if df_dmf.empty else f"{len(diffs)} field differences vs DMF"
         print(f"   [UPLOAD] {key}: using {used.upper()} ({note})")
     return df_raw, status
@@ -942,7 +1043,8 @@ def run_etl():
     print("[PROD] Collecting production months...")
     df_raw_prod = collect_monthly('production', prod_items, fetch_production, parse_excel_file, year_is_str=False)
     # Admin uploads (CSV from the web admin page): fill months DMF lacks, or replace where the admin chose so
-    df_raw_prod, upload_status = apply_production_uploads(df_raw_prod)
+    revision_log = update_revision_log()
+    df_raw_prod, upload_status = apply_production_uploads(df_raw_prod, revision_log)
     print("[SALE] Collecting sales months...")
     df_raw_sales = collect_monthly('sales', sale_items, fetch_sales, parse_sales_file, year_is_str=True)
 
@@ -995,6 +1097,7 @@ def run_etl():
             write_json(target_dir / "sales_master.json", sales_result)
             write_json(target_dir / YEARS_INDEX_NAME, years_index)
             write_json(target_dir / UPLOAD_STATUS_NAME, upload_status)
+            write_json(target_dir / REVISIONS_NAME, {'entries': revision_log})
             if field_mapping:
                 df_map = field_mapping.merge_with_inventory(field_mapping.load_mapping(), field_mapping.field_inventory())
                 write_json(target_dir / "field_groups.json", field_mapping.public_payload(df_map))
