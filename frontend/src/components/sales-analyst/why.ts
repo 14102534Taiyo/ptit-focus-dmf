@@ -161,7 +161,7 @@ function line(id,ms,vals,color,fmt,unit,T0){
   const pts=vals.map((v,i)=>v==null?null:[X(i),Y(v)]);
   let d='';pts.forEach((p,i)=>{if(!p)return;d+=(d&&pts[i-1]?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)});
   const si=ms.indexOf(S),bi=ms.indexOf(T0);
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" data-id="${id}" style="display:block;overflow:visible" aria-hidden="true">
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" data-id="${id}" style="display:block;overflow:visible" role="img" aria-label="${esc(unit)} ${lab(ms[0])}–${lab(ms.at(-1))}: ต่ำสุด ${fmt(lo)} สูงสุด ${fmt(hi)}${si>=0&&vals[si]!=null?` · ${lab(S)} ${fmt(vals[si])}`:''}">
    <line x1="${L}" x2="${W-R}" y1="${Y(hi)}" y2="${Y(hi)}" stroke="#F1F2F4"/><line x1="${L}" x2="${W-R}" y1="${Y(lo)}" y2="${Y(lo)}" stroke="#F1F2F4"/>
    <text x="${L-6}" y="${Y(hi)+4}" text-anchor="end" font-size="11" fill="#4B5563">${fmt(hi)}</text><text x="${L-6}" y="${Y(lo)+4}" text-anchor="end" font-size="11" fill="#4B5563">${fmt(lo)}</text>
    ${ms.map((t,i)=>t%100===1?`<line x1="${X(i)}" x2="${X(i)}" y1="${TP}" y2="${H-BT}" stroke="#E5E7EB"/><text x="${X(i)+3}" y="${H-6}" font-size="11" fill="#4B5563">${Math.floor(t/100)}</text>`:'').join('')}
