@@ -475,6 +475,7 @@ export function SalesRoyaltyView({
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Product filter */}
             <select
+              aria-label="ผลิตภัณฑ์"
               value={selectedProduct}
               onChange={(e) => setSelectedProduct(e.target.value)}
               className="px-2.5 py-1.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold"
@@ -489,9 +490,10 @@ export function SalesRoyaltyView({
 
             {/* Search */}
             <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search aria-hidden="true" className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
-                type="text"
+                type="search" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="search"
+                aria-label="ค้นหาแหล่งผลิต"
                 placeholder="ค้นหาแหล่งผลิต..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

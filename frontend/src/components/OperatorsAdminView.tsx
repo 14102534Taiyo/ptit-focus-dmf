@@ -278,7 +278,7 @@ export function OperatorsAdminView({ rawRecords, availableYears, loadedYears, en
         <section className="glass-panel flex max-h-[80vh] flex-col p-4" aria-label="รายการแหล่งผลิต">
           <div className="relative">
             <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input type="search" aria-label="ค้นหาแหล่ง" placeholder="ค้นหาแหล่ง / แปลง / กลุ่ม" value={query} onChange={(e) => setQuery(e.target.value)} className={`${input} pl-9`} />
+            <input type="search" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="search" aria-label="ค้นหาแหล่ง" placeholder="ค้นหาแหล่ง / แปลง / กลุ่ม" value={query} onChange={(e) => setQuery(e.target.value)} className={`${input} pl-9`} />
           </div>
           <label className="mt-2 flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
             <input type="checkbox" checked={onlyGaps} onChange={(e) => setOnlyGaps(e.target.checked)} className="h-4 w-4 accent-sky-700" />

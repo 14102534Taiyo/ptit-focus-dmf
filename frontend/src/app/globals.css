@@ -135,6 +135,16 @@ body {
 .dark .sales-t th, .dark .sales-t td { border-bottom-color: #334155; }
 .dark .sales-t tfoot th, .dark .sales-t tfoot td { background: #1e293b; border-top-color: #e2e8f0; }
 
+/* Form fields on touch screens: at least 16px so iOS does not zoom the page on focus
+   (Modern Web Guidance "forms" §5). Desktop keeps the compact sizes. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em) !important;
+  }
+}
+
 /* Confirmation dialogs: Modern Web Guidance "dialog" — keep scroll gestures from reaching the page behind */
 .ConfirmDialog:modal { overscroll-behavior: contain; }
 .ConfirmDialog::backdrop { overflow: hidden; overscroll-behavior: contain; }

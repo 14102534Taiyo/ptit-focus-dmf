@@ -127,7 +127,7 @@ export function ConcessionsView({ records }: { records: ProductionRecord[] }) {
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
             <Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input type="search" aria-label="ค้นหา" placeholder="ค้นหาแปลง / แหล่ง / บริษัท" value={query} onChange={(e) => setQuery(e.target.value)} className={`${control} w-64 pl-9`} />
+            <input type="search" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="search" aria-label="ค้นหา" placeholder="ค้นหาแปลง / แหล่ง / บริษัท" value={query} onChange={(e) => setQuery(e.target.value)} className={`${control} w-64 pl-9`} />
           </div>
           <select aria-label="บริษัท" value={company} onChange={(e) => setCompany(e.target.value)} className={`${control} max-w-xs font-semibold`}>
             <option value="">ทุกบริษัท</option>

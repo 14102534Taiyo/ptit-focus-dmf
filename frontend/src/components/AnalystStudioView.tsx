@@ -589,7 +589,7 @@ export function AnalystStudioView({
           <div className="relative">
             <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
-              type="search"
+              type="search" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="ค้นหาชื่อแหล่ง แปลง หรือบริษัท"

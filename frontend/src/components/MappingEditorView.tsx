@@ -251,7 +251,7 @@ export function MappingEditorView({ rows }: MappingEditorViewProps) {
       <section aria-label="ค้นหาและแก้หลายแถว" className="glass-panel flex flex-wrap items-center gap-3 p-4">
         <div className="relative min-w-60 flex-1">
           <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ค้นหาชื่อแหล่ง กลุ่ม หรือแปลง…" aria-label="ค้นหา" className="min-h-11 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm dark:border-slate-700 dark:bg-slate-900" />
+          <input type="search" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ค้นหาชื่อแหล่ง กลุ่ม หรือแปลง…" aria-label="ค้นหา" className="min-h-11 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm dark:border-slate-700 dark:bg-slate-900" />
         </div>
         <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} aria-label="กรองสถานะ" className="min-h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-900">
           {["ทั้งหมด", ...STATUS_OPTIONS].map((s) => <option key={s}>{s}</option>)}
