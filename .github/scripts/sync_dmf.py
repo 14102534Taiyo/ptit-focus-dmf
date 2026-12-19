@@ -1190,6 +1190,28 @@ def build_sales_summary(df_sales):
     })
 
 
+def build_sales_field_annual(df_sales):
+    """Sales value per field per year (gas, condensate, crude; LPG left out).
+
+    Feeds the concentration charts (top-3 share, HHI) on the Sales analysis tab
+    without loading every year's field-level file.
+    """
+    df = df_sales[df_sales['ประเภทปิโตรเลียม'].isin([GAS, CONDENSATE, CRUDE])]
+    value = df['มูลค่าการขาย_บาท'].fillna(0.0)
+    grp = value.groupby([df['ปี'].astype(int), df['แหล่ง_ไฟล์ดิบ'].astype(str)]).sum()
+    years = {}
+    for (y, field), v in grp.items():
+        if v:
+            years.setdefault(str(y), {})[field] = round(float(v))
+    months = df.groupby(df['ปี'].astype(int))['ลำดับเดือน'].apply(lambda s: len({int(v) for v in s}))
+    return clean_for_json({
+        'generated': datetime.datetime.now().isoformat(),
+        'note': 'มูลค่าขายรายแหล่งรายปี (บาท) ไม่รวม LPG · months = จำนวนเดือนที่มีข้อมูลในปีนั้น',
+        'months': {str(y): int(n) for y, n in months.items()},
+        'years': years,
+    })
+
+
 def months_by_year(df):
     if df is None or df.empty:
         return {}
@@ -1270,11 +1292,13 @@ def run_etl():
                     {'Sale_Flat_All_Years': df_sales, 'Sale_Master_Mapping': df_sale_master})
         export_summary = build_export_summary(df_sales)
         sales_summary = build_sales_summary(df_sales)
+        field_annual = build_sales_field_annual(df_sales)
         for pub in public_dirs:
             for y, df_y in df_sales.groupby(sale_years):
                 write_json(pub / 'sales' / f"{int(y)}.json", df_to_columnar(frame_for_json(df_y)), compact=True)
             write_json(pub / 'sales_export_summary.json', export_summary)
             write_json(pub / 'sales_summary.json', sales_summary, compact=True)
+            write_json(pub / 'sales_field_annual.json', field_annual, compact=True)
 
     # 3. Latest-year masters (same schema as before) + index of every available year
     years_index = {

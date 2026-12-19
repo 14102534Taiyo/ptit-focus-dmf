@@ -206,6 +206,27 @@ def check_sales_summary(summary: dict | None, agg: dict):
             errors.append(f"sales_summary {label(k)}: จำนวนวัน {m.get('days')} ไม่ตรงกับปฏิทิน")
 
 
+def check_field_annual(fa: dict | None, agg: dict):
+    """sales_field_annual.json: each year's field values add up to the national sales value."""
+    if fa is None:
+        return
+    years: dict = collections.defaultdict(float)
+    months: dict = collections.defaultdict(int)
+    for (y, _m), a in agg.items():
+        years[y] += a.get("value", 0.0)
+        months[y] += 1
+    got = {int(y): v for y, v in fa.get("years", {}).items()}
+    if set(got) != set(years):
+        errors.append("sales_field_annual: ปีในไฟล์ไม่ตรงกับปีที่มีข้อมูลการขาย")
+    for y, fields in got.items():
+        total = sum(fields.values())
+        # Values are rounded to whole baht per field
+        if abs(total - years.get(y, 0.0)) > max(len(fields), 1):
+            errors.append(f"sales_field_annual {y}: ผลรวมรายแหล่ง {total:,.0f} ≠ ยอดขายทั้งประเทศ {years.get(y, 0.0):,.0f}")
+        if int(fa.get("months", {}).get(str(y), 0)) != months.get(y, 0):
+            errors.append(f"sales_field_annual {y}: จำนวนเดือนไม่ตรงกับข้อมูล")
+
+
 def check_production_kpis(master: dict | None):
     if not master:
         return
@@ -350,6 +371,7 @@ def main() -> int:
     check_sales(sales)
     agg = national_sales(sales)
     check_sales_summary(summary, agg)
+    check_field_annual(load("sales_field_annual.json"), agg)
     check_production_kpis(prod_master)
     check_manifest(manifest, prod_master, sales_master, prod, sales)
 
