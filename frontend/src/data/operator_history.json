@@ -28,7 +28,8 @@
       "fieldEn": "Sirikit (LPG)",
       "operator": "PTTEP Siam",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · sale_master_mapping (หน้า Sales เดิม): PTTEP Siam"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · sale_master_mapping (หน้า Sales เดิม): PTTEP Siam",
+      "to": "2567-12"
     },
     {
       "id": "draft-sirikit",
@@ -36,7 +37,8 @@
       "fieldEn": "Sirikit",
       "operator": "PTTEP Siam",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · sale_master_mapping (หน้า Sales เดิม): PTTEP Siam"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · sale_master_mapping (หน้า Sales เดิม): PTTEP Siam",
+      "to": "2567-12"
     },
     {
       "id": "draft-sinphuhorm",
@@ -44,7 +46,8 @@
       "fieldEn": "Sinphuhorm",
       "operator": "PTTEP SP",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP SP; master_mapping (หน้าการผลิต): PTTEP SP; sale_master_mapping (หน้า Sales เดิม): PTTEP SP"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP SP; master_mapping (หน้าการผลิต): PTTEP SP; sale_master_mapping (หน้า Sales เดิม): PTTEP SP",
+      "to": "2567-12"
     },
     {
       "id": "draft-kamphaeng-saen",
@@ -52,7 +55,8 @@
       "fieldEn": "Kamphaeng Saen",
       "operator": "PTTEPI",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI",
+      "to": "2567-12"
     },
     {
       "id": "draft-u-thong",
@@ -60,7 +64,8 @@
       "fieldEn": "U Thong",
       "operator": "PTTEPI",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI",
+      "to": "2567-12"
     },
     {
       "id": "draft-sangkajai",
@@ -68,7 +73,8 @@
       "fieldEn": "Sangkajai",
       "operator": "PTTEPI",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI",
+      "to": "2567-12"
     },
     {
       "id": "draft-nong-phak-chi",
@@ -76,7 +82,8 @@
       "fieldEn": "Nong Phak Chi",
       "operator": "PTTEPI",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI",
+      "to": "2567-12"
     },
     {
       "id": "draft-wang-phai-sung",
@@ -84,7 +91,8 @@
       "fieldEn": "Wang Phai Sung",
       "operator": "PTTEPI",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI",
+      "to": "2567-12"
     },
     {
       "id": "draft-wichian-buri-extension",
@@ -92,7 +100,8 @@
       "fieldEn": "Wichian Buri (Extension)",
       "operator": "Eco Orient",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Eco Orient; sale_master_mapping (หน้า Sales เดิม): Eco Orient"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Eco Orient; sale_master_mapping (หน้า Sales เดิม): Eco Orient",
+      "to": "2567-12"
     },
     {
       "id": "draft-wichian-buri-srithep",
@@ -100,7 +109,8 @@
       "fieldEn": "Wichian Buri & Srithep",
       "operator": "Eco Orient",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Eco Orient; sale_master_mapping (หน้า Sales เดิม): Eco Orient"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Eco Orient; sale_master_mapping (หน้า Sales เดิม): Eco Orient",
+      "to": "2567-12"
     },
     {
       "id": "draft-east-na-sanun",
@@ -108,7 +118,8 @@
       "fieldEn": "East Na Sanun",
       "operator": "Eco Orient",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Eco Orient; master_mapping (หน้าการผลิต): Eco Orient; sale_master_mapping (หน้า Sales เดิม): Eco Orient"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Eco Orient; master_mapping (หน้าการผลิต): Eco Orient; sale_master_mapping (หน้า Sales เดิม): Eco Orient",
+      "to": "2567-12"
     },
     {
       "id": "draft-north-borang",
@@ -116,7 +127,8 @@
       "fieldEn": "North Borang",
       "operator": "Eco Orient",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Eco Orient; master_mapping (หน้าการผลิต): Eco Orient; sale_master_mapping (หน้า Sales เดิม): Eco Orient"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Eco Orient; master_mapping (หน้าการผลิต): Eco Orient; sale_master_mapping (หน้า Sales เดิม): Eco Orient",
+      "to": "2567-12"
     },
     {
       "id": "draft-l33",
@@ -124,7 +136,8 @@
       "fieldEn": "L33",
       "operator": "Eco Orient",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Eco Orient; master_mapping (หน้าการผลิต): Eco Orient; sale_master_mapping (หน้า Sales เดิม): Eco Orient"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Eco Orient; master_mapping (หน้าการผลิต): Eco Orient; sale_master_mapping (หน้า Sales เดิม): Eco Orient",
+      "to": "2567-12"
     },
     {
       "id": "draft-l53",
@@ -132,7 +145,8 @@
       "fieldEn": "L53",
       "operator": "Pan Orient",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Pan Orient; master_mapping (หน้าการผลิต): Pan Orient; sale_master_mapping (หน้า Sales เดิม): CNPCHK, PTTEPI, Pan Orient"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Pan Orient; master_mapping (หน้าการผลิต): Pan Orient; sale_master_mapping (หน้า Sales เดิม): CNPCHK, PTTEPI, Pan Orient",
+      "to": "2567-12"
     },
     {
       "id": "draft-burapa",
@@ -140,7 +154,8 @@
       "fieldEn": "Burapa",
       "operator": "UAC Utilities",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Siam MOECO; master_mapping (หน้าการผลิต): UAC Utilities; sale_master_mapping (หน้า Sales เดิม): UAC Utilities"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Siam MOECO; master_mapping (หน้าการผลิต): UAC Utilities; sale_master_mapping (หน้า Sales เดิม): UAC Utilities",
+      "to": "2567-12"
     },
     {
       "id": "draft-arunothai",
@@ -148,7 +163,8 @@
       "fieldEn": "Arunothai",
       "operator": "UAC Utilities",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: UAC Utilities; master_mapping (หน้าการผลิต): UAC Utilities; sale_master_mapping (หน้า Sales เดิม): UAC Utilities"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: UAC Utilities; master_mapping (หน้าการผลิต): UAC Utilities; sale_master_mapping (หน้า Sales เดิม): UAC Utilities",
+      "to": "2567-12"
     },
     {
       "id": "draft-bung-ya-l1-64",
@@ -156,7 +172,8 @@
       "fieldEn": "Bung Ya (L1/64)",
       "operator": "CNPCHK",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: CNPCHK; master_mapping (หน้าการผลิต): CNPCHK; sale_master_mapping (หน้า Sales เดิม): CNPCHK"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: CNPCHK; master_mapping (หน้าการผลิต): CNPCHK; sale_master_mapping (หน้า Sales เดิม): CNPCHK",
+      "to": "2567-12"
     },
     {
       "id": "draft-west-bung-ya-nong-sa",
@@ -164,7 +181,8 @@
       "fieldEn": "West Bung Ya & Nong Sa",
       "operator": "CNPCHK",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: CNPCHK; master_mapping (หน้าการผลิต): CNPCHK; sale_master_mapping (หน้า Sales เดิม): CNPCHK"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: CNPCHK; master_mapping (หน้าการผลิต): CNPCHK; sale_master_mapping (หน้า Sales เดิม): CNPCHK",
+      "to": "2567-12"
     },
     {
       "id": "draft-10a-11a",
@@ -172,7 +190,8 @@
       "fieldEn": "10A & 11A",
       "operator": "Chevron Thailand",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Thailand; master_mapping (หน้าการผลิต): Chevron Thailand; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Thailand; master_mapping (หน้าการผลิต): Chevron Thailand; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand",
+      "to": "2567-12"
     },
     {
       "id": "draft-pailin",
@@ -204,7 +223,8 @@
       "fieldEn": "North Pailin",
       "operator": "Chevron Thailand",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Thailand; master_mapping (หน้าการผลิต): Chevron Thailand; sale_master_mapping (หน้า Sales เดิม): Chevron Offshore"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Thailand; master_mapping (หน้าการผลิต): Chevron Thailand; sale_master_mapping (หน้า Sales เดิม): Chevron Offshore",
+      "to": "2567-12"
     },
     {
       "id": "draft-benchamas",
@@ -212,7 +232,8 @@
       "fieldEn": "Benchamas",
       "operator": "Chevron Offshore",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Offshore; master_mapping (หน้าการผลิต): Chevron Offshore; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Offshore; master_mapping (หน้าการผลิต): Chevron Offshore; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand",
+      "to": "2567-12"
     },
     {
       "id": "draft-maliwan",
@@ -220,7 +241,8 @@
       "fieldEn": "Maliwan",
       "operator": "Chevron Offshore",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Offshore; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Offshore; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand",
+      "to": "2567-12"
     },
     {
       "id": "draft-chaba",
@@ -228,7 +250,8 @@
       "fieldEn": "Chaba",
       "operator": "Chevron Offshore",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Offshore; master_mapping (หน้าการผลิต): Chevron Offshore; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Offshore; master_mapping (หน้าการผลิต): Chevron Offshore; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand",
+      "to": "2567-12"
     },
     {
       "id": "draft-lanta",
@@ -236,7 +259,8 @@
       "fieldEn": "Lanta",
       "operator": "Chevron Offshore",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Offshore; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Offshore; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand",
+      "to": "2567-12"
     },
     {
       "id": "draft-surin",
@@ -244,7 +268,8 @@
       "fieldEn": "Surin",
       "operator": "Chevron Offshore",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Offshore; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Offshore; sale_master_mapping (หน้า Sales เดิม): Chevron Thailand",
+      "to": "2567-12"
     },
     {
       "id": "draft-yungthong",
@@ -252,7 +277,8 @@
       "fieldEn": "Yungthong",
       "operator": "Chevron Pattani",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Pattani; master_mapping (หน้าการผลิต): Chevron Pattani; sale_master_mapping (หน้า Sales เดิม): PTTEP Siam"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Chevron Pattani; master_mapping (หน้าการผลิต): Chevron Pattani; sale_master_mapping (หน้า Sales เดิม): PTTEP Siam",
+      "to": "2567-12"
     },
     {
       "id": "draft-arthit",
@@ -260,7 +286,8 @@
       "fieldEn": "Arthit",
       "operator": "PTTEP",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP; master_mapping (หน้าการผลิต): PTTEP; sale_master_mapping (หน้า Sales เดิม): PTTEP"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP; master_mapping (หน้าการผลิต): PTTEP; sale_master_mapping (หน้า Sales เดิม): PTTEP",
+      "to": "2567-12"
     },
     {
       "id": "draft-g8-50",
@@ -268,7 +295,8 @@
       "fieldEn": "G8/50",
       "operator": "PTTEPI",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI",
+      "to": "2567-12"
     },
     {
       "id": "draft-g12-48",
@@ -276,7 +304,8 @@
       "fieldEn": "G12/48",
       "operator": "PTTEPI",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEPI; master_mapping (หน้าการผลิต): PTTEPI; sale_master_mapping (หน้า Sales เดิม): PTTEPI",
+      "to": "2567-12"
     },
     {
       "id": "draft-g1-61",
@@ -284,7 +313,8 @@
       "fieldEn": "G1/61",
       "operator": "PTTEP ED",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP ED; master_mapping (หน้าการผลิต): PTTEP ED; sale_master_mapping (หน้า Sales เดิม): PTTEP ED"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP ED; master_mapping (หน้าการผลิต): PTTEP ED; sale_master_mapping (หน้า Sales เดิม): PTTEP ED",
+      "to": "2567-12"
     },
     {
       "id": "draft-g2-61",
@@ -292,7 +322,8 @@
       "fieldEn": "G2/61",
       "operator": "PTTEP ED",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP ED; master_mapping (หน้าการผลิต): PTTEP ED; sale_master_mapping (หน้า Sales เดิม): PTTEP ED"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP ED; master_mapping (หน้าการผลิต): PTTEP ED; sale_master_mapping (หน้า Sales เดิม): PTTEP ED",
+      "to": "2567-12"
     },
     {
       "id": "draft-jasmine",
@@ -308,7 +339,8 @@
       "fieldEn": "Manora",
       "operator": "Valeura",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Busarakram, Valeura; master_mapping (หน้าการผลิต): Valeura; sale_master_mapping (หน้า Sales เดิม): Valeura"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Busarakram, Valeura; master_mapping (หน้าการผลิต): Valeura; sale_master_mapping (หน้า Sales เดิม): Valeura",
+      "to": "2567-12"
     },
     {
       "id": "draft-nongyao",
@@ -316,7 +348,8 @@
       "fieldEn": "Nongyao",
       "operator": "Valeura",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Busarakram, Valeura; master_mapping (หน้าการผลิต): Valeura; sale_master_mapping (หน้า Sales เดิม): Valeura"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Busarakram, Valeura; master_mapping (หน้าการผลิต): Valeura; sale_master_mapping (หน้า Sales เดิม): Valeura",
+      "to": "2567-12"
     },
     {
       "id": "draft-bualuang",
@@ -324,7 +357,8 @@
       "fieldEn": "Bualuang",
       "operator": "Medco",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Medco; master_mapping (หน้าการผลิต): Medco; sale_master_mapping (หน้า Sales เดิม): Medco"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Medco; master_mapping (หน้าการผลิต): Medco; sale_master_mapping (หน้า Sales เดิม): Medco",
+      "to": "2567-12"
     },
     {
       "id": "draft-rossukon",
@@ -332,7 +366,8 @@
       "fieldEn": "Rossukon",
       "operator": "Northern Gulf Petroleum",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Northern Gulf Petroleum; master_mapping (หน้าการผลิต): Northern Gulf Petroleum; sale_master_mapping (หน้า Sales เดิม): Valeura"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Northern Gulf Petroleum; master_mapping (หน้าการผลิต): Northern Gulf Petroleum; sale_master_mapping (หน้า Sales เดิม): Valeura",
+      "to": "2567-12"
     },
     {
       "id": "draft-vasana",
@@ -340,7 +375,8 @@
       "fieldEn": "Vasana",
       "operator": "Valeura",
       "status": "draft",
-      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Valeura; master_mapping (หน้าการผลิต): Valeura; sale_master_mapping (หน้า Sales เดิม): Valeura"
+      "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Valeura; master_mapping (หน้าการผลิต): Valeura; sale_master_mapping (หน้า Sales เดิม): Valeura",
+      "to": "2567-12"
     },
     {
       "id": "draft-bongkot-jv-b16-17",
@@ -365,6 +401,614 @@
       "operator": "PTTEP",
       "status": "draft",
       "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: PTTEP"
+    },
+    {
+      "field": "สินภูฮ่อม",
+      "fieldEn": "Sinphuhorm",
+      "operator": "PTTEP SP",
+      "id": "dmf-sinphuhorm",
+      "block": "EU1",
+      "from": "2568-01",
+      "legalName": "PTTEP SP Limited",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (EU1: PTTEP SP Limited (35%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP SP LIMITED (EU1, ส.ค. 67) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-ad03e40c",
+      "field": "ภูฮ่อม",
+      "block": "EU1",
+      "from": "2568-01",
+      "operator": "PTTEP SP",
+      "legalName": "PTTEP SP Limited",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (EU1: PTTEP SP Limited (35%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP SP LIMITED (EU1, ส.ค. 67) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "L1/64 บึงหญ้า",
+      "fieldEn": "Bung Ya (L1/64)",
+      "operator": "CNPCHK",
+      "id": "dmf-bung-ya-l1-64",
+      "block": "L1/64",
+      "from": "2568-01",
+      "legalName": "CNPCHK (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (CNPCHK (Thailand) Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด CNPCHK (L1/64, พ.ค. 68) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "อรุโณทัย",
+      "fieldEn": "Arunothai",
+      "operator": "UAC Utilities",
+      "id": "dmf-arunothai",
+      "block": "L10/43",
+      "from": "2568-01",
+      "legalName": "UAC Utilities Company Limited",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (UAC Utilities Company Limited (100%)); ไม่มีการเจาะในช่วง ม.ค. 2565–ต.ค. 2569 จึงยืนยันจากรายชื่อผู้รับสัญญาอย่างเดียว. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "บูรพา",
+      "fieldEn": "Burapa",
+      "operator": "UAC Utilities",
+      "id": "dmf-burapa",
+      "block": "L11/43",
+      "from": "2568-01",
+      "legalName": "UAC Utilities Company Limited",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (UAC Utilities Company Limited (100%)); ไม่มีการเจาะในช่วง ม.ค. 2565–ต.ค. 2569 จึงยืนยันจากรายชื่อผู้รับสัญญาอย่างเดียว. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "บึงหญ้าหนองสา",
+      "fieldEn": "West Bung Ya & Nong Sa",
+      "operator": "CNPCHK",
+      "id": "dmf-west-bung-ya-nong-sa",
+      "block": "L21/43",
+      "from": "2568-01",
+      "legalName": "CNPCHK (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (CNPCHK (Thailand) Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด CNPCHK (Thailand) Ltd. (L21/43, พ.ย. 65) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-438ce667",
+      "field": "บึงหญ้า ต.ต., หนองสะ บึงม่วง ต.ต.",
+      "block": "L21/43",
+      "from": "2568-01",
+      "operator": "CNPCHK",
+      "legalName": "CNPCHK (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (CNPCHK (Thailand) Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด CNPCHK (Thailand) Ltd. (L21/43, พ.ย. 65) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "วังไผ่สูง",
+      "fieldEn": "Wang Phai Sung",
+      "operator": "PTTEPI",
+      "id": "dmf-wang-phai-sung",
+      "block": "L22/43",
+      "from": "2568-01",
+      "legalName": "PTTEP International Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP International Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP International Ltd. (L22/43, ธ.ค. 65) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "นาสนุนตะวันออก",
+      "fieldEn": "East Na Sanun",
+      "operator": "Eco Orient",
+      "id": "dmf-east-na-sanun",
+      "block": "L33/43 L44/43",
+      "from": "2568-01",
+      "legalName": "Eco Orient Resources (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (L33/43: Eco Orient Resources (Thailand) Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด ECO Orient Resources (Thailand) Ltd (L44/43, เม.ย. 66) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "บ่อรังเหนือ",
+      "fieldEn": "North Borang",
+      "operator": "Eco Orient",
+      "id": "dmf-north-borang",
+      "block": "L33/43 L44/43",
+      "from": "2568-01",
+      "legalName": "Eco Orient Resources (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (L33/43: Eco Orient Resources (Thailand) Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด ECO Orient Resources (Thailand) Ltd (L44/43, เม.ย. 66) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "L33",
+      "fieldEn": "L33",
+      "operator": "Eco Orient",
+      "id": "dmf-l33",
+      "block": "L33/43 L44/43",
+      "from": "2568-01",
+      "legalName": "Eco Orient Resources (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (L33/43: Eco Orient Resources (Thailand) Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด ECO Orient Resources (Thailand) Ltd (L44/43, เม.ย. 66) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-ad491771",
+      "field": "L33 นาสนุ่นตะวันออก บ่อรังเหนือ",
+      "block": "L33/43 L44/43",
+      "from": "2568-01",
+      "operator": "Eco Orient",
+      "legalName": "Eco Orient Resources (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (L33/43: Eco Orient Resources (Thailand) Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด ECO Orient Resources (Thailand) Ltd (L44/43, เม.ย. 66) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "AA",
+      "fieldEn": "L53",
+      "operator": "Pan Orient",
+      "id": "dmf-l53",
+      "block": "L53/48",
+      "from": "2568-01",
+      "legalName": "Pan Orient Energy (Siam) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (Pan Orient Energy (Siam) Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด Pan Orient Energy (Siam) (L53/48, ก.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-4f584fe8",
+      "field": "L53",
+      "block": "L53/48",
+      "from": "2568-01",
+      "operator": "Pan Orient",
+      "legalName": "Pan Orient Energy (Siam) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (Pan Orient Energy (Siam) Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด Pan Orient Energy (Siam) (L53/48, ก.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "กำแพงแสน",
+      "fieldEn": "Kamphaeng Saen",
+      "operator": "PTTEPI",
+      "id": "dmf-kamphaeng-saen",
+      "block": "PTTEP1 L54/43",
+      "from": "2568-01",
+      "legalName": "PTTEP International Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP1: PTTEP International Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP International (L54/43, เม.ย. 68) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "อู่ทอง",
+      "fieldEn": "U Thong",
+      "operator": "PTTEPI",
+      "id": "dmf-u-thong",
+      "block": "PTTEP1 L54/43",
+      "from": "2568-01",
+      "legalName": "PTTEP International Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP1: PTTEP International Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP International (L54/43, เม.ย. 68) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "สังขจาย",
+      "fieldEn": "Sangkajai",
+      "operator": "PTTEPI",
+      "id": "dmf-sangkajai",
+      "block": "PTTEP1 L54/43",
+      "from": "2568-01",
+      "legalName": "PTTEP International Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP1: PTTEP International Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP International (L54/43, เม.ย. 68) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "หนองผักชี จี",
+      "fieldEn": "Nong Phak Chi",
+      "operator": "PTTEPI",
+      "id": "dmf-nong-phak-chi",
+      "block": "PTTEP1 L54/43",
+      "from": "2568-01",
+      "legalName": "PTTEP International Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP1: PTTEP International Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP International (L54/43, เม.ย. 68) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-bde10138",
+      "field": "กำแพงแสน อู่ทอง สังฆจาย หนองผักชี",
+      "block": "PTTEP1 L54/43",
+      "from": "2568-01",
+      "operator": "PTTEPI",
+      "legalName": "PTTEP International Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP1: PTTEP International Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP International (L54/43, เม.ย. 68) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "S1_NGV",
+      "fieldEn": "Sirikit",
+      "operator": "PTTEP Siam",
+      "id": "dmf-sirikit",
+      "block": "S1",
+      "from": "2568-01",
+      "legalName": "PTTEP Siam,Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP Siam,Ltd. (75%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP Siam Ltd. (S1, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "สิริกิติ์_(LPG*,_kgs.)",
+      "fieldEn": "Sirikit (LPG)",
+      "operator": "PTTEP Siam",
+      "id": "dmf-sirikit-lpg",
+      "block": "S1",
+      "from": "2568-01",
+      "legalName": "PTTEP Siam,Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP Siam,Ltd. (75%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP Siam Ltd. (S1, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-875da510",
+      "field": "Sirikit และอื่นๆใน S1",
+      "block": "S1",
+      "from": "2568-01",
+      "operator": "PTTEP Siam",
+      "legalName": "PTTEP Siam,Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP Siam,Ltd. (75%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP Siam Ltd. (S1, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "WBEXT-3",
+      "fieldEn": "Wichian Buri (Extension)",
+      "operator": "Eco Orient",
+      "id": "dmf-wichian-buri-extension",
+      "block": "SW1",
+      "from": "2568-01",
+      "legalName": "Eco Orient Energy (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (Eco Orient Energy (Thailand) Ltd. (100%)); ไม่มีการเจาะในช่วง ม.ค. 2565–ต.ค. 2569 จึงยืนยันจากรายชื่อผู้รับสัญญาอย่างเดียว. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "วิเชียรบุรีศรีเทพ",
+      "fieldEn": "Wichian Buri & Srithep",
+      "operator": "Eco Orient",
+      "id": "dmf-wichian-buri-srithep",
+      "block": "SW1",
+      "from": "2568-01",
+      "legalName": "Eco Orient Energy (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (Eco Orient Energy (Thailand) Ltd. (100%)); ไม่มีการเจาะในช่วง ม.ค. 2565–ต.ค. 2569 จึงยืนยันจากรายชื่อผู้รับสัญญาอย่างเดียว. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-0d2b1d4b",
+      "field": "วิเชียรบุรี นาสนุ่น ศรีเทพ",
+      "block": "SW1",
+      "from": "2568-01",
+      "operator": "Eco Orient",
+      "legalName": "Eco Orient Energy (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (Eco Orient Energy (Thailand) Ltd. (100%)); ไม่มีการเจาะในช่วง ม.ค. 2565–ต.ค. 2569 จึงยืนยันจากรายชื่อผู้รับสัญญาอย่างเดียว. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "ตราด",
+      "fieldEn": "10A & 11A",
+      "operator": "Chevron Thailand",
+      "id": "dmf-10a-11a",
+      "block": "10A 11A",
+      "from": "2568-01",
+      "legalName": "Chevron Thailand Exploration and Production Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (10A: Chevron Thailand Exploration and Production Ltd. (60%)); ไม่มีการเจาะในช่วง ม.ค. 2565–ต.ค. 2569 จึงยืนยันจากรายชื่อผู้รับสัญญาอย่างเดียว. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-56723269",
+      "field": "10A/11A",
+      "block": "10A 11A",
+      "from": "2568-01",
+      "operator": "Chevron Thailand",
+      "legalName": "Chevron Thailand Exploration and Production Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (10A: Chevron Thailand Exploration and Production Ltd. (60%)); ไม่มีการเจาะในช่วง ม.ค. 2565–ต.ค. 2569 จึงยืนยันจากรายชื่อผู้รับสัญญาอย่างเดียว. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "อาทิตย์",
+      "fieldEn": "Arthit",
+      "operator": "PTTEP",
+      "id": "dmf-arthit",
+      "block": "14A 15A 16A",
+      "from": "2568-01",
+      "legalName": "PTT Exploration and Production Public Co., Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (14A: PTT Exploration and Production Public Co., Ltd. (80%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTT Exploration and Production Public Company Ltd. (15A, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "ไพลินเหนือ",
+      "fieldEn": "North Pailin",
+      "operator": "Chevron Thailand",
+      "id": "dmf-north-pailin",
+      "block": "B12/27",
+      "from": "2568-01",
+      "legalName": "Chevron Thailand Exploration and Production Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (Chevron Thailand Exploration and Production Ltd. (35%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด Chevron Thailand Exploration and Production Ltd. (B12/27, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "ชบา",
+      "fieldEn": "Chaba",
+      "operator": "Chevron Offshore",
+      "id": "dmf-chaba",
+      "block": "B8/32 G4/43",
+      "from": "2568-01",
+      "legalName": "Chevron Offshore (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (B8/32: Chevron Offshore (Thailand) Ltd. (44.34%); Chevron Offshore (Thailand) Ltd. (29.67%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด Chevron Offshore (Thailand) Ltd. (B8/32, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "เบญจมาศ",
+      "fieldEn": "Benchamas",
+      "operator": "Chevron Offshore",
+      "id": "dmf-benchamas",
+      "block": "B8/32 G4/43",
+      "from": "2568-01",
+      "legalName": "Chevron Offshore (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (B8/32: Chevron Offshore (Thailand) Ltd. (44.34%); Chevron Offshore (Thailand) Ltd. (29.67%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด Chevron Offshore (Thailand) Ltd. (B8/32, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "มะลิวัลย์",
+      "fieldEn": "Maliwan",
+      "operator": "Chevron Offshore",
+      "id": "dmf-maliwan",
+      "block": "B8/32 G4/43",
+      "from": "2568-01",
+      "legalName": "Chevron Offshore (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (B8/32: Chevron Offshore (Thailand) Ltd. (44.34%); Chevron Offshore (Thailand) Ltd. (29.67%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด Chevron Offshore (Thailand) Ltd. (B8/32, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "ลันตา",
+      "fieldEn": "Lanta",
+      "operator": "Chevron Offshore",
+      "id": "dmf-lanta",
+      "block": "B8/32 G4/43",
+      "from": "2568-01",
+      "legalName": "Chevron Offshore (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (B8/32: Chevron Offshore (Thailand) Ltd. (44.34%); Chevron Offshore (Thailand) Ltd. (29.67%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด Chevron Offshore (Thailand) Ltd. (B8/32, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "สุรินทร์",
+      "fieldEn": "Surin",
+      "operator": "Chevron Offshore",
+      "id": "dmf-surin",
+      "block": "B8/32 G4/43",
+      "from": "2568-01",
+      "legalName": "Chevron Offshore (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (B8/32: Chevron Offshore (Thailand) Ltd. (44.34%); Chevron Offshore (Thailand) Ltd. (29.67%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด Chevron Offshore (Thailand) Ltd. (B8/32, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "บัวหลวง",
+      "fieldEn": "Bualuang",
+      "operator": "Medco",
+      "id": "dmf-bualuang",
+      "block": "B8/38",
+      "from": "2568-01",
+      "legalName": "Medco Energi Thailand (Bualuang) Limited",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (Medco Energi Thailand (Bualuang) Limited (60%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด Medco Energi (B8/38, ก.พ. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "มโนราห์",
+      "fieldEn": "Manora",
+      "operator": "Valeura",
+      "id": "dmf-manora",
+      "block": "G1/48",
+      "from": "2568-01",
+      "legalName": "Valeura Energy (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (Valeura Energy (Thailand) Ltd. (70%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด VALEURA ENERGY (G1/48, ก.ย. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "วาสนา",
+      "fieldEn": "Vasana",
+      "operator": "Valeura",
+      "id": "dmf-vasana",
+      "block": "G10/48",
+      "from": "2568-01",
+      "legalName": "Valeura Energy (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (Valeura Energy (Thailand) Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด Velura Energy (Gulf of Thailand) Ltd. (G10/48, เม.ย. 67) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "นงเยาว์",
+      "fieldEn": "Nongyao",
+      "operator": "Valeura",
+      "id": "dmf-nongyao",
+      "block": "G11/48",
+      "from": "2568-01",
+      "legalName": "Valeura Energy (Thailand) Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (Valeura Energy (Thailand) Ltd. (90%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด VALEURA ENERGY (G11/48, มิ.ย. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "G12/48",
+      "fieldEn": "G12/48",
+      "operator": "PTTEPI",
+      "id": "dmf-g12-48",
+      "block": "G12/48",
+      "from": "2568-01",
+      "legalName": "PTTEP International Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP International Ltd. (100%)); ไม่มีการเจาะในช่วง ม.ค. 2565–ต.ค. 2569 จึงยืนยันจากรายชื่อผู้รับสัญญาอย่างเดียว. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "ยุงทอง",
+      "fieldEn": "Yungthong",
+      "operator": "Chevron Pattani",
+      "id": "dmf-yungthong",
+      "block": "G4/48",
+      "from": "2568-01",
+      "legalName": "Chevron Pattani, Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (Chevron Pattani, Ltd. (71.25%)); ไม่มีการเจาะในช่วง ม.ค. 2565–ต.ค. 2569 จึงยืนยันจากรายชื่อผู้รับสัญญาอย่างเดียว. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-5cb91419",
+      "field": "ยูงทอง",
+      "block": "G4/48",
+      "from": "2568-01",
+      "operator": "Chevron Pattani",
+      "legalName": "Chevron Pattani, Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (Chevron Pattani, Ltd. (71.25%)); ไม่มีการเจาะในช่วง ม.ค. 2565–ต.ค. 2569 จึงยืนยันจากรายชื่อผู้รับสัญญาอย่างเดียว. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "รสสุคนธ์",
+      "fieldEn": "Rossukon",
+      "operator": "Northern Gulf Petroleum",
+      "id": "dmf-rossukon",
+      "block": "G6/48",
+      "from": "2568-01",
+      "legalName": "Northern Gulf Petroleum Pte. Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (Northern Gulf Petroleum Pte. Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด Northern Gulf Petroleum (G6/48, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "G8/50",
+      "fieldEn": "G8/50",
+      "operator": "PTTEPI",
+      "id": "dmf-g8-50",
+      "block": "G8/50",
+      "from": "2568-01",
+      "legalName": "PTTEP International Limited",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP International Limited (80%)); ไม่มีการเจาะในช่วง ม.ค. 2565–ต.ค. 2569 จึงยืนยันจากรายชื่อผู้รับสัญญาอย่างเดียว. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "G2/61",
+      "fieldEn": "G2/61",
+      "operator": "PTTEP ED",
+      "id": "dmf-g2-61",
+      "block": "G2/61",
+      "from": "2568-01",
+      "legalName": "PTTEP Energy Development Co., Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP Energy Development Co., Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP Energy Development Company Ltd. (G2/61, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-6af85a8b",
+      "field": "G2N",
+      "block": "G2/61",
+      "from": "2568-01",
+      "operator": "PTTEP ED",
+      "legalName": "PTTEP Energy Development Co., Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP Energy Development Co., Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP Energy Development Company Ltd. (G2/61, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-cbb37934",
+      "field": "G2S",
+      "block": "G2/61",
+      "from": "2568-01",
+      "operator": "PTTEP ED",
+      "legalName": "PTTEP Energy Development Co., Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP Energy Development Co., Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP Energy Development Company Ltd. (G2/61, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "field": "G1/61",
+      "fieldEn": "G1/61",
+      "operator": "PTTEP ED",
+      "id": "dmf-g1-61",
+      "block": "G1/61",
+      "from": "2568-01",
+      "legalName": "PTTEP Energy Development Co., Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP Energy Development Co., Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP Energy Development Company Ltd. (G1/61, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-000fb56b",
+      "field": "ปลาทอง",
+      "block": "G1/61",
+      "from": "2568-01",
+      "operator": "PTTEP ED",
+      "legalName": "PTTEP Energy Development Co., Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP Energy Development Co., Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP Energy Development Company Ltd. (G1/61, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-9b82db1e",
+      "field": "ปลาทอง2",
+      "block": "G1/61",
+      "from": "2568-01",
+      "operator": "PTTEP ED",
+      "legalName": "PTTEP Energy Development Co., Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP Energy Development Co., Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP Energy Development Company Ltd. (G1/61, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-bf588067",
+      "field": "ฟูนาน",
+      "block": "G1/61",
+      "from": "2568-01",
+      "operator": "PTTEP ED",
+      "legalName": "PTTEP Energy Development Co., Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP Energy Development Co., Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP Energy Development Company Ltd. (G1/61, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-6abd9bf3",
+      "field": "สตูล",
+      "block": "G1/61",
+      "from": "2568-01",
+      "operator": "PTTEP ED",
+      "legalName": "PTTEP Energy Development Co., Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP Energy Development Co., Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP Energy Development Company Ltd. (G1/61, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
+    },
+    {
+      "id": "dmf-prod-67dbfd86",
+      "field": "เอราวัณ",
+      "block": "G1/61",
+      "from": "2568-01",
+      "operator": "PTTEP ED",
+      "legalName": "PTTEP Energy Development Co., Ltd.",
+      "note": "ยืนยันผู้ดำเนินการตั้งแต่ ม.ค. 2568 จากรายชื่อผู้รับสัญญา DMF (PTTEP Energy Development Co., Ltd. (100%)); ตรงกับรายงานการเจาะรายเดือน DMF ครั้งล่าสุด PTTEP Energy Development Company Ltd. (G1/61, ต.ค. 69) และชีต PTIT Sale ก.ย. 2569. ช่วงก่อนปี 2568 ยังไม่ได้ตรวจ",
+      "sourceLabel": "DMF รายชื่อผู้ได้รับสิทธิสำรวจและผลิตปิโตรเลียม (ข้อมูล ณ 1 ม.ค. 2569)",
+      "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
     }
   ]
 }

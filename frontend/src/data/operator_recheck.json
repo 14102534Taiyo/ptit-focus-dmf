@@ -38,8 +38,8 @@
           ]
         }
       ],
-      "status": "ต้องตรวจสอบ",
-      "finding": "",
+      "status": "ยืนยันแล้ว",
+      "finding": "ยืนยัน Pan Orient: DMF รายชื่อผู้รับสัญญา L53/48 = Pan Orient Energy (Siam) Ltd. 100% และรายงานการเจาะ DMF ถึง ก.ค. 2569",
       "question": "ไฟล์ DMF แยกแหล่งย่อย AA, L53A และ ดีดี ซึ่งไฟล์หน้า Sales เดิมให้ผู้ดำเนินการต่างกัน (CNPCHK / Pan Orient / PTTEPI) แต่ PTIT รวมเป็น Pan Orient / L53 ทั้งหมด — แต่ละแหล่งย่อยอยู่ในแปลงไหนและใครเป็นผู้ดำเนินการ"
     },
     {
@@ -64,8 +64,8 @@
           ]
         }
       ],
-      "status": "ต้องตรวจสอบ",
-      "finding": "",
+      "status": "ยืนยันแล้ว",
+      "finding": "ยืนยัน UAC Utilities: DMF รายชื่อผู้รับสัญญา L11/43 = UAC Utilities Company Limited 100%; ชีต PTIT Sale ที่ระบุ Siam MOECO ต้องแก้",
       "question": "Siam MOECO (ชีต PTIT) หรือ UAC Utilities (ไฟล์หน้าการผลิต) — ผู้ดำเนินการปัจจุบันของแปลงบูรพาคือใคร และเปลี่ยนเมื่อไร"
     },
     {
@@ -91,7 +91,7 @@
         }
       ],
       "status": "ต้องตรวจสอบ",
-      "finding": "",
+      "finding": "ไพลิน (B12/27) ผู้ดำเนินงาน Chevron Thailand ตาม DMF แต่ยังรอทีมตัดสินเรื่องมรกตส่วนแปลง G7/50 ที่ DMF ระบุผู้ดำเนินงานเป็น Chevron Pattani",
       "question": "Chevron Thailand หรือ Chevron Offshore — ตรวจว่าแหล่งนี้อยู่ในสัญญาของบริษัทใด"
     },
     {
@@ -116,8 +116,8 @@
           ]
         }
       ],
-      "status": "ต้องตรวจสอบ",
-      "finding": "",
+      "status": "ยืนยันแล้ว",
+      "finding": "ยืนยัน Chevron Thailand: ผู้ดำเนินงาน B12/27 ตาม DMF = Chevron Thailand Exploration and Production Ltd.",
       "question": "Chevron Thailand หรือ Chevron Offshore — ตรวจว่าแหล่งนี้อยู่ในสัญญาของบริษัทใด"
     },
     {
@@ -142,8 +142,8 @@
           ]
         }
       ],
-      "status": "ต้องตรวจสอบ",
-      "finding": "",
+      "status": "ยืนยันแล้ว",
+      "finding": "ยืนยัน Chevron Offshore: ผู้ดำเนินงาน B8/32 และ G4/43 ตาม DMF = Chevron Offshore (Thailand) Ltd.",
       "question": "Chevron Thailand หรือ Chevron Offshore — ตรวจว่าแหล่งนี้อยู่ในสัญญาของบริษัทใด"
     },
     {
@@ -167,8 +167,8 @@
           ]
         }
       ],
-      "status": "ต้องตรวจสอบ",
-      "finding": "",
+      "status": "ยืนยันแล้ว",
+      "finding": "ยืนยัน Chevron Offshore (กลุ่มเบญจมาศ แปลง B8/32 ผู้ดำเนินงาน Chevron Offshore (Thailand) Ltd.)",
       "question": "Chevron Thailand หรือ Chevron Offshore — ตรวจว่าแหล่งนี้อยู่ในสัญญาของบริษัทใด"
     },
     {
@@ -193,8 +193,8 @@
           ]
         }
       ],
-      "status": "ต้องตรวจสอบ",
-      "finding": "",
+      "status": "ยืนยันแล้ว",
+      "finding": "ยืนยัน Chevron Offshore: ผู้ดำเนินงาน B8/32 และ G4/43 ตาม DMF = Chevron Offshore (Thailand) Ltd.",
       "question": "Chevron Thailand หรือ Chevron Offshore — ตรวจว่าแหล่งนี้อยู่ในสัญญาของบริษัทใด"
     },
     {
@@ -218,8 +218,8 @@
           ]
         }
       ],
-      "status": "ต้องตรวจสอบ",
-      "finding": "",
+      "status": "ยืนยันแล้ว",
+      "finding": "ยืนยัน Chevron Offshore (กลุ่มเบญจมาศ แปลง B8/32 ผู้ดำเนินงาน Chevron Offshore (Thailand) Ltd.)",
       "question": "Chevron Thailand หรือ Chevron Offshore — ตรวจว่าแหล่งนี้อยู่ในสัญญาของบริษัทใด"
     },
     {
@@ -243,8 +243,8 @@
           ]
         }
       ],
-      "status": "ต้องตรวจสอบ",
-      "finding": "",
+      "status": "ยืนยันแล้ว",
+      "finding": "ยืนยัน Chevron Offshore (กลุ่มเบญจมาศ แปลง B8/32 ผู้ดำเนินงาน Chevron Offshore (Thailand) Ltd.)",
       "question": "Chevron Thailand หรือ Chevron Offshore — ตรวจว่าแหล่งนี้อยู่ในสัญญาของบริษัทใด"
     },
     {
@@ -269,8 +269,8 @@
           ]
         }
       ],
-      "status": "ต้องตรวจสอบ",
-      "finding": "",
+      "status": "ยืนยันแล้ว",
+      "finding": "ยืนยัน Chevron Pattani: DMF รายชื่อผู้รับสัญญา G4/48 = Chevron Pattani, Ltd. 71.25% (ผู้ดำเนินงาน)",
       "question": "Chevron Pattani หรือ PTTEP Siam — ตรวจผู้ดำเนินการแปลงที่แหล่งยุงทองอยู่"
     },
     {
@@ -302,7 +302,7 @@
         }
       ],
       "status": "ต้องตรวจสอบ",
-      "finding": "",
+      "finding": "DMF B5/27 = Valeura Energy Jasmine Ltd. 100% — รอทีมเลือกระดับชื่อ (Valeura หรือ Valeura Energy Jasmine)",
       "question": "เปลี่ยนจาก Busarakram เป็น Valeura เมื่อไร (ชีตข้อมูล PTIT ให้วันที่ไม่ตรงกัน) และควรแสดงชื่อ Valeura หรือชื่อบริษัทย่อย"
     },
     {
@@ -328,8 +328,8 @@
           ]
         }
       ],
-      "status": "ต้องตรวจสอบ",
-      "finding": "",
+      "status": "ยืนยันแล้ว",
+      "finding": "ยืนยัน Valeura ตั้งแต่ ม.ค. 2568: DMF G1/48 = Valeura Energy (Thailand) Ltd. 70%; รายงานการเจาะใช้ชื่อ Busrakham Manora ถึง ก.ค. 2566 และ Valeura ตั้งแต่ ธ.ค. 2567 — วันที่เปลี่ยนชื่อยังไม่ทราบ",
       "question": "เปลี่ยนจาก Busarakram เป็น Valeura เมื่อไร (ชีตข้อมูล PTIT ให้วันที่ไม่ตรงกัน) และควรแสดงชื่อ Valeura หรือชื่อบริษัทย่อย"
     },
     {
@@ -355,8 +355,8 @@
           ]
         }
       ],
-      "status": "ต้องตรวจสอบ",
-      "finding": "",
+      "status": "ยืนยันแล้ว",
+      "finding": "ยืนยัน Valeura ตั้งแต่ ม.ค. 2568: DMF G11/48 = Valeura Energy (Thailand) Ltd. 90%; รายงานการเจาะใช้ชื่อ Busrakham G11 ถึง ส.ค. 2567 และ Valeura ตั้งแต่ มิ.ย. 2568 — วันที่เปลี่ยนชื่อยังไม่ทราบ",
       "question": "เปลี่ยนจาก Busarakram เป็น Valeura เมื่อไร (ชีตข้อมูล PTIT ให้วันที่ไม่ตรงกัน) และควรแสดงชื่อ Valeura หรือชื่อบริษัทย่อย"
     },
     {
@@ -381,8 +381,8 @@
           ]
         }
       ],
-      "status": "ต้องตรวจสอบ",
-      "finding": "",
+      "status": "ยืนยันแล้ว",
+      "finding": "ยืนยัน Northern Gulf Petroleum: DMF G6/48 = Northern Gulf Petroleum Pte. Ltd. 100% และรายงานการเจาะถึง ต.ค. 2569",
       "question": "Northern Gulf Petroleum หรือ Valeura — ตรวจผู้ถือสิทธิ/ผู้ดำเนินการของแปลง G6/48"
     },
     {
