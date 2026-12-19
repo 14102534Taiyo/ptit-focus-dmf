@@ -118,7 +118,7 @@ export function SalesExportPanel({
       )}
 
       <h3 className="mt-6 text-sm font-bold text-slate-800 dark:text-slate-200">แหล่งที่ส่งออก · {periodLabel}</h3>
-      <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+      <div role="region" tabIndex={0} aria-label="ตารางแหล่งที่ส่งออก" className="mt-3 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
         <table className="w-full border-collapse text-xs">
           <thead className="bg-slate-900 text-white">
             <tr>
@@ -181,7 +181,7 @@ export function SalesExportPanel({
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             ความสูงแท่ง = ปริมาณส่งออก (ล้านบาร์เรล) · ตัวเลขล่าง = สัดส่วนต่อยอดขายน้ำมันดิบ · * ปีที่ข้อมูลยังไม่ครบ 12 เดือน
           </p>
-          <div className="mt-3 overflow-x-auto">
+          <div role="region" tabIndex={0} aria-label="กราฟปริมาณส่งออกรายปี" className="mt-3 overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
             <div className="flex min-w-[720px] items-end gap-1.5">
               {years.map((y) => {
                 const share = pct(y.ส่งออก_บาร์เรล, y.ปริมาณการขาย_บาร์เรล);

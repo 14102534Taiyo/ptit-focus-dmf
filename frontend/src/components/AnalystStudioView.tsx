@@ -938,7 +938,7 @@ export function AnalystStudioView({
         </div>
 
         {groups.length > 0 && (
-          <div className="max-h-[32rem] overflow-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <div role="region" tabIndex={0} aria-label="ตารางผลรวมตามกลุ่ม" className="max-h-[32rem] overflow-auto rounded-xl border border-slate-200 dark:border-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
             <table className="w-full border-collapse text-sm tabular-nums">
               {transpose ? (
                 <>

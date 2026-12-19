@@ -544,7 +544,7 @@ export function DynamicPivotStudio({
         {showChart && ` · ติ๊กเลือกแถวเพื่อแสดงในกราฟ ได้สูงสุด ${MAX_SERIES} แถว`}
       </div>
 
-      <div className="mt-4 max-h-[560px] overflow-auto rounded-xl border border-slate-200/70 shadow-sm dark:border-slate-800">
+      <div role="region" tabIndex={0} aria-label="ตาราง Pivot" className="mt-4 max-h-[560px] overflow-auto rounded-xl border border-slate-200/70 shadow-sm dark:border-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
         <table className="w-full border-collapse text-left text-xs">
           <thead className="sticky top-0 z-20 bg-slate-900 font-semibold text-white shadow-sm">
             <tr>

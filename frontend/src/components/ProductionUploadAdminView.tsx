@@ -85,7 +85,7 @@ function TotalsTable({ upload, dmf }: { upload: Totals; dmf: Totals | null }) {
 function DifferenceList({ items, total }: { items: FieldDifference[]; total: number }) {
   if (!items.length) return null;
   return (
-    <div className="max-h-72 overflow-auto rounded-xl border border-amber-200 dark:border-amber-900">
+    <div role="region" tabIndex={0} aria-label="รายการแหล่งที่ค่าต่างจากเดิม" className="max-h-72 overflow-auto rounded-xl border border-amber-200 dark:border-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
       <table className="w-full text-sm">
         <thead className="sticky top-0 bg-amber-50 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">
           <tr>
@@ -464,7 +464,7 @@ export function ProductionUploadAdminView({ rawRecords, availableYears, loadedYe
                   )}
                   <details className="text-sm">
                     <summary className="min-h-11 cursor-pointer py-2 font-semibold text-sky-700 dark:text-sky-300">ดูข้อมูลทุกแถว</summary>
-                    <div className="max-h-80 overflow-auto">
+                    <div role="region" tabIndex={0} aria-label="ข้อมูลทุกแถวในไฟล์" className="max-h-80 overflow-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
                       <table className="w-full text-xs">
                         <thead className="sticky top-0 bg-white text-slate-500 dark:bg-slate-950">
                           <tr>

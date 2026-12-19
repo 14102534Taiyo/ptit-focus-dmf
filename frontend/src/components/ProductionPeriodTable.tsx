@@ -524,7 +524,7 @@ export function ProductionPeriodTable({
           )}
         </div>
 
-      <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+      <div role="region" tabIndex={0} aria-label="ตารางการผลิตรายแหล่ง" className="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
         <table className="w-full border-collapse text-sm">
           <thead className="bg-slate-900 text-xs font-bold text-white">
             {hasGroups && (

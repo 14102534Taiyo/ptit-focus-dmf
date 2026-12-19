@@ -118,7 +118,7 @@ export function PtitMonthlyReport({ records, yearBE, month }: PtitMonthlyReportP
         <p role="alert" className="mt-3 text-sm font-semibold text-red-700 dark:text-red-300">{error}</p>
       )}
 
-      <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800">
+      <div role="region" tabIndex={0} aria-label="ตัวอย่างรายงาน Production รายเดือน" className="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
         <div ref={sheetRef}>
           <div style={{ fontFamily: FONT, color: "#404040", fontSize: 15, minWidth: 720 }}>
             <div style={{ fontFamily: "Tahoma, sans-serif", fontSize: 28, fontWeight: 700, color: "#000" }}>Production</div>

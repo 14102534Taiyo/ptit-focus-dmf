@@ -69,12 +69,14 @@ export function PetroleumUnitConverter() {
         {/* Input Controls */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
           <div className="md:col-span-2">
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 uppercase tracking-wider">
+            <label htmlFor="conv-value" className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 uppercase tracking-wider">
               ใส่ค่าปริมาณที่ต้องการแปลง:
             </label>
             <div className="relative">
               <input
+                id="conv-value"
                 type="number"
+                inputMode="decimal"
                 value={inputVal || ""}
                 onChange={(e) => setInputVal(parseFloat(e.target.value) || 0)}
                 className="w-full text-2xl font-bold px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 tabular-nums"
@@ -83,10 +85,11 @@ export function PetroleumUnitConverter() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 uppercase tracking-wider">
+            <label htmlFor="conv-unit" className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 uppercase tracking-wider">
               หน่วยตั้งต้น (Input Unit):
             </label>
             <select
+              id="conv-unit"
               value={inputUnit}
               onChange={(e) => setInputUnit(e.target.value as any)}
               className="w-full text-sm font-semibold px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"

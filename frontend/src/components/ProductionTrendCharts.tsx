@@ -203,7 +203,7 @@ export function ProductionTrendCharts({
                   className={`px-2.5 py-1 rounded-lg font-medium transition-all ${
                     range === value
                       ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm font-semibold"
-                      : "text-slate-500 hover:text-slate-900"
+                      : "text-slate-600 hover:text-slate-900 dark:text-slate-400"
                   }`}
                 >
                   {text}
@@ -213,15 +213,17 @@ export function ProductionTrendCharts({
           )}
 
           {/* Metric Selector Pills */}
-          <div className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs self-start sm:self-auto">
+          <div role="group" aria-label="ผลิตภัณฑ์ในกราฟ" className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs self-start sm:self-auto">
             {(["boed", "gas", "cond", "crude"] as const).map((mKey) => (
               <button
                 key={mKey}
+                type="button"
+                aria-pressed={selectedChartMetric === mKey}
                 onClick={() => setSelectedChartMetric(mKey)}
                 className={`px-2.5 py-1 rounded-lg font-medium transition-all ${
                   selectedChartMetric === mKey
                     ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm font-semibold"
-                    : "text-slate-500 hover:text-slate-900"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400"
                 }`}
               >
                 {mKey.toUpperCase()}
@@ -236,6 +238,8 @@ export function ProductionTrendCharts({
             viewBox={`0 0 ${svgWidth} ${svgHeight}`}
             className="w-full h-56 select-none"
             preserveAspectRatio="none"
+            role="img"
+            aria-label={`กราฟ${annual ? "รายปี" : `รายเดือน ปี ${yearBE}`} ${activeCfg.title} หน่วย ${activeCfg.unit}`}
           >
             <defs>
               <linearGradient id={`grad-${selectedChartMetric}`} x1="0" y1="0" x2="0" y2="1">

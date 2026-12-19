@@ -157,7 +157,7 @@ export function ConcessionsView({ records }: { records: ProductionRecord[] }) {
           </button>
         </div>
 
-        <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <div role="region" tabIndex={0} aria-label="ตารางแปลงสัมปทาน" className="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
           <table className="w-full border-collapse text-sm">
             <thead className="bg-slate-900 text-left text-xs font-bold text-white">
               <tr>
@@ -180,7 +180,7 @@ export function ConcessionsView({ records }: { records: ProductionRecord[] }) {
                       className={`cursor-pointer border-b border-slate-100 dark:border-slate-800 ${open ? "bg-sky-100 dark:bg-sky-950" : "bg-white hover:bg-sky-50 dark:bg-slate-950 dark:hover:bg-slate-900"}`}
                     >
                       <th scope="row" className={`border-l-4 px-2 py-2 text-left ${open ? "border-l-sky-600" : "border-l-transparent"}`}>
-                        <button type="button" aria-expanded={open} aria-label={`ผู้ถือสิทธิแปลง ${b.block} ${b.remark}`} className="flex min-h-11 items-center gap-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
+                        <button type="button" aria-expanded={open} className="flex min-h-11 items-center gap-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
                           <span aria-hidden="true" className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-2 border-sky-700 dark:border-sky-400 ${open ? "bg-sky-700 text-white" : "bg-white text-sky-700 dark:bg-slate-900 dark:text-sky-300"}`}>
                             <Toggle className="h-4 w-4" strokeWidth={3} />
                           </span>

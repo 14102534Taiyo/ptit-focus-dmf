@@ -37,7 +37,7 @@ export function OperatorRecheckList() {
         (ยังไม่มีหลักฐาน) · เมื่อหาหลักฐานได้ ให้แก้ช่วงผู้ดำเนินการของแหล่งนั้น ใส่แหล่งอ้างอิง แล้วบันทึกผลในไฟล์{" "}
         <code className="rounded bg-slate-100 px-1 text-xs dark:bg-slate-800">frontend/src/data/operator_recheck.json</code>
       </p>
-      <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+      <div role="region" tabIndex={0} aria-label="รายการผู้ดำเนินการที่ต้องตรวจซ้ำ" className="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
         <table className="w-full min-w-[860px] border-collapse text-sm">
           <thead className="bg-slate-900 text-left text-xs text-white">
             <tr>

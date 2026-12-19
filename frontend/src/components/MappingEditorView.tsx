@@ -276,7 +276,7 @@ export function MappingEditorView({ rows }: MappingEditorViewProps) {
 
       {/* Table */}
       <section className="glass-panel overflow-hidden p-0">
-        <div className="max-h-[65vh] overflow-auto">
+        <div role="region" tabIndex={0} aria-label="ตาราง Mapping" className="max-h-[65vh] overflow-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
           <table className="w-full min-w-[1100px] text-left text-sm">
             <thead className="sticky top-0 z-10 bg-slate-50 text-xs text-slate-500 dark:bg-slate-900 dark:text-slate-400">
               <tr>

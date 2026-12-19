@@ -87,6 +87,13 @@ export default function Home() {
 
   return (
     <div className="min-h-screen text-slate-900 dark:text-slate-100 pb-16 md:pl-16 print:pl-0">
+      {/* Skip link: first Tab stop, jumps past the dock and header */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-slate-900 focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-white focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-sky-500"
+      >
+        ข้ามไปเนื้อหาหลัก
+      </a>
       {/* Main menu: left dock (icons; expands to labels) */}
       <SideDock activeTab={activeTab} setActiveTab={setActiveTab} mobileOpen={menuOpen} setMobileOpen={setMenuOpen} />
       {/* Global Executive Navigation Header */}
@@ -103,7 +110,7 @@ export default function Home() {
         setTheme={setTheme}
       />
 
-      <main className="w-full px-4 sm:px-6 lg:px-8">
+      <main id="main-content" tabIndex={-1} className="w-full px-4 sm:px-6 lg:px-8 focus:outline-none">
         {/* Tab 1: Production Intelligence */}
         {activeTab === "production" && (
           <ProductionReportView

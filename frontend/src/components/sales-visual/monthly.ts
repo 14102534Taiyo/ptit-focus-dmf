@@ -105,7 +105,7 @@ function draw(){
  const stack=(parts)=>`<div style="display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px">${parts.map(([n,v,c,dark])=>`<div title="${n}: ${f0(v)} ล้านบาท" style="width:${(v/parts.reduce((a,b)=>a+b[1],0)*100).toFixed(1)}%;background:${c};color:${dark?'#fff':'#111827'};font-size:13px;font-weight:700;display:flex;align-items:center;padding-left:8px;white-space:nowrap;overflow:hidden">${(v/parts.reduce((a,b)=>a+b[1],0)*100).toFixed(0)}%</div>`).join('')}</div><div class="legend" style="margin-top:6px">${parts.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} <b class="num">${f0(v)}</b></span>`).join('')}</div>`;
  const t3=L.toSorted((a,b)=>b.x.val-a.x.val).slice(0,3),t3v=t3.reduce((a,z)=>a+z.x.val,0);
  document.getElementById('mix').innerHTML=`<h2>มูลค่ามาจากไหน</h2><p class="sub">${labL(s)} · ล้านบาท</p>
- <div style="font-size:14px;font-weight:600;margin-bottom:6px">ตามผลิตภัณฑ์</div>${stack([['ก๊าซ',cur.gas_value/1e6,G,1],['น้ำมันดิบ',cur.crude_value/1e6,CR,1],['คอนเดนเสท',cur.cond_value/1e6,CN,1]])}
+ <div style="font-size:14px;font-weight:600;margin-bottom:6px">ตามผลิตภัณฑ์</div>${stack([['ก๊าซ',cur.gas_value/1e6,G,1],['น้ำมันดิบ',cur.crude_value/1e6,CR,0],['คอนเดนเสท',cur.cond_value/1e6,CN,0]])}
  <div style="font-size:14px;font-weight:600;margin:16px 0 6px">ตามพื้นที่</div>${stack([['ในทะเล',off,'#334155',1],['บนบก',tv-off,'#CBD5E1',0]])}
  <div style="font-size:14px;font-weight:600;margin:16px 0 6px">3 แหล่งใหญ่ เทียบทั้งประเทศ</div>${stack([[t3.map(z=>nm(z.f)).join(', '),t3v,'#111827',1],['แหล่งอื่น',tv-t3v,'#E5E7EB',0]])}`;
  // ---- product card: ranking bars + diverging price vs average + price trend (+ crude: domestic/export months)
@@ -132,7 +132,7 @@ function draw(){
  const main=x=>{const a=[[x.gv,G,'ก๊าซ'],[x.cv,CN,'คอนเดนเสท'],[x.ov,CR,'น้ำมันดิบ']].sort((p,q)=>q[0]-p[0]);return a[0]};
  const tmItems=[...big.map(z=>({v:z.x.val,n:nm(z.f),op:z.x.op+(z.f.th!==z.f.f?' · '+z.f.f:''),c:main(z.x)[1],m:main(z.x)[2],x:z.x})),...(small.length?[{v:small.reduce((a,z)=>a+z.x.val,0),n:`อื่น ๆ ${small.length} แหล่ง`,op:'',c:'#9CA3AF',m:''}]:[])];
  const el=document.getElementById('tm'),W=el.clientWidth,H=el.clientHeight;
- el.innerHTML=squarify(tmItems,0,0,W,H).map(t=>`<div style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:${t.c}" title="${esc(t.n)}${t.op?' · '+esc(t.op):''}: ${f0(t.v)} ล้านบาท (${(t.v/tv*100).toFixed(1)}%)${t.m?' · หลักคือ'+t.m:''}">${t.w>70&&t.h>38?`<b>${esc(t.n)}</b>${f0(t.v)} · ${(t.v/tv*100).toFixed(0)}%`:''}</div>`).join('');
+ el.innerHTML=squarify(tmItems,0,0,W,H).map(t=>`<div style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:${t.c};color:${t.c===G?'#fff':'#111827'}" title="${esc(t.n)}${t.op?' · '+esc(t.op):''}: ${f0(t.v)} ล้านบาท (${(t.v/tv*100).toFixed(1)}%)${t.m?' · หลักคือ'+t.m:''}">${t.w>70&&t.h>38?`<b>${esc(t.n)}</b>${f0(t.v)} · ${(t.v/tv*100).toFixed(0)}%`:''}</div>`).join('');
  el.setAttribute('aria-label',`แผนภาพสัดส่วนมูลค่าขายรายแหล่ง ${labL(s)}`);
  document.getElementById('tmSub').textContent=`${labL(s)} · ขนาดกล่อง = มูลค่าขาย (ล้านบาท) · สี = ผลิตภัณฑ์ที่ทำมูลค่ามากที่สุดของแหล่ง · ชี้ที่กล่องเพื่อดูรายละเอียด`;
  document.getElementById('tmLeg').innerHTML=[['ก๊าซเป็นหลัก',G],['คอนเดนเสทเป็นหลัก',CN],['น้ำมันดิบเป็นหลัก',CR],['แหล่งเล็กรวมกัน','#9CA3AF']].map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('');

@@ -86,7 +86,7 @@ export function FieldMappingReference({ rows, generated }: FieldMappingReference
                     {allConfirmed ? "ยืนยันแล้ว · ใช้ในกราฟ" : "มีชื่อที่ยังเป็นร่าง"}
                   </span>
                 </div>
-                <div className="overflow-x-auto">
+                <div role="region" tabIndex={0} aria-label={`ชื่อแหล่งที่จับคู่ ${group}`} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
                   <table className="w-full text-left text-xs">
                     <thead className="text-slate-500 dark:text-slate-400">
                       <tr className="border-b border-slate-200 dark:border-slate-800">

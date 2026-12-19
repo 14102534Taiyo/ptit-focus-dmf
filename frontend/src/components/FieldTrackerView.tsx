@@ -553,7 +553,7 @@ export function FieldTrackerView({
                   ส่งออก Excel
                 </button>
               </div>
-              <div className="overflow-x-auto">
+              <div role="region" tabIndex={0} aria-label="ตารางเฉลี่ยรายปี" className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
                 <table className="w-full text-right text-sm tabular-nums">
                   <thead>
                     <tr className="border-b border-slate-200 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
