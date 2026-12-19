@@ -775,7 +775,8 @@ export function AnalystStudioView({
                         onChange={(e) => setRenaming({ group, value: e.target.value })}
                         onBlur={commitRename}
                         onKeyDown={(e) => {
-                          if (e.key === "Enter") commitRename();
+                          // Skip the Enter that confirms an IME composition
+                          if (e.key === "Enter" && !e.nativeEvent.isComposing) commitRename();
                           if (e.key === "Escape") setRenaming(null);
                         }}
                         aria-label="ชื่อกลุ่ม"

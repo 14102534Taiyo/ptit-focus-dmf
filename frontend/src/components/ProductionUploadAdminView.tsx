@@ -583,7 +583,7 @@ export function ProductionUploadAdminView({ rawRecords, availableYears, loadedYe
           <p className="mt-4 text-sm text-slate-500">ยังไม่มีรายการ</p>
         ) : (
           <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
-            {[...log].reverse().slice(0, 30).map((e) => (
+            {log.toReversed().slice(0, 30).map((e) => (
               <li key={`${e.at}-${e.key}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 text-sm">
                 <span className="w-44 shrink-0 text-xs text-slate-500 dark:text-slate-400">{new Date(e.at).toLocaleString("th-TH")} · @{e.by}</span>
                 <span className="font-semibold text-slate-900 dark:text-white">{monthText(e.key)}</span>

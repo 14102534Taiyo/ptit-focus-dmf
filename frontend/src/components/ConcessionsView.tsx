@@ -252,8 +252,8 @@ export function ConcessionsView({ records }: { records: ProductionRecord[] }) {
         <h3 className="text-base font-extrabold text-slate-900 dark:text-white">ประวัติการเปลี่ยนผู้ดำเนินการ</h3>
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">บันทึกเฉพาะรายการที่มีแหล่งอ้างอิงแล้ว ยังไม่ครบทุกการเปลี่ยนแปลง</p>
         <ul className="mt-3 space-y-3">
-          {[...changes]
-            .sort((a, b) => b.effective.localeCompare(a.effective))
+          {changes
+            .toSorted((a, b) => b.effective.localeCompare(a.effective))
             .map((change) => (
               <li key={`${change.block}-${change.effective}`} className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
                 <p className="text-sm font-bold text-slate-900 dark:text-white">

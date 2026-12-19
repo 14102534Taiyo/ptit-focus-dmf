@@ -177,7 +177,7 @@ export function FangAdminView({ records, latestYear }: FangAdminViewProps) {
     }
   };
 
-  const yearLog = [...log].reverse();
+  const yearLog = log.toReversed();
 
   return (
     <div className="space-y-6">

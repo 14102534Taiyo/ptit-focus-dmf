@@ -72,7 +72,7 @@ export function ProductionTrendCharts({
   });
 
   // Annual view: one point per year (average daily rate), ending at the latest year
-  const ascending = [...yearsBE].sort((a, b) => a - b);
+  const ascending = yearsBE.toSorted((a, b) => a - b);
   const rangeYears = range ? ascending.slice(-range) : ascending;
   const rangeKey = rangeYears.join(",");
   useEffect(() => {

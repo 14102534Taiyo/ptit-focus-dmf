@@ -237,7 +237,7 @@ export function FieldTrendChart({ points, series, unit, decimals, variant = "lin
           style={tooltipLeft ? { right: width - hoverX + 12 } : { left: hoverX + 12 }}
         >
           <div className="mb-1 font-semibold text-slate-500 dark:text-slate-400">{pointLabel(points[hover])}</div>
-          {(stacked ? [...series].reverse() : series).map((s) => {
+          {(stacked ? series.toReversed() : series).map((s) => {
             const value = s.values[hover];
             return (
               <div key={s.name} className="flex items-center justify-between gap-3 py-0.5">

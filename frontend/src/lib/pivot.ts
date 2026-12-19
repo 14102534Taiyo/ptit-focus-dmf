@@ -216,8 +216,8 @@ export function indexPivot(rows: PivotRow[]) {
  */
 export function alignPtitGroups(records: ProductionRecord[], reference: ProductionRecord[]) {
   const groupOf = new Map<string, string>();
-  [...reference]
-    .sort((a, b) => Number(a.ลำดับเดือน) - Number(b.ลำดับเดือน))
+  reference
+    .toSorted((a, b) => Number(a.ลำดับเดือน) - Number(b.ลำดับเดือน))
     .forEach((r) => groupOf.set(String(r.แหล่ง_ไฟล์ดิบ).trim(), r.PTIT_Operator_Field));
   return records.map((record) => {
     const group = groupOf.get(String(record.แหล่ง_ไฟล์ดิบ).trim());

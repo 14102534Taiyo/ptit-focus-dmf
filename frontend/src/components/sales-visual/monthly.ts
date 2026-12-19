@@ -103,7 +103,7 @@ function draw(){
  // ---- where value comes from: tall stacked bars with direct labels
  const off=L.filter(z=>z.f.area==='Offshore').reduce((a,z)=>a+z.x.val,0),tv=L.reduce((a,z)=>a+z.x.val,0);
  const stack=(parts)=>`<div style="display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px">${parts.map(([n,v,c,dark])=>`<div title="${n}: ${f0(v)} ล้านบาท" style="width:${(v/parts.reduce((a,b)=>a+b[1],0)*100).toFixed(1)}%;background:${c};color:${dark?'#fff':'#111827'};font-size:13px;font-weight:700;display:flex;align-items:center;padding-left:8px;white-space:nowrap;overflow:hidden">${(v/parts.reduce((a,b)=>a+b[1],0)*100).toFixed(0)}%</div>`).join('')}</div><div class="legend" style="margin-top:6px">${parts.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} <b class="num">${f0(v)}</b></span>`).join('')}</div>`;
- const t3=[...L].sort((a,b)=>b.x.val-a.x.val).slice(0,3),t3v=t3.reduce((a,z)=>a+z.x.val,0);
+ const t3=L.toSorted((a,b)=>b.x.val-a.x.val).slice(0,3),t3v=t3.reduce((a,z)=>a+z.x.val,0);
  document.getElementById('mix').innerHTML=`<h2>มูลค่ามาจากไหน</h2><p class="sub">${labL(s)} · ล้านบาท</p>
  <div style="font-size:14px;font-weight:600;margin-bottom:6px">ตามผลิตภัณฑ์</div>${stack([['ก๊าซ',cur.gas_value/1e6,G,1],['น้ำมันดิบ',cur.crude_value/1e6,CR,1],['คอนเดนเสท',cur.cond_value/1e6,CN,1]])}
  <div style="font-size:14px;font-weight:600;margin:16px 0 6px">ตามพื้นที่</div>${stack([['ในทะเล',off,'#334155',1],['บนบก',tv-off,'#CBD5E1',0]])}
@@ -128,7 +128,7 @@ function draw(){
  for(const b of document.querySelectorAll('[data-prod]'))b.onclick=()=>{PROD=b.dataset.prod;draw()};
  fieldDetail({el:'fd',sel:s,months:l24.filter(x=>F.some(f=>f.m[x])),isYear:false,days:x=>SM[x].days,nat:x=>rt(SM[x])});
  // ---- treemap: value by field, colored by the field's main product
- const items=[...L].sort((a,b)=>b.x.val-a.x.val),big=items.slice(0,14),small=items.slice(14);
+ const items=L.toSorted((a,b)=>b.x.val-a.x.val),big=items.slice(0,14),small=items.slice(14);
  const main=x=>{const a=[[x.gv,G,'ก๊าซ'],[x.cv,CN,'คอนเดนเสท'],[x.ov,CR,'น้ำมันดิบ']].sort((p,q)=>q[0]-p[0]);return a[0]};
  const tmItems=[...big.map(z=>({v:z.x.val,n:nm(z.f),op:z.x.op+(z.f.th!==z.f.f?' · '+z.f.f:''),c:main(z.x)[1],m:main(z.x)[2],x:z.x})),...(small.length?[{v:small.reduce((a,z)=>a+z.x.val,0),n:`อื่น ๆ ${small.length} แหล่ง`,op:'',c:'#9CA3AF',m:''}]:[])];
  const el=document.getElementById('tm'),W=el.clientWidth,H=el.clientHeight;

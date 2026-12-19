@@ -45,7 +45,7 @@ interface OperatorsAdminViewProps {
 
 const serialize = (periods: OperatorPeriod[]) =>
   JSON.stringify(
-    [...periods].sort((a, b) => a.field.localeCompare(b.field, "th") || (parseYm(a.from) ?? 0) - (parseYm(b.from) ?? 0)),
+    periods.toSorted((a, b) => a.field.localeCompare(b.field, "th") || (parseYm(a.from) ?? 0) - (parseYm(b.from) ?? 0)),
   );
 
 function YearMonth({
@@ -81,7 +81,7 @@ function YearMonth({
 export function OperatorsAdminView({ rawRecords, availableYears, loadedYears, ensureYears }: OperatorsAdminViewProps) {
   const access = useGithubAccess();
   const { token, account } = access;
-  const years = useMemo(() => [...availableYears].sort((a, b) => a - b), [availableYears]);
+  const years = useMemo(() => availableYears.toSorted((a, b) => a - b), [availableYears]);
   const yearKey = years.join(",");
   useEffect(() => {
     if (yearKey) ensureYears?.(yearKey.split(",").map(Number));
@@ -217,7 +217,7 @@ export function OperatorsAdminView({ rawRecords, availableYears, loadedYears, en
       const liveLog = await readFile(token, HISTORY_LOG_PATH).then((f) => JSON.parse(f.text).entries as OperatorLogEntry[]).catch(() => []);
       const at = new Date().toISOString();
       const entries: OperatorLogEntry[] = diff.map((d) => ({ ...d, at, by: account.login, ...(reason.trim() ? { reason: reason.trim() } : {}) }));
-      const sorted = [...draft].sort((a, b) => a.field.localeCompare(b.field, "th") || (parseYm(a.from) ?? 0) - (parseYm(b.from) ?? 0));
+      const sorted = draft.toSorted((a, b) => a.field.localeCompare(b.field, "th") || (parseYm(a.from) ?? 0) - (parseYm(b.from) ?? 0));
       const summary = diff.slice(0, 8).map((d) => `- ${d.action} ${d.field}: ${(d.after || d.before)?.operator}`).join("\n");
       const commit = await commitFiles(
         token,
@@ -509,7 +509,7 @@ export function OperatorsAdminView({ rawRecords, availableYears, loadedYears, en
           <p className="mt-3 text-sm text-slate-500">ยังไม่มีรายการ</p>
         ) : (
           <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
-            {[...log].reverse().slice(0, 30).map((e, i) => (
+            {log.toReversed().slice(0, 30).map((e, i) => (
               <li key={`${e.at}-${i}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5 text-sm">
                 <span className="w-44 shrink-0 text-xs text-slate-500 dark:text-slate-400">{new Date(e.at).toLocaleString("th-TH")} · @{e.by}</span>
                 <span className="font-semibold text-slate-900 dark:text-white">{actionText[e.action]} · {e.field}</span>

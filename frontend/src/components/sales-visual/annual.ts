@@ -103,7 +103,7 @@ function draw(){
  document.getElementById('vChart').innerHTML=`<div style="position:relative"><div style="display:flex;align-items:flex-end;gap:5px;height:230px">${yrsV.map((v,i)=>{const t=vals[i],sel=v===y,part=monthsOf(v).length<12;return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0" title="${v}: ${f0(t.val)} ล้านบาท (ก๊าซ ${f0(t.gv)} · คอนเดนเสท ${f0(t.cv)} · น้ำมันดิบ ${f0(t.ov)})${part?` · ${monthsOf(v).length} เดือน`:''}"><div style="font-size:12px;font-weight:700;color:${sel||v===pk?'#111827':'transparent'}">${Math.round(t.val/1000)}k</div><div style="width:100%;max-width:30px;display:flex;flex-direction:column-reverse;gap:2px;${sel?'outline:2px solid #111827;outline-offset:2px;border-radius:4px 4px 0 0':''};${part?'opacity:.75':''}">${[[t.gv,G],[t.cv,CN],[t.ov,CR]].map(([q,c],k)=>`<div style="height:${(q/mx*175).toFixed(1)}px;background:${c};${part?'background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 3px,transparent 3px 7px);':''}${k===2?'border-radius:4px 4px 0 0':''}"></div>`).join('')}</div><div style="font-size:12px;color:#4B5563">${String(v).slice(2)}</div></div>`}).join('')}</div>
  <div style="position:absolute;left:0;right:0;bottom:${(22+avgV/mx*175+4).toFixed(0)}px;border-top:2px dashed #6B7280;pointer-events:none"></div></div>`;
  // ---- mix
- const off=FY.filter(z=>z.area==='Offshore').reduce((a,z)=>a+z.val,0),tv=FY.reduce((a,z)=>a+z.val,0),t3=[...FY].sort((a,b)=>b.val-a.val).slice(0,3),t3v=t3.reduce((a,z)=>a+z.val,0);
+ const off=FY.filter(z=>z.area==='Offshore').reduce((a,z)=>a+z.val,0),tv=FY.reduce((a,z)=>a+z.val,0),t3=FY.toSorted((a,b)=>b.val-a.val).slice(0,3),t3v=t3.reduce((a,z)=>a+z.val,0);
  const stack=parts=>{const T=parts.reduce((a,b)=>a+b[1],0);return `<div style="display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px">${parts.map(([n,v,c,dark])=>`<div title="${n}: ${f0(v)} ล้านบาท" style="width:${(v/T*100).toFixed(1)}%;background:${c};color:${dark?'#fff':'#111827'};font-size:13px;font-weight:700;display:flex;align-items:center;padding-left:8px;white-space:nowrap;overflow:hidden">${(v/T*100).toFixed(0)}%</div>`).join('')}</div><div class="legend" style="margin-top:6px">${parts.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} <b class="num">${f0(v)}</b></span>`).join('')}</div>`};
  const es=yrsV.map(v=>rt(Y(v)).es),emx=Math.max(...es);
  document.getElementById('mix').innerHTML=`<h2>มูลค่ามาจากไหน</h2><p class="sub">${y}${partial?` (${n} เดือน)`:''} · ล้านบาท</p>
@@ -167,7 +167,7 @@ function draw(){
  for(const b of document.querySelectorAll('[data-trm]'))b.onclick=()=>{TRM=b.dataset.trm;draw()};
  fieldDetail({el:'fd',sel:y,months:allM,isYear:true,days:x=>SMD[x],nat:x=>{const m=S.find(q=>q.year*100+q.month===x);return {gp:m.gas_value/m.gas_mmbtu,cp:m.cond_value/m.cond_bbl,op:m.crude_value/m.crude_bbl}}});
  // ---- treemap
- const items=[...FY].sort((a,b)=>b.val-a.val),big=items.slice(0,14),small=items.slice(14);
+ const items=FY.toSorted((a,b)=>b.val-a.val),big=items.slice(0,14),small=items.slice(14);
  const main=a=>[[a.gv,G,'ก๊าซ'],[a.cv,CN,'คอนเดนเสท'],[a.ov,CR,'น้ำมันดิบ']].sort((p,q)=>q[0]-p[0])[0];
  const tmItems=[...big.map(z=>({v:z.val,n:nm(z),op:z.ops.join(' → ')+(z.th!==z.f?' · '+z.f:''),c:main(z.a)[1],m:main(z.a)[2]})),...(small.length?[{v:small.reduce((a,z)=>a+z.val,0),n:`อื่น ๆ ${small.length} แหล่ง`,op:'',c:'#9CA3AF',m:''}]:[])];
  const el=document.getElementById('tm');

@@ -227,7 +227,7 @@ export function DynamicPivotStudio({
   const sortId = preferred === "name" || columns.some((c) => c.id === preferred) ? preferred : "main";
   const sortRows = (rows: PivotRow[]) => {
     const column = columns.find((c) => c.id === sortId) || columns.find((c) => c.id === "main")!;
-    return [...rows].sort((a, b) => {
+    return rows.toSorted((a, b) => {
       // Rows without a comparison value sort below every number
       const rank = (row: PivotRow) => {
         const value = column.value(row);
@@ -239,7 +239,7 @@ export function DynamicPivotStudio({
   };
   const matched = filterPivot(pivot.rows, query);
   // Top N by volume over the shown periods; everything else folds into one row
-  const byVolume = [...matched].sort((a, b) => math.volume(b) - math.volume(a));
+  const byVolume = matched.toSorted((a, b) => math.volume(b) - math.volume(a));
   const folded = topN > 0 && byVolume.length > topN ? byVolume.slice(topN) : [];
   const rows = [
     ...sortRows(folded.length ? byVolume.slice(0, topN) : matched),
@@ -331,7 +331,7 @@ export function DynamicPivotStudio({
         : "";
 
   // Chart rows: the user's picks, or the five largest rows until they choose
-  const chartable = [...matched].sort((a, b) => math.volume(b) - math.volume(a));
+  const chartable = matched.toSorted((a, b) => math.volume(b) - math.volume(a));
   const defaultPicks = chartable.slice(0, MAX_SERIES).map((row) => row.key);
   const slots: (string | null)[] = picked ?? Array.from({ length: MAX_SERIES }, (_, i) => defaultPicks[i] ?? null);
   const candidates = pivot.rows.flatMap((row) => [row, ...row.children]);

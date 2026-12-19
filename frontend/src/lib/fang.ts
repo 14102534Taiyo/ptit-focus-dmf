@@ -39,7 +39,7 @@ export function parseMaster(text: string): FangMaster {
 
 /** Copy of the master with one month changed; every month of that year is present afterwards. */
 export function withValue(master: FangMaster, year: number, month: string, bpd: number): FangMaster {
-  const next: FangMaster = JSON.parse(JSON.stringify(master));
+  const next: FangMaster = structuredClone(master);
   const key = String(year);
   next[key] = Object.fromEntries(THAI_MONTHS.map((m) => [m, Number(next[key]?.[m]) || 0]));
   next[key][month] = Number(bpd.toFixed(10));

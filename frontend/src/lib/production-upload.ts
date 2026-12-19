@@ -327,7 +327,7 @@ export function compareWithDmf(dmf: UploadRow[], upload: UploadRow[]): FieldDiff
     const item = { area: base.area, block: base.block, field: base.field, dmf_boed: a ? a.boed : null, upload_boed: b ? b.boed : null };
     if (!a || !b) out.push({ ...item, issue: b ? "only_upload" : "only_dmf" });
     else if (!close(b.boed, a.boed) || !close(b.gas, a.gas)) out.push({ ...item, issue: "value" });
-    else if ([...a.days].sort().join() !== [...b.days].sort().join()) out.push({ ...item, issue: "days" });
+    else if (a.days.toSorted().join() !== b.days.toSorted().join()) out.push({ ...item, issue: "days" });
   });
   return out;
 }

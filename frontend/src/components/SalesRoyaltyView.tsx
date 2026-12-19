@@ -112,7 +112,7 @@ export function SalesRoyaltyView({
 
   const fieldSortedRecords = useMemo(
     () =>
-      [...filteredRecords].sort((a, b) => {
+      filteredRecords.toSorted((a, b) => {
         const fieldOrder = (a.แหล่ง_ไฟล์ดิบ || "").localeCompare(b.แหล่ง_ไฟล์ดิบ || "");
         if (fieldOrder !== 0) return fieldOrder;
         const productOrder = a.ประเภทปิโตรเลียม.localeCompare(b.ประเภทปิโตรเลียม);
