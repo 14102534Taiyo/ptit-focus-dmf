@@ -15,6 +15,9 @@ interface HeaderProps {
   setTheme: (theme: "light" | "dark") => void;
 }
 
+/** Tabs whose content reads the MMSCFD/BPD ↔ BOED unit switch */
+const UNIT_TABS = ["production"];
+
 export const NAV_TABS = [
   { id: "production", label: "สถิติการผลิตในประเทศ (Production)", icon: Layers },
   { id: "studio", label: "ห้องวิเคราะห์ (จัดกลุ่มเอง)", icon: TableProperties },
@@ -274,9 +277,12 @@ export function Header({
               </span>
             </div>
 
-            {/* Global Unit Switcher */}
-            <div className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs">
+            {/* Unit switcher: only the Production page reads it, so it is shown there only */}
+            {UNIT_TABS.includes(activeTab) && (
+            <div role="group" aria-label="หน่วยแสดงผล" className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs">
               <button
+                type="button"
+                aria-pressed={unitMode === "rate"}
                 onClick={() => setUnitMode("rate")}
                 className={`px-3 py-1 rounded-lg font-medium transition-all ${
                   unitMode === "rate"
@@ -287,6 +293,8 @@ export function Header({
                 MMSCFD / BPD
               </button>
               <button
+                type="button"
+                aria-pressed={unitMode === "boed"}
                 onClick={() => setUnitMode("boed")}
                 className={`px-3 py-1 rounded-lg font-medium transition-all ${
                   unitMode === "boed"
@@ -297,6 +305,7 @@ export function Header({
                 BOED (เทียบเท่าน้ำมัน)
               </button>
             </div>
+            )}
 
             {/* Print A4 Executive Button */}
             <button
