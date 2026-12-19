@@ -1,3 +1,164 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "detected_at": "2026-12-19T12:05:20+00:00",
+      "kind": "production",
+      "key": "2568-04",
+      "year": 2568,
+      "month": 4,
+      "change_count": 2,
+      "changes": [
+        {
+          "area": "ในทะเล",
+          "block": "G8/50",
+          "field": "G 8/50",
+          "change": "removed",
+          "column": "รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)",
+          "before": 19.74,
+          "after": null
+        },
+        {
+          "area": "ในทะเล",
+          "block": "G8/50",
+          "field": "G8/50",
+          "change": "added",
+          "column": "รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)",
+          "before": null,
+          "after": 19.74
+        }
+      ],
+      "total_boed_before": 596205.09,
+      "total_boed_after": 596205.09,
+      "dmf_updated": "ปรับปรุงเมื่อวันที่ 2025-05-15 ปี 2568",
+      "source_file": "createpetroleum_2568_4.xlsx"
+    },
+    {
+      "detected_at": "2026-12-19T12:05:23+00:00",
+      "kind": "production",
+      "key": "2568-05",
+      "year": 2568,
+      "month": 5,
+      "change_count": 2,
+      "changes": [
+        {
+          "area": "ในทะเล",
+          "block": "G8/50",
+          "field": "G 8/50",
+          "change": "removed",
+          "column": "รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)",
+          "before": 0.0,
+          "after": null
+        },
+        {
+          "area": "ในทะเล",
+          "block": "G8/50",
+          "field": "G8/50",
+          "change": "added",
+          "column": "รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)",
+          "before": null,
+          "after": 0.0
+        }
+      ],
+      "total_boed_before": 618102.62,
+      "total_boed_after": 618102.62,
+      "dmf_updated": "ปรับปรุงเมื่อวันที่ 2025-06-13 ปี 2568",
+      "source_file": "createpetroleum_2568_5.xlsx"
+    },
+    {
+      "detected_at": "2026-12-19T12:05:25+00:00",
+      "kind": "production",
+      "key": "2568-06",
+      "year": 2568,
+      "month": 6,
+      "change_count": 2,
+      "changes": [
+        {
+          "area": "ในทะเล",
+          "block": "G8/50",
+          "field": "G 8/50",
+          "change": "removed",
+          "column": "รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)",
+          "before": 0.0,
+          "after": null
+        },
+        {
+          "area": "ในทะเล",
+          "block": "G8/50",
+          "field": "G8/50",
+          "change": "added",
+          "column": "รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)",
+          "before": null,
+          "after": 0.0
+        }
+      ],
+      "total_boed_before": 608891.99,
+      "total_boed_after": 608891.99,
+      "dmf_updated": "ปรับปรุงเมื่อวันที่ 2025-07-29 ปี 2568",
+      "source_file": "createpetroleum_2568_6.xlsx"
+    },
+    {
+      "detected_at": "2026-12-19T12:05:27+00:00",
+      "kind": "production",
+      "key": "2568-07",
+      "year": 2568,
+      "month": 7,
+      "change_count": 2,
+      "changes": [
+        {
+          "area": "ในทะเล",
+          "block": "G8/50",
+          "field": "G 8/50",
+          "change": "removed",
+          "column": "รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)",
+          "before": 0.0,
+          "after": null
+        },
+        {
+          "area": "ในทะเล",
+          "block": "G8/50",
+          "field": "G8/50",
+          "change": "added",
+          "column": "รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)",
+          "before": null,
+          "after": 0.0
+        }
+      ],
+      "total_boed_before": 621138.36,
+      "total_boed_after": 621138.36,
+      "dmf_updated": "ปรับปรุงเมื่อวันที่ 2025-08-15 ปี 2568",
+      "source_file": "createpetroleum_2568_7.xlsx"
+    },
+    {
+      "detected_at": "2026-12-19T12:05:29+00:00",
+      "kind": "production",
+      "key": "2568-08",
+      "year": 2568,
+      "month": 8,
+      "change_count": 2,
+      "changes": [
+        {
+          "area": "ในทะเล",
+          "block": "G8/50",
+          "field": "G 8/50",
+          "change": "removed",
+          "column": "รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)",
+          "before": 0.0,
+          "after": null
+        },
+        {
+          "area": "ในทะเล",
+          "block": "G8/50",
+          "field": "G8/50",
+          "change": "added",
+          "column": "รวมเทียบเท่าน้ำมันดิบ (บาร์เรล/วัน)",
+          "before": null,
+          "after": 0.0
+        }
+      ],
+      "total_boed_before": 616168.67,
+      "total_boed_after": 616168.67,
+      "dmf_updated": "ปรับปรุงเมื่อวันที่ 2025-09-18 ปี 2568",
+      "source_file": "createpetroleum_2568_8.xlsx"
+    }
+  ]
 }
