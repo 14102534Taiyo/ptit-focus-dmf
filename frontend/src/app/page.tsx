@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
-import { Header } from "@/components/Header";
+import { Header, SideDock } from "@/components/Header";
 import { ProductionReportView } from "@/components/ProductionReportView";
 import { SalesRoyaltyView } from "@/components/SalesRoyaltyView";
+import { SalesVisualView } from "@/components/SalesVisualView";
 import { PetroleumUnitConverter } from "@/components/PetroleumUnitConverter";
 import { SystemStatusView } from "@/components/SystemStatusView";
 import { FieldTrackerView } from "@/components/FieldTrackerView";
@@ -18,6 +19,8 @@ import manifestRaw from "../../public/data/sync_manifest.json";
 import yearsIndexRaw from "../../public/data/years_index.json";
 import fieldGroupsRaw from "../../public/data/field_groups.json";
 import exportSummaryRaw from "../../public/data/sales_export_summary.json";
+import salesSummaryRaw from "../../public/data/sales_summary.json";
+import { SalesSummaryData } from "@/lib/sales-executive";
 import { ExportSummaryData } from "@/lib/sales-export";
 import { FieldGroupRow } from "@/lib/field-tracker";
 import {
@@ -34,6 +37,7 @@ import { applyOperatorChanges, applySalesOperatorChanges } from "@/lib/operator-
 const prodBase = prodDataRaw as unknown as ProductionMasterData;
 const salesBase = salesDataRaw as unknown as SalesMasterData;
 const exportSummary = exportSummaryRaw as unknown as ExportSummaryData;
+const salesSummary = salesSummaryRaw as unknown as SalesSummaryData;
 const manifest = manifestRaw as unknown as SyncManifest;
 const yearsIndex = yearsIndexRaw as unknown as YearsIndex;
 const fieldGroups = fieldGroupsRaw as unknown as { generated?: string; rows: FieldGroupRow[] };
@@ -44,6 +48,8 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<string>("production");
   const [unitMode, setUnitMode] = useState<"rate" | "boed">("rate");
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [salesView, setSalesView] = useState<"executive" | "detail">("executive");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // A shared "my groups" link lands straight on the field tracker
   useEffect(() => {
@@ -80,9 +86,13 @@ export default function Home() {
   }, [theme]);
 
   return (
-    <div className="min-h-screen text-slate-900 dark:text-slate-100 pb-16">
+    <div className="min-h-screen text-slate-900 dark:text-slate-100 pb-16 md:pl-16 print:pl-0">
+      {/* Main menu: left dock (icons; expands to labels) */}
+      <SideDock activeTab={activeTab} setActiveTab={setActiveTab} mobileOpen={menuOpen} setMobileOpen={setMenuOpen} />
       {/* Global Executive Navigation Header */}
       <Header
+        onOpenMenu={() => setMenuOpen(true)}
+        menuOpen={menuOpen}
         manifest={manifest}
         latestProductionYearBE={prodData.kpis.reporting_year_be}
         activeTab={activeTab}
@@ -152,14 +162,46 @@ export default function Home() {
 
         {/* Tab 2: Sales & Royalty Intelligence */}
         {activeTab === "sales" && (
-          <SalesRoyaltyView
-            salesData={salesData}
-            availableYears={salesYears}
-            onYearSelected={saleYears.ensureYear}
-            loadingYear={saleYears.loadingYear}
-            errorYear={saleYears.errorYear}
-            exportYears={exportSummary.years}
-          />
+          <div className="space-y-5 pt-6">
+            <div role="tablist" aria-label="รูปแบบหน้า Sales" className="flex flex-wrap gap-2">
+              {([
+                ["executive", "สรุปสำหรับผู้บริหาร (หน่วย PTIT)"],
+                ["detail", "ตารางข้อมูลละเอียด"],
+              ] as const).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={salesView === key}
+                  onClick={() => setSalesView(key)}
+                  className={`min-h-11 rounded-lg px-4 text-sm font-bold ${
+                    salesView === key
+                      ? "bg-sky-700 text-white"
+                      : "border border-slate-300 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            {salesView === "executive" ? (
+              <SalesVisualView
+                records={salesData.flat_records}
+                summary={salesSummary.months}
+                monthsIndex={yearsIndex.sales}
+                ensureYears={saleYears.ensureYears}
+              />
+            ) : (
+              <SalesRoyaltyView
+                salesData={salesData}
+                availableYears={salesYears}
+                onYearSelected={saleYears.ensureYear}
+                loadingYear={saleYears.loadingYear}
+                errorYear={saleYears.errorYear}
+                exportYears={exportSummary.years}
+              />
+            )}
+          </div>
         )}
 
         {/* Tab 3: Petroleum Unit Converter Hub */}

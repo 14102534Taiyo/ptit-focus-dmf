@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -119,5 +119,84 @@ body {
   tr {
     page-break-inside: avoid;
     page-break-after: auto;
+  }
+}
+
+/* Executive Sales page: follows the approved mockup (IBM Plex Sans Thai, plain numbers, dark table heads) */
+.sales-exec, .sales-exec h1, .sales-exec h2, .sales-exec h3, .sales-exec .tabular-nums {
+  font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
+}
+.sales-exec .tabular-nums { font-variant-numeric: tabular-nums; }
+.sales-t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.sales-t th, .sales-t td { padding: 10px 12px; border-bottom: 1px solid #E5E7EB; }
+.sales-t thead th { position: sticky; top: 0; z-index: 1; background: #111827; color: #fff; font-weight: 600; font-size: 12px; }
+.sales-t tbody tr:last-child th, .sales-t tbody tr:last-child td { border-bottom: none; }
+.sales-t tfoot th, .sales-t tfoot td { background: #F3F4F6; font-weight: 700; border-top: 2px solid #111827; border-bottom: none; }
+.dark .sales-t th, .dark .sales-t td { border-bottom-color: #334155; }
+.dark .sales-t tfoot th, .dark .sales-t tfoot td { background: #1e293b; border-top-color: #e2e8f0; }
+
+/* Phone navigation drawer: Modern Web Guidance "navigation-drawer" (modal <dialog> + scroll-snap swipe) */
+.Drawer {
+  --drawer-width: min(20em, 80dvw, 100dvw - 24px);
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+.Drawer::backdrop {
+  background: #000;
+  opacity: calc(var(--drawer-backdrop) / 2);
+}
+.Drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--drawer-width) 100%;
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .Drawer-scroller { scroll-behavior: smooth; }
+}
+.Drawer-scroller::after {
+  content: '';
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+.Drawer-sheet {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100svh;
+  background: #fff;
+  color: #0f172a;
+  overflow-y: auto;
+  scroll-snap-align: start;
+  scrollbar-width: none;
+  border-right: 1px solid #e2e8f0;
+}
+.dark .Drawer-sheet { background: #020617; color: #f1f5f9; border-right-color: #1e293b; }
+@supports (animation-timeline: scroll()) {
+  .Drawer {
+    timeline-scope: --drawer-fade;
+    animation: fade-drawer-backdrop linear both;
+    animation-timeline: --drawer-fade;
+  }
+  .Drawer-scroller { scroll-timeline: --drawer-fade x; }
+  @property --drawer-backdrop {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+  @keyframes fade-drawer-backdrop {
+    0% { --drawer-backdrop: 1 }
+    100% { --drawer-backdrop: 0 }
   }
 }
