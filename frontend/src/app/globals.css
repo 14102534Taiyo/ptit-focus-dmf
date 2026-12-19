@@ -135,6 +135,10 @@ body {
 .dark .sales-t th, .dark .sales-t td { border-bottom-color: #334155; }
 .dark .sales-t tfoot th, .dark .sales-t tfoot td { background: #1e293b; border-top-color: #e2e8f0; }
 
+/* Confirmation dialogs: Modern Web Guidance "dialog" — keep scroll gestures from reaching the page behind */
+.ConfirmDialog:modal { overscroll-behavior: contain; }
+.ConfirmDialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+
 /* Phone navigation drawer: Modern Web Guidance "navigation-drawer" (modal <dialog> + scroll-snap swipe) */
 .Drawer {
   --drawer-width: min(20em, 80dvw, 100dvw - 24px);

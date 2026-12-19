@@ -27,6 +27,7 @@ import {
   uploadTotals,
 } from "@/lib/production-upload";
 import { GithubAccessPanel } from "@/components/GithubAccessPanel";
+import { useConfirm } from "@/components/ConfirmDialog";
 import { useGithubAccess } from "@/lib/use-github-access";
 
 const control =
@@ -116,6 +117,7 @@ function DifferenceList({ items, total }: { items: FieldDifference[]; total: num
 export function ProductionUploadAdminView({ rawRecords, availableYears, loadedYears, ensureYears }: ProductionUploadAdminViewProps) {
   const access = useGithubAccess();
   const { account } = access;
+  const [confirm, confirmDialog] = useConfirm();
   // The token box can hold typed text before sign-in; only a checked token is used
   const token = account ? access.token : "";
 
@@ -315,7 +317,8 @@ export function ProductionUploadAdminView({ rawRecords, availableYears, loadedYe
   };
 
   const remove = async (k: string) => {
-    if (!account || !window.confirm(`ลบไฟล์อัปโหลดของ ${monthText(k)}? เว็บจะกลับไปใช้ข้อมูล DMF (ถ้ามี)`)) return;
+    if (!account) return;
+    if (!(await confirm({ title: `ลบไฟล์อัปโหลดของ ${monthText(k)}?`, detail: "เว็บจะกลับไปใช้ข้อมูล DMF ของเดือนนี้ (ถ้ามี)", confirmLabel: "ลบไฟล์", destructive: true }))) return;
     setBusyKey(k);
     setListError(null);
     try {
@@ -352,6 +355,7 @@ export function ProductionUploadAdminView({ rawRecords, availableYears, loadedYe
 
   return (
     <div className="space-y-6">
+      {confirmDialog}
       <div>
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-700 dark:text-sky-300">PTIT FOCUS STATISTICS · ADMIN</p>
         <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950 dark:text-white sm:text-3xl">อัปโหลดข้อมูลการผลิต (CSV)</h2>

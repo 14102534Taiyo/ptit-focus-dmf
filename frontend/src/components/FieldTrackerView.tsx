@@ -21,6 +21,8 @@ import {
 } from "@/lib/field-tracker";
 import { FieldTrendChart, TrendPoint } from "@/components/FieldTrendChart";
 import { FieldMappingReference } from "@/components/FieldMappingReference";
+import { useConfirm } from "@/components/ConfirmDialog";
+import { copyText } from "@/lib/clipboard";
 import { CustomGroupBuilder, FieldOption } from "@/components/CustomGroupBuilder";
 import {
   CustomGroup,
@@ -64,6 +66,7 @@ export function FieldTrackerView({
   mappingRows,
   mappingGenerated,
 }: FieldTrackerViewProps) {
+  const [confirm, confirmDialog] = useConfirm();
   const years = useMemo(
     () => Object.keys(monthsIndex).map(Number).filter(Number.isFinite).sort((a, b) => a - b),
     [monthsIndex],
@@ -140,20 +143,19 @@ export function FieldTrackerView({
     if (!exists) addField(`${CUSTOM_PREFIX}${group.id}`);
   };
 
-  const deleteGroup = (group: CustomGroup) => {
-    if (!window.confirm(`ลบกลุ่ม "${group.name}" ออกจากเบราว์เซอร์นี้?`)) return;
+  const deleteGroup = async (group: CustomGroup) => {
+    if (!(await confirm({ title: `ลบกลุ่ม "${group.name}"?`, detail: "กลุ่มนี้จะหายจากเบราว์เซอร์นี้ ถ้าเคยแชร์ลิงก์ไว้ คนที่เปิดลิงก์ยังได้กลุ่มไปอยู่", confirmLabel: "ลบกลุ่ม", destructive: true }))) return;
     persistGroups(customGroups.filter((g) => g.id !== group.id));
     setSelected((current) => current.filter((id) => id !== `${CUSTOM_PREFIX}${group.id}`));
   };
 
   const copyShareLink = async () => {
     const link = shareLink(customGroups);
-    try {
-      await navigator.clipboard.writeText(link);
-      setNotice("คัดลอกลิงก์แล้ว — คนที่เปิดลิงก์จะได้กลุ่มของคุณไปไว้ในเบราว์เซอร์ของเขา");
-    } catch {
-      window.prompt("คัดลอกลิงก์นี้เพื่อแชร์กลุ่มของคุณ:", link);
-    }
+    setNotice(
+      (await copyText(link))
+        ? "คัดลอกลิงก์แล้ว — คนที่เปิดลิงก์จะได้กลุ่มของคุณไปไว้ในเบราว์เซอร์ของเขา"
+        : "คัดลอกลิงก์ไม่สำเร็จ — เบราว์เซอร์ไม่อนุญาตให้เขียนคลิปบอร์ด ลองกดอีกครั้ง",
+    );
   };
 
   const rangeYears = useMemo(() => years.filter((y) => y >= fromYear && y <= toYear), [years, fromYear, toYear]);
@@ -446,14 +448,18 @@ export function FieldTrackerView({
             </div>
           </div>
 
-          {notice && (
-            <div role="status" className="flex items-center justify-between gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200">
-              {notice}
-              <button type="button" onClick={() => setNotice(null)} aria-label="ปิดข้อความ" className="rounded-full p-1 hover:bg-emerald-100 dark:hover:bg-emerald-900">
-                <X aria-hidden="true" className="h-4 w-4" />
-              </button>
-            </div>
-          )}
+          {confirmDialog}
+          {/* The status region stays in the page so a new message is announced */}
+          <div role="status">
+            {notice && (
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200">
+                {notice}
+                <button type="button" onClick={() => setNotice(null)} aria-label="ปิดข้อความ" className="rounded-full p-1 hover:bg-emerald-100 dark:hover:bg-emerald-900">
+                  <X aria-hidden="true" className="h-4 w-4" />
+                </button>
+              </div>
+            )}
+          </div>
 
           {builder.open && (
             <CustomGroupBuilder

@@ -47,6 +47,8 @@ import { combinedDays } from "@/lib/producing-days";
 import { daysInMonth } from "@/lib/reporting";
 import { clearHash, fromBase64Url, loadCustomGroups, toBase64Url } from "@/lib/custom-groups";
 import { FieldTrendChart } from "@/components/FieldTrendChart";
+import { useConfirm } from "@/components/ConfirmDialog";
+import { copyText } from "@/lib/clipboard";
 import { formatInteger, formatNumber } from "@/lib/utils";
 
 // Categorical slots 1–8 (validated palette, adjacent pairs); a group keeps its slot while shown
@@ -125,6 +127,7 @@ export function AnalystStudioView({
   theme,
   mappingRows,
 }: AnalystStudioViewProps) {
+  const [confirm, confirmDialog] = useConfirm();
   const years = useMemo(
     () => Object.keys(monthsIndex).map(Number).filter(Number.isFinite).sort((a, b) => a - b),
     [monthsIndex],
@@ -352,12 +355,16 @@ export function AnalystStudioView({
     setPreset("custom");
   };
 
-  const commitRename = () => {
+  const commitRename = async () => {
     if (!renaming) return;
     const name = renaming.value.trim();
     setRenaming(null);
     if (!name || name === renaming.group) return;
-    if (groups.includes(name) && !window.confirm(`มีกลุ่มชื่อ "${name}" อยู่แล้ว — รวมสองกลุ่มนี้เข้าด้วยกัน?`)) return;
+    if (
+      groups.includes(name) &&
+      !(await confirm({ title: `มีกลุ่มชื่อ "${name}" อยู่แล้ว`, detail: `รวมกลุ่ม "${renaming.group}" เข้ากับกลุ่ม "${name}"?`, confirmLabel: "รวมกลุ่ม" }))
+    )
+      return;
     const next = { ...current };
     Object.keys(next).forEach((field) => {
       if (next[field] === renaming.group) next[field] = name;
@@ -456,12 +463,11 @@ export function AnalystStudioView({
     const state: StudioState = { from: fromYear, to: toYear, metric, granularity, mode, assign, shown };
     const url = new URL(window.location.href);
     url.hash = `${STUDIO_HASH_KEY}=${toBase64Url(JSON.stringify(state))}`;
-    try {
-      await navigator.clipboard.writeText(url.toString());
-      setNotice("คัดลอกลิงก์แล้ว — คนที่เปิดลิงก์จะเห็นการจัดกลุ่มและตารางชุดเดียวกันนี้");
-    } catch {
-      window.prompt("คัดลอกลิงก์นี้เพื่อแชร์การวิเคราะห์:", url.toString());
-    }
+    setNotice(
+      (await copyText(url.toString()))
+        ? "คัดลอกลิงก์แล้ว — คนที่เปิดลิงก์จะเห็นการจัดกลุ่มและตารางชุดเดียวกันนี้"
+        : "คัดลอกลิงก์ไม่สำเร็จ — เบราว์เซอร์ไม่อนุญาตให้เขียนคลิปบอร์ด ลองกดอีกครั้ง หรือคัดลอกที่อยู่จากแถบที่อยู่",
+    );
   };
 
   const downloadExcel = () => {
@@ -538,14 +544,18 @@ export function AnalystStudioView({
         </p>
       </div>
 
-      {notice && (
-        <div role="status" className="flex items-start justify-between gap-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900 dark:border-sky-900 dark:bg-sky-950/50 dark:text-sky-200">
-          <span>{notice}</span>
-          <button type="button" onClick={() => setNotice(null)} aria-label="ปิดข้อความ" className="-m-2 p-2">
-            <X aria-hidden="true" className="h-4 w-4" />
-          </button>
-        </div>
-      )}
+      {confirmDialog}
+      {/* The status region stays in the page so a new message is announced */}
+      <div role="status">
+        {notice && (
+          <div className="flex items-start justify-between gap-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900 dark:border-sky-900 dark:bg-sky-950/50 dark:text-sky-200">
+            <span>{notice}</span>
+            <button type="button" onClick={() => setNotice(null)} aria-label="ปิดข้อความ" className="-m-2 p-2">
+              <X aria-hidden="true" className="h-4 w-4" />
+            </button>
+          </div>
+        )}
+      </div>
 
       {/* ---------------- Step 1 ---------------- */}
       <section aria-label="ขั้นที่ 1 เลือกแหล่งผลิต" className="glass-panel space-y-4 p-4 sm:p-5">
