@@ -39,6 +39,7 @@ export function OperatorRecheckList() {
       </p>
       <div role="region" tabIndex={0} aria-label="รายการผู้ดำเนินการที่ต้องตรวจซ้ำ" className="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
         <table className="w-full min-w-[860px] border-collapse text-sm">
+          <caption className="sr-only">รายการผู้ดำเนินการที่ต้องตรวจซ้ำ</caption>
           <thead className="bg-slate-900 text-left text-xs text-white">
             <tr>
               <th scope="col" className="px-3 py-2.5">แหล่ง</th>

@@ -208,6 +208,7 @@ export function FangAdminView({ records, latestYear }: FangAdminViewProps) {
           </div>
           <div role="region" tabIndex={0} aria-label="ตารางข้อมูลฝางรายเดือน" className="mt-3 overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
             <table className="w-full text-left text-sm">
+              <caption className="sr-only">ตารางข้อมูลฝางรายเดือน</caption>
               <thead className="text-xs text-slate-500 dark:text-slate-400">
                 <tr>
                   <th scope="col" className="px-2 py-2">เดือน</th>

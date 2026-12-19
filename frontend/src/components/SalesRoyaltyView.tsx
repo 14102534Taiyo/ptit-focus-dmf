@@ -513,6 +513,7 @@ export function SalesRoyaltyView({
         {/* Table */}
         <div role="region" tabIndex={0} aria-label="ตารางยอดจำหน่ายรายแหล่ง" className="overflow-x-auto mt-4 rounded-xl border border-slate-200/70 dark:border-slate-800 max-h-[520px] overflow-y-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
           <table className="w-full text-left border-collapse text-xs">
+            <caption className="sr-only">ตารางยอดจำหน่ายรายแหล่ง</caption>
             <thead className="sticky top-0 z-20 bg-slate-900 text-white shadow-sm font-semibold">
               <tr>
                 <th className="py-2.5 px-3">แหล่งผลิต</th>

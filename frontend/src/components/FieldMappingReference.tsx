@@ -88,9 +88,10 @@ export function FieldMappingReference({ rows, generated }: FieldMappingReference
                 </div>
                 <div role="region" tabIndex={0} aria-label={`ชื่อแหล่งที่จับคู่ ${group}`} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
                   <table className="w-full text-left text-xs">
+                    <caption className="sr-only">{`ชื่อแหล่งที่จับคู่ ${group}`}</caption>
                     <thead className="text-slate-500 dark:text-slate-400">
                       <tr className="border-b border-slate-200 dark:border-slate-800">
-                        <th scope="col" className="px-4 py-2 font-semibold">ชื่อแหล่งตาม DMF</th>
+                        <th scope="col" className="sticky left-0 bg-white px-4 py-2 font-semibold dark:bg-slate-950">ชื่อแหล่งตาม DMF</th>
                         <th scope="col" className="px-4 py-2 font-semibold">ปีที่พบ</th>
                         <th scope="col" className="px-4 py-2 font-semibold">แปลง</th>
                         <th scope="col" className="px-4 py-2 font-semibold">ความสัมพันธ์</th>
@@ -101,7 +102,7 @@ export function FieldMappingReference({ rows, generated }: FieldMappingReference
                     <tbody>
                       {members.map((m) => (
                         <tr key={m.แหล่ง_ไฟล์ดิบ} className="border-b border-slate-100 align-top last:border-0 dark:border-slate-800/70">
-                          <th scope="row" className="whitespace-nowrap px-4 py-2 font-semibold text-slate-800 dark:text-slate-100">{m.แหล่ง_ไฟล์ดิบ}</th>
+                          <th scope="row" className="sticky left-0 whitespace-nowrap bg-white px-4 py-2 font-semibold dark:bg-slate-950 text-slate-800 dark:text-slate-100">{m.แหล่ง_ไฟล์ดิบ}</th>
                           <td className="whitespace-nowrap px-4 py-2 tabular-nums text-slate-600 dark:text-slate-300">{m.ปีที่พบในข้อมูล}</td>
                           <td className="px-4 py-2 text-slate-600 dark:text-slate-300">{m.แปลงที่พบ || "-"}</td>
                           <td className="whitespace-nowrap px-4 py-2 text-slate-600 dark:text-slate-300">{m.ความสัมพันธ์}</td>

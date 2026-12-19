@@ -555,6 +555,7 @@ export function FieldTrackerView({
               </div>
               <div role="region" tabIndex={0} aria-label="ตารางเฉลี่ยรายปี" className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
                 <table className="w-full text-right text-sm tabular-nums">
+                  <caption className="sr-only">ตารางเฉลี่ยรายปี</caption>
                   <thead>
                     <tr className="border-b border-slate-200 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
                       <th scope="col" className="sticky left-0 bg-white px-3 py-2 text-left dark:bg-slate-950">แหล่งผลิต</th>

@@ -940,6 +940,7 @@ export function AnalystStudioView({
         {groups.length > 0 && (
           <div role="region" tabIndex={0} aria-label="ตารางผลรวมตามกลุ่ม" className="max-h-[32rem] overflow-auto rounded-xl border border-slate-200 dark:border-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
             <table className="w-full border-collapse text-sm tabular-nums">
+              <caption className="sr-only">ตารางผลรวมตามกลุ่ม</caption>
               {transpose ? (
                 <>
                   <thead className="sticky top-0 z-10 bg-slate-50 text-xs font-bold text-slate-500 dark:bg-slate-900 dark:text-slate-400">

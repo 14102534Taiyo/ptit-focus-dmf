@@ -87,6 +87,7 @@ function DifferenceList({ items, total }: { items: FieldDifference[]; total: num
   return (
     <div role="region" tabIndex={0} aria-label="รายการแหล่งที่ค่าต่างจากเดิม" className="max-h-72 overflow-auto rounded-xl border border-amber-200 dark:border-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
       <table className="w-full text-sm">
+        <caption className="sr-only">รายการแหล่งที่ค่าต่างจากเดิม</caption>
         <thead className="sticky top-0 bg-amber-50 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">
           <tr>
             <th scope="col" className="px-2 py-1.5 text-left font-semibold">แหล่ง</th>
@@ -466,6 +467,7 @@ export function ProductionUploadAdminView({ rawRecords, availableYears, loadedYe
                     <summary className="min-h-11 cursor-pointer py-2 font-semibold text-sky-700 dark:text-sky-300">ดูข้อมูลทุกแถว</summary>
                     <div role="region" tabIndex={0} aria-label="ข้อมูลทุกแถวในไฟล์" className="max-h-80 overflow-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
                       <table className="w-full text-xs">
+                        <caption className="sr-only">ข้อมูลทุกแถวในไฟล์</caption>
                         <thead className="sticky top-0 bg-white text-slate-500 dark:bg-slate-950">
                           <tr>
                             {["พื้นที่", "แปลง", "แหล่ง", "ก๊าซ MMSCFD", "รวม BOED", "วัน"].map((h) => <th key={h} scope="col" className="px-1.5 py-1 text-left font-medium">{h}</th>)}

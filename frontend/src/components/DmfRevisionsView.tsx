@@ -135,6 +135,7 @@ export function DmfRevisionsView() {
                     <summary className="min-h-11 cursor-pointer py-2 font-semibold text-sky-700 dark:text-sky-300">ดูค่าที่เปลี่ยน</summary>
                     <div role="region" tabIndex={0} aria-label="ค่าที่เปลี่ยนในฉบับแก้ไข" className="max-h-80 overflow-auto rounded-xl border border-slate-200 dark:border-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
                       <table className="w-full text-sm">
+                        <caption className="sr-only">ค่าที่เปลี่ยนในฉบับแก้ไข</caption>
                         <thead className="sticky top-0 bg-slate-50 text-xs text-slate-500 dark:bg-slate-900 dark:text-slate-400">
                           <tr>
                             {["แหล่ง", "เรื่อง", "คอลัมน์", "เดิม", "ใหม่"].map((h, i) => (

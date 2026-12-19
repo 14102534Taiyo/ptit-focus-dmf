@@ -92,6 +92,7 @@ export function SalesVolumeSummary({
   const renderTable = (rows: typeof products, includeField: boolean) => (
     <div role="region" tabIndex={0} aria-label="ตารางสรุปปริมาณขาย" className="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
       <table className="w-full border-collapse text-xs">
+        <caption className="sr-only">ตารางสรุปปริมาณขาย</caption>
         <thead className="bg-slate-900 text-white">
           <tr>
             {includeField && (

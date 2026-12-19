@@ -24,6 +24,8 @@ import {
 import { ChartSeries, MAX_SERIES, PivotChart } from "@/components/PivotChart";
 import * as XLSX from "xlsx";
 
+const collator = new Intl.Collator("th", { numeric: true, sensitivity: "base" });
+
 interface DynamicPivotStudioProps {
   /** "monthly": January to the selected month. "annual": one column per year */
   period: ReportingPeriod;
@@ -233,7 +235,7 @@ export function DynamicPivotStudio({
         const value = column.value(row);
         return Number.isFinite(value) ? value : -Number.MAX_VALUE;
       };
-      const order = sortId === "name" ? a.label.localeCompare(b.label, "th") : rank(a) - rank(b);
+      const order = sortId === "name" ? collator.compare(a.label, b.label) : rank(a) - rank(b);
       return sort.descending ? -order : order;
     });
   };
@@ -375,7 +377,7 @@ export function DynamicPivotStudio({
         <button
           type="button"
           onClick={() => sortBy(id)}
-          title="กดเพื่อเรียงลำดับ"
+          aria-description="เรียงลำดับได้"
           className={`flex min-h-11 w-full items-center gap-1 px-2.5 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 ${align === "right" ? "justify-end text-right" : "text-left"}`}
         >
           {label}
@@ -531,7 +533,12 @@ export function DynamicPivotStudio({
         <p className="mt-4 text-sm text-slate-500">ยังไม่ได้เลือกแถวสำหรับกราฟ</p>
       )}
 
-      <div className="mt-4 rounded-xl bg-slate-100 px-3 py-2 text-xs text-slate-600 dark:bg-slate-900 dark:text-slate-300" role="status">
+      {/* One announcement per sort change; the table itself is not a live region */}
+      <p role="status" className="sr-only">
+        {sort.id !== "auto" &&
+          `เรียงตาม${sortId === "name" ? dimensionLabel : columns.find((c) => c.id === sortId)?.label ?? ""} ${sort.descending ? "จากมากไปน้อย" : "จากน้อยไปมาก"}`}
+      </p>
+      <div className="mt-4 rounded-xl bg-slate-100 px-3 py-2 text-xs text-slate-600 dark:bg-slate-900 dark:text-slate-300">
         <strong>หน่วย:</strong> คอลัมน์{step} = {unit}
         {mode === "volume" && ` (ปริมาณของ${step}นั้น)`} · เฉลี่ย/วัน = {metric.rate} Σ(อัตรา × วันผลิต) ÷ Σ วันผลิตจริงตาม DMF (เดือนที่ไม่ผลิตไม่นับวัน) · สะสม = {metric.volume}
         {annual ? " (รวมทุกปีที่แสดง)" : ""} · สัดส่วน = % ของทั้งประเทศ
@@ -546,6 +553,7 @@ export function DynamicPivotStudio({
 
       <div role="region" tabIndex={0} aria-label="ตาราง Pivot" className="mt-4 max-h-[560px] overflow-auto rounded-xl border border-slate-200/70 shadow-sm dark:border-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">
         <table className="w-full border-collapse text-left text-xs">
+          <caption className="sr-only">ตาราง Pivot</caption>
           <thead className="sticky top-0 z-20 bg-slate-900 font-semibold text-white shadow-sm">
             <tr>
               {sortHeader("name", dimensionLabel, "sticky left-0 z-30 min-w-[220px] bg-slate-900", "left")}
