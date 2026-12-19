@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 export const css = ".sa-root *{box-sizing:border-box;min-width:0}\n.sa-root{margin:0;background:#F4F5F7;color:#111827;font:15px/1.55 var(--ff-plex),system-ui,sans-serif}\n.sa-root .w{max-width:1280px;margin:0 auto;padding:28px 24px 56px;display:flex;flex-direction:column;gap:22px}\n.sa-root .card{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:24px}\n.sa-root h1{font-size:26px;line-height:1.35;margin:6px 0 8px}\n.sa-root h2{font-size:18px;margin:0}\n.sa-root .sub{font-size:14px;color:#4B5563;margin:4px 0 14px}\n.sa-root .num{font-variant-numeric:tabular-nums}\n.sa-root .mute{color:#4B5563}\n.sa-root .up{color:#166534}\n.sa-root .down{color:#B91C1C}\n.sa-root .seg{display:inline-flex;background:#fff;border:1px solid #D1D5DB;border-radius:10px;padding:3px;gap:2px}\n.sa-root .seg button{min-height:40px;border:0;border-radius:8px;background:none;font:inherit;font-weight:600;color:#374151;padding:0 14px;cursor:pointer}\n.sa-root .seg button[aria-pressed=true]{background:#111827;color:#fff}\n.sa-root select{min-height:44px;border:1px solid #D1D5DB;border-radius:10px;padding:0 12px;font:inherit;background:#fff}\n.sa-root button:focus-visible,.sa-root select:focus-visible,.sa-root summary:focus-visible,.sa-root [tabindex]:focus-visible{outline:3px solid #2BA3B4;outline-offset:2px}\n.sa-root .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}\n.sa-root .kpi{border:1px solid #E5E7EB;border-radius:12px;padding:14px 16px}\n.sa-root .kt{font-size:13px;color:#4B5563;font-weight:600}\n.sa-root .kv{font-size:26px;font-weight:700;line-height:1.25;margin-top:2px}\n.sa-root .ku{font-size:13px;color:#4B5563}\n.sa-root .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:#374151;margin-top:10px}\n.sa-root .legend span{display:inline-flex;align-items:center;gap:6px}\n.sa-root .sw{width:14px;height:14px;border-radius:3px;display:inline-block}\n.sa-root .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}\n@media(max-width:960px){.sa-root .cols{grid-template-columns:1fr}}\n.sa-root table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}\n.sa-root th{font-size:13px;font-weight:600;color:#4B5563;text-align:left;padding:8px 10px;border-bottom:2px solid #111827;vertical-align:bottom}\n.sa-root td{padding:8px 10px;border-bottom:1px solid #E5E7EB}\n.sa-root .r{text-align:right}\n.sa-root tfoot td{font-weight:700;border-top:2px solid #111827;border-bottom:0}\n.sa-root .scroll{overflow-x:auto}\n.sa-root .fc{display:grid;grid-template-columns:150px minmax(0,1fr) 92px 92px 92px;gap:10px;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid #F1F2F4}\n.sa-root .fc.h{font-weight:600;color:#4B5563;border-bottom:2px solid #111827}\n.sa-root .fc .tr{height:16px;position:relative}\n.sa-root .fc .tr:before{content:'';position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:#9CA3AF}\n.sa-root .fc .tr b{position:absolute;top:0;bottom:0;background:#334155}\n.sa-root .fc .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.sa-root .dots i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px}\n@media(max-width:640px){.sa-root .kpis{grid-template-columns:1fr 1fr}\n.sa-root .kv{font-size:21px}}\n@media(max-width:700px){.sa-root .fc{grid-template-columns:110px minmax(0,1fr) 80px}\n.sa-root .fc .opt{display:none}\n.sa-root h1{font-size:21px}}\n.sa-root .sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}\n@media(max-width:960px){.sa-root .sm{grid-template-columns:1fr}}\n.sa-root .sm h3{font-size:14px;margin:0 0 2px;display:flex;align-items:center;gap:6px}\n.sa-root .tip{position:fixed;pointer-events:none;background:#111827;color:#fff;font-size:13px;line-height:1.45;padding:8px 10px;border-radius:8px;max-width:280px;z-index:10;display:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}\n.sa-root .flag{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#FEF3C7;border:1px solid #FCD34D;font-size:14px;margin-top:8px}\n.sa-root .flag.ok{background:#F0FDF4;border-color:#BBF7D0}\n.sa-root .flag b.ic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#92400E;color:#fff;font-size:13px}\n.sa-root .flag.ok b.ic{background:#166534}\n.sa-root details summary{cursor:pointer;font-weight:600;font-size:14px;color:#1F5FBF;min-height:36px;display:flex;align-items:center}\n.sa-root .note{font-size:13px;color:#4B5563;margin-top:10px}\n.sa-root .mock{font-size:12px;font-weight:700;letter-spacing:.08em;color:#92400E;background:#FEF3C7;border-radius:6px;padding:2px 8px;display:inline-block}\n.sa-root h1,.sa-root h2,.sa-root h3{font-weight:700}\n@media print{body *{visibility:hidden}.sa-root,.sa-root *{visibility:visible}.sa-root{position:absolute;left:0;top:0;width:100%}}";
-export const html = "\n<div class=\"w\">\n  <div style=\"display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px\">\n    <div>\n      <div style=\"font-size:12px;font-weight:700;letter-spacing:.12em;color:#1F5FBF;margin-top:8px\">PTIT FOCUS STATISTICS · ทำไมมูลค่าการขายเปลี่ยน</div>\n      <div style=\"font-size:14px;color:#4B5563;margin-top:2px\">ข้อมูลจากกรมเชื้อเพลิงธรรมชาติ (DMF) · ไม่รวม LPG · หน่วยมูลค่า: ล้านบาท</div>\n    </div>\n    <div style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:center\">\n      <label style=\"font-size:14px;color:#374151\">เดือน <select id=\"mo\"></select></label>\n      <div class=\"seg\" role=\"group\" aria-label=\"เทียบกับ\">\n        <button type=\"button\" data-b=\"yoy\" aria-pressed=\"true\">เทียบเดือนเดียวกันปีก่อน</button>\n        <button type=\"button\" data-b=\"mom\" aria-pressed=\"false\">เทียบเดือนก่อน</button>\n      </div>\n    </div>\n  </div>\n\n  <section class=\"card\" aria-labelledby=\"hd\">\n    <div class=\"kt\" id=\"period\"></div>\n    <h1 id=\"hd\"></h1>\n    <p id=\"why\" style=\"margin:0;font-size:16px;color:#374151\"></p>\n    <div class=\"kpis\" id=\"kpis\"></div>\n  </section>\n\n  <section class=\"card\" aria-labelledby=\"wfT\">\n    <h2 id=\"wfT\">มูลค่าที่เปลี่ยนไป มาจากอะไรบ้าง</h2>\n    <p class=\"sub\" id=\"wfSub\"></p>\n    <div class=\"scroll\" role=\"region\" tabindex=\"0\" aria-label=\"กราฟน้ำตก เลื่อนดูด้านข้างได้\"><div id=\"wf\" role=\"img\" style=\"min-width:760px\"></div></div>\n    <div class=\"legend\">\n      <span><i class=\"sw\" style=\"background:#475569\"></i>ผลจากราคา (ทึบ)</span>\n      <span><i class=\"sw\" style=\"background:repeating-linear-gradient(45deg,#475569 0 2px,#fff 2px 5px);border:1px solid #475569\"></i>ผลจากปริมาณต่อวัน (ลาย)</span>\n      <span><i class=\"sw\" style=\"background:#9CA3AF\"></i>ผลจากจำนวนวันในเดือน</span>\n      <span><i class=\"sw\" style=\"background:#1F5FBF\"></i>ก๊าซ</span>\n      <span><i class=\"sw\" style=\"background:#2BA3B4\"></i>คอนเดนเสท</span>\n      <span><i class=\"sw\" style=\"background:#C96A12\"></i>น้ำมันดิบ</span>\n    </div>\n    <div class=\"scroll\" style=\"margin-top:18px\" role=\"region\" tabindex=\"0\" aria-label=\"ตารางแยกผลราคาและปริมาณ\">\n      <table id=\"pvT\"></table>\n    </div>\n    <p class=\"note\">วิธีคำนวณ: แยกมูลค่า = ราคาเฉลี่ย × ปริมาณ ทีละผลิตภัณฑ์ (ก๊าซคิดราคาต่อ MMBTU, ของเหลวต่อบาร์เรล) แบ่งเป็น ① จำนวนวัน ② ปริมาณต่อวัน ③ ราคา แบบจุดกึ่งกลาง ทั้งสามส่วนรวมกันเท่ากับมูลค่าที่เปลี่ยนพอดี · ราคาเฉลี่ยระดับประเทศรวมผลจากสัดส่วนแหล่งไว้ด้วย</p>\n  </section>\n\n  <section class=\"card\" aria-labelledby=\"fcT\">\n    <h2 id=\"fcT\">แหล่งที่ทำให้มูลค่าเปลี่ยนมากที่สุด</h2>\n    <p class=\"sub\" id=\"fcSub\"></p>\n    <div id=\"fc\"></div>\n    <p class=\"note\">เรียงตามขนาดของมูลค่าที่เปลี่ยน (ไม่ใช่ % ของแหล่ง) แหล่งเล็กที่โตเป็นเท่าตัวจึงไม่ขึ้นมาอยู่บนสุดถ้าไม่ได้ขยับยอดรวม · ราคา/ปริมาณคิดรายแหล่ง รายผลิตภัณฑ์</p>\n  </section>\n\n  <section class=\"card\" aria-labelledby=\"trT\">\n    <h2 id=\"trT\">ราคาและปริมาณ 24 เดือน</h2>\n    <p class=\"sub\">เส้นบน: ราคาเฉลี่ยต่อหน่วย · เส้นล่าง: ปริมาณขายต่อวัน (หารด้วยจำนวนวันในเดือน) · จุดดำ = เดือนที่เลือก · จุดกลวง = เดือนฐาน</p>\n    <div class=\"sm\" id=\"sm\"></div>\n    <details style=\"margin-top:14px\"><summary>ดูเป็นตาราง</summary><div class=\"scroll\" role=\"region\" tabindex=\"0\" aria-label=\"ตารางราคาและปริมาณ 24 เดือน\"><table id=\"smT\"></table></div></details>\n  </section>\n\n  <section class=\"card\" aria-labelledby=\"dqT\">\n    <h2 id=\"dqT\">ตรวจความผิดปกติของข้อมูล</h2>\n    <p class=\"sub\">เทียบเดือนที่เลือกกับ 24 เดือนก่อนหน้าด้วยค่ามัธยฐาน (robust z-score เกณฑ์ ±3.5) และรายการข้อมูลที่ทราบว่ามีปัญหา</p>\n    <div id=\"dq\"></div>\n  </section>\n</div>\n<div class=\"tip\" id=\"tip\" role=\"tooltip\"></div>\n\n";
+export const html = "\n<div class=\"w\">\n  <div style=\"display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px\">\n    <div>\n      <div style=\"font-size:12px;font-weight:700;letter-spacing:.12em;color:#1F5FBF;margin-top:8px\">PTIT FOCUS STATISTICS · ทำไมมูลค่าการขายเปลี่ยน</div>\n      <div style=\"font-size:14px;color:#4B5563;margin-top:2px\">ข้อมูลจากกรมเชื้อเพลิงธรรมชาติ (DMF) · ไม่รวม LPG · หน่วยมูลค่า: ล้านบาท</div>\n    </div>\n  </div>\n\n  <section class=\"card\" aria-labelledby=\"hd\">\n    <div class=\"kt\" id=\"period\"></div>\n    <h1 id=\"hd\"></h1>\n    <p id=\"why\" style=\"margin:0;font-size:16px;color:#374151\"></p>\n    <div class=\"kpis\" id=\"kpis\"></div>\n  </section>\n\n  <section class=\"card\" aria-labelledby=\"wfT\">\n    <h2 id=\"wfT\">มูลค่าที่เปลี่ยนไป มาจากอะไรบ้าง</h2>\n    <p class=\"sub\" id=\"wfSub\"></p>\n    <div class=\"scroll\" role=\"region\" tabindex=\"0\" aria-label=\"กราฟน้ำตก เลื่อนดูด้านข้างได้\"><div id=\"wf\" role=\"img\" style=\"min-width:760px\"></div></div>\n    <div class=\"legend\">\n      <span><i class=\"sw\" style=\"background:#475569\"></i>ผลจากราคา (ทึบ)</span>\n      <span><i class=\"sw\" style=\"background:repeating-linear-gradient(45deg,#475569 0 2px,#fff 2px 5px);border:1px solid #475569\"></i>ผลจากปริมาณต่อวัน (ลาย)</span>\n      <span><i class=\"sw\" style=\"background:#9CA3AF\"></i>ผลจากจำนวนวันในเดือน</span>\n      <span><i class=\"sw\" style=\"background:#1F5FBF\"></i>ก๊าซ</span>\n      <span><i class=\"sw\" style=\"background:#2BA3B4\"></i>คอนเดนเสท</span>\n      <span><i class=\"sw\" style=\"background:#C96A12\"></i>น้ำมันดิบ</span>\n    </div>\n    <div class=\"scroll\" style=\"margin-top:18px\" role=\"region\" tabindex=\"0\" aria-label=\"ตารางแยกผลราคาและปริมาณ\">\n      <table id=\"pvT\"></table>\n    </div>\n    <p class=\"note\">วิธีคำนวณ: แยกมูลค่า = ราคาเฉลี่ย × ปริมาณ ทีละผลิตภัณฑ์ (ก๊าซคิดราคาต่อ MMBTU, ของเหลวต่อบาร์เรล) แบ่งเป็น ① จำนวนวัน ② ปริมาณต่อวัน ③ ราคา แบบจุดกึ่งกลาง ทั้งสามส่วนรวมกันเท่ากับมูลค่าที่เปลี่ยนพอดี · ราคาเฉลี่ยระดับประเทศรวมผลจากสัดส่วนแหล่งไว้ด้วย</p>\n  </section>\n\n  <section class=\"card\" aria-labelledby=\"fcT\">\n    <h2 id=\"fcT\">แหล่งที่ทำให้มูลค่าเปลี่ยนมากที่สุด</h2>\n    <p class=\"sub\" id=\"fcSub\"></p>\n    <div id=\"fc\"></div>\n    <p class=\"note\">เรียงตามขนาดของมูลค่าที่เปลี่ยน (ไม่ใช่ % ของแหล่ง) แหล่งเล็กที่โตเป็นเท่าตัวจึงไม่ขึ้นมาอยู่บนสุดถ้าไม่ได้ขยับยอดรวม · ราคา/ปริมาณคิดรายแหล่ง รายผลิตภัณฑ์</p>\n  </section>\n\n  <section class=\"card\" aria-labelledby=\"trT\">\n    <h2 id=\"trT\">ราคาและปริมาณ 24 เดือน</h2>\n    <p class=\"sub\">เส้นบน: ราคาเฉลี่ยต่อหน่วย · เส้นล่าง: ปริมาณขายต่อวัน (หารด้วยจำนวนวันในเดือน) · จุดดำ = เดือนที่เลือก · จุดกลวง = เดือนฐาน</p>\n    <div class=\"sm\" id=\"sm\"></div>\n    <details style=\"margin-top:14px\"><summary>ดูเป็นตาราง</summary><div class=\"scroll\" role=\"region\" tabindex=\"0\" aria-label=\"ตารางราคาและปริมาณ 24 เดือน\"><table id=\"smT\"></table></div></details>\n  </section>\n\n  <section class=\"card\" aria-labelledby=\"dqT\">\n    <h2 id=\"dqT\">ตรวจความผิดปกติของข้อมูล</h2>\n    <p class=\"sub\">เทียบเดือนที่เลือกกับ 24 เดือนก่อนหน้าด้วยค่ามัธยฐาน (robust z-score เกณฑ์ ±3.5) และรายการข้อมูลที่ทราบว่ามีปัญหา</p>\n    <div id=\"dq\"></div>\n  </section>\n</div>\n<div class=\"tip\" id=\"tip\" role=\"tooltip\"></div>\n\n";
 export function run(DATA: any) {
 
 const D=DATA;
@@ -50,29 +50,40 @@ const robustZ=xs=>{const s=[...xs].sort((a,b)=>a-b),med=s[s.length>>1];const ad=
 const tip=document.getElementById('tip');
 function showTip(e,html){tip.innerHTML=html;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=e.clientY+14+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-10:e.clientY+14;tip.style.left=x+'px';tip.style.top=y+'px'}
 const hideTip=()=>tip.style.display='none';
-document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+// The host aborts DATA.signal when it replaces the page, so listeners don't pile up
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()},{signal:DATA.signal});
 
-let S=MONTHS.at(-1),B='yoy';
-const sel=document.getElementById('mo');
-sel.innerHTML=MONTHS.filter(t=>NAT[prev(t,12)]).toReversed().map(t=>`<option value="${t}">${labF(t)}</option>`).join('');
-sel.onchange=()=>{S=+sel.value;render()};
-document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{B=b.dataset.b;document.querySelectorAll('[data-b]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+
+// Compare spans from the global slicer: one month (YoY, MoM), Jan..month (YTD) or 12 months (LTM).
+// The base is the same span a year earlier, or the previous month for MoM.
+const span=(end,mode)=>{const n=mode==='ytd'?end%100:mode==='ltm'?12:1,out=[];for(let i=n-1;i>=0;i--)out.push(prev(end,i));return out};
+const spanLabel=ms=>ms.length===1?labF(ms[0]):`${lab(ms[0])} – ${lab(ms.at(-1))}`;
+const spans=(S,B)=>{const mode=B==='ytd'||B==='ltm'?B:'one',M1=span(S,mode),M0=B==='mom'?[prev(S,1)]:span(prev(S,12),mode);return{mode,M0,M1,T0:M0.at(-1),L0:spanLabel(M0),L1:spanLabel(M1)}};
+const SCOPE=DATA.scope||'';
+let S=DATA.month??MONTHS.at(-1),B=DATA.compare||'yoy',L0='',L1='';
+const sumNat=ms=>{const o=[{v:0,q:0},{v:0,q:0},{v:0,q:0}];for(const t of ms)if(NAT[t])for(let p=0;p<3;p++){o[p].v+=NAT[t][p].v;o[p].q+=NAT[t][p].q}return o};
+const sumFld=ms=>{const o={};for(const t of ms)for(const f in FLD[t]||{})for(let p=0;p<3;p++){const x=FLD[t][f][p];if(!x)continue;const y=((o[f]??=[null,null,null])[p]??={v:0,q:0});y.v+=x.v;y.q+=x.q}return o};
+
+// Products with sales in the filtered data; the others get no trend or data check
+const AP=[0,1,2].filter(p=>MONTHS.some(t=>NAT[t]&&NAT[t][p].v));
 
 function render(){
-  const T0=B==='yoy'?prev(S,12):prev(S,1), d0=D.days[T0], d1=D.days[S];
-  const a=NAT[T0],b=NAT[S];
+  const sp=spans(S,B),T0=sp.T0,mode=sp.mode;L0=sp.L0;L1=sp.L1;
+  NAT._0=sumNat(sp.M0);NAT._1=sumNat(sp.M1);FLD._0=sumFld(sp.M0);FLD._1=sumFld(sp.M1);
+  const d0=sp.M0.reduce((s,t)=>s+(D.days[t]||0),0),d1=sp.M1.reduce((s,t)=>s+(D.days[t]||0),0);
+  const a=NAT._0,b=NAT._1;
   const V0=a.reduce((s,x)=>s+x.v,0),V1=b.reduce((s,x)=>s+x.v,0),dV=V1-V0;
-  const parts=[0,1,2].map(p=>({p,...pvmDays(a[p],d0,b[p],d1)}));
+  const parts=[0,1,2].filter(p=>a[p].v||b[p].v).map(p=>({p,...pvmDays(a[p],d0,b[p],d1)}));
   const sum=k=>parts.reduce((s,x)=>s+x[k],0);
   const DAYS=sum('days'),VOL=sum('vol'),PRICE=sum('price');
-  const baseTxt=B==='yoy'?`${labF(T0)} (ปีก่อน)`:`${labF(T0)} (เดือนก่อน)`;
+  const baseTxt=`${L0} (${{yoy:'ปีก่อน',mom:'เดือนก่อน',ytd:'ช่วงเดียวกันปีก่อน',ltm:'12 เดือนก่อนหน้า'}[B]})`;
 
   // Drivers ranked for the sentence
-  const drivers=[...parts.flatMap(x=>[{n:`ราคา${PN[x.p]}`,v:x.price},{n:`ปริมาณ${PN[x.p]}`,v:x.vol}]),{n:'จำนวนวันในเดือน',v:DAYS}].sort((x,y)=>Math.abs(y.v)-Math.abs(x.v));
+  const drivers=[...parts.flatMap(x=>[{n:`ราคา${PN[x.p]}`,v:x.price},{n:`ปริมาณ${PN[x.p]}`,v:x.vol}]),{n:'จำนวนวัน',v:DAYS}].sort((x,y)=>Math.abs(y.v)-Math.abs(x.v));
   const top=drivers[0];
 
-  document.getElementById('period').textContent=`${labF(S)} เทียบกับ ${baseTxt}`;
-  document.getElementById('hd').innerHTML=`มูลค่าการขายเดือน${THF[S%100-1]} ${Math.floor(S/100)} อยู่ที่ <span class="num">${mb(V1)}</span> ล้านบาท ${word(dV/V0)} ${lab(T0)}`;
+  document.getElementById('period').textContent=`${L1} เทียบกับ ${baseTxt}${SCOPE?' · '+SCOPE:''}`;
+  document.getElementById('hd').innerHTML=`มูลค่าการขาย${mode==='one'?'เดือน':' '}${L1} อยู่ที่ <span class="num">${mb(V1)}</span> ล้านบาท ${V0>0?`${word(dV/V0)} ${L0}`:`(${L0} ไม่มียอดขายตามตัวกรองนี้)`}`;
   const pv=`ผลจากราคา <b class="num ${cls(PRICE)}">${sg(PRICE)}</b> ล้านบาท · ผลจากปริมาณ <b class="num ${cls(VOL)}">${sg(VOL)}</b> ล้านบาท`+(Math.abs(DAYS)>0.5e6?` · จำนวนวัน (${d1} เทียบ ${d0} วัน) <b class="num ${cls(DAYS)}">${sg(DAYS)}</b> ล้านบาท`:'');
   const share=dV?Math.abs(top.v/dV):0;
   document.getElementById('why').innerHTML=`${pv}<br>ปัจจัยใหญ่ที่สุดคือ <b>${top.n}</b> (<span class="num ${cls(top.v)}">${sg(top.v)}</span> ล้านบาท${share>=.5&&Math.sign(top.v)===Math.sign(dV)?` เกินครึ่งของที่เปลี่ยน`:''})`;
@@ -88,7 +99,7 @@ function render(){
   pvTable(parts,a,b,d0,d1,DAYS,dV,T0);
   fieldContrib(T0);
   trends(T0);
-  quality(T0);
+  quality(T0,sp);
 }
 
 function waterfall(parts,DAYS,dV,T0){
@@ -123,7 +134,7 @@ let D_V0=0,D_V1=0;
 
 function pvTable(parts,a,b,d0,d1,DAYS,dV,T0){
   D_V0=a.reduce((s,x)=>s+x.v,0);D_V1=b.reduce((s,x)=>s+x.v,0);
-  document.getElementById('wfSub').textContent=`จาก ${mb(D_V0)} ล้านบาท (${lab(T0)}) เป็น ${mb(D_V1)} ล้านบาท (${lab(S)}) · หน่วย ล้านบาท`;
+  document.getElementById('wfSub').textContent=`จาก ${mb(D_V0)} ล้านบาท (${L0}) เป็น ${mb(D_V1)} ล้านบาท (${L1}) · หน่วย ล้านบาท`;
   const row=x=>{const A=a[x.p],Bb=b[x.p],p0=A.q?A.v/A.q:0,p1=Bb.q?Bb.v/Bb.q:0,r0=A.q/d0*QS[x.p],r1=Bb.q/d1*QS[x.p],fp=x.p?f0:f2;
     return `<tr><td><i class="sw" style="background:${PC[x.p]};width:10px;height:10px;margin-right:6px"></i>${PN[x.p]}</td>
     <td class="r">${fp(p0)}</td><td class="r">${fp(p1)}</td><td class="r ${cls(p1-p0)}">${p0?pct(p1/p0-1):'–'}</td>
@@ -131,20 +142,20 @@ function pvTable(parts,a,b,d0,d1,DAYS,dV,T0){
     <td class="r ${cls(x.price)}">${sg(x.price)}</td><td class="r ${cls(x.vol)}">${sg(x.vol)}</td><td class="r ${cls(x.days)}">${sg(x.days)}</td><td class="r"><b class="${cls(Bb.v-A.v)}">${sg(Bb.v-A.v)}</b></td></tr>`};
   document.getElementById('pvT').innerHTML=`<caption class="note" style="caption-side:bottom;text-align:left">ราคา: ก๊าซ ${PU[0]}, ของเหลว ${PU[1]} · ปริมาณต่อวัน: ก๊าซ ${QU[0]}, ของเหลว ${QU[1]}</caption>
   <thead><tr><th rowspan="2">ผลิตภัณฑ์</th><th class="r" colspan="3">ราคาเฉลี่ยต่อหน่วย</th><th class="r" colspan="3">ปริมาณต่อวัน</th><th class="r" colspan="4">มูลค่าที่เปลี่ยน (ล้านบาท)</th></tr>
-  <tr><th class="r">${lab(T0)}</th><th class="r">${lab(S)}</th><th class="r">เปลี่ยน</th><th class="r">${lab(T0)}</th><th class="r">${lab(S)}</th><th class="r">เปลี่ยน</th><th class="r">ราคา</th><th class="r">ปริมาณ</th><th class="r">วัน</th><th class="r">รวม</th></tr></thead>
+  <tr><th class="r">${L0}</th><th class="r">${L1}</th><th class="r">เปลี่ยน</th><th class="r">${L0}</th><th class="r">${L1}</th><th class="r">เปลี่ยน</th><th class="r">ราคา</th><th class="r">ปริมาณ</th><th class="r">วัน</th><th class="r">รวม</th></tr></thead>
   <tbody>${parts.map(row).join('')}</tbody>
   <tfoot><tr><td>รวม</td><td colspan="6"></td><td class="r ${cls(parts.reduce((s,x)=>s+x.price,0))}">${sg(parts.reduce((s,x)=>s+x.price,0))}</td><td class="r ${cls(parts.reduce((s,x)=>s+x.vol,0))}">${sg(parts.reduce((s,x)=>s+x.vol,0))}</td><td class="r ${cls(DAYS)}">${sg(DAYS)}</td><td class="r ${cls(dV)}">${sg(dV)}</td></tr></tfoot>`;
 }
 
 function fieldContrib(T0){
-  const A=FLD[T0]||{},Bm=FLD[S]||{},keys=new Set([...Object.keys(A),...Object.keys(Bm)]);
+  const A=FLD._0||{},Bm=FLD._1||{},keys=new Set([...Object.keys(A),...Object.keys(Bm)]);
   const list=[...keys].map(f=>{const pa=A[f]||[],pb=Bm[f]||[];let v0=0,v1=0,pr=0,vo=0;const ps=[];
     for(let p=0;p<3;p++){const x=pa[p],y=pb[p];if(!x&&!y)continue;ps.push(p);const r=pvm(x,y);pr+=r.price;vo+=r.vol;v0+=x?x.v:0;v1+=y?y.v:0}
     return{f:D.fields[f],d:v1-v0,pr,vo,v0,v1,ps}}).filter(x=>x.d!==0).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d));
   const N=10,head=list.slice(0,N),rest=list.slice(N);
   if(rest.length)head.push({f:`แหล่งอื่น ${rest.length} แหล่ง`,d:rest.reduce((s,x)=>s+x.d,0),pr:rest.reduce((s,x)=>s+x.pr,0),vo:rest.reduce((s,x)=>s+x.vo,0),ps:[],other:1});
   const mx=Math.max(...head.map(x=>Math.abs(x.d)))||1, tot=list.reduce((s,x)=>s+x.d,0);
-  document.getElementById('fcSub').textContent=`${lab(S)} เทียบ ${lab(T0)} · ${list.length} แหล่งที่มูลค่าเปลี่ยน · แสดง ${N} อันดับแรก · หน่วย ล้านบาท`;
+  document.getElementById('fcSub').textContent=`${L1} เทียบ ${L0} · ${list.length} แหล่งที่มูลค่าเปลี่ยน · แสดง ${N} อันดับแรก · หน่วย ล้านบาท`;
   document.getElementById('fc').innerHTML=`<div class="fc h"><span>แหล่ง</span><span style="text-align:center">ลดลง ← → เพิ่มขึ้น</span><span class="r">รวม</span><span class="r opt">ราคา</span><span class="r opt">ปริมาณ</span></div>`+
   head.map((x,i)=>{const w=Math.abs(x.d)/mx*50,isNew=x.v0===0&&!x.other,stop=x.v1===0&&!x.other;
     return `<div class="fc" data-i="${i}" tabindex="0" aria-label="${esc(x.f)} ${sg(x.d)} ล้านบาท"><span class="nm" title="${esc(x.f)}"><span class="dots">${x.ps.map(p=>`<i style="background:${PC[p]}"></i>`).join('')}</span>${esc(x.f)}${isNew?' <span class="mute">(ใหม่)</span>':stop?' <span class="mute">(ไม่มีขาย)</span>':''}</span>
@@ -155,7 +166,8 @@ function fieldContrib(T0){
 }
 
 function line(id,ms,vals,color,fmt,unit,T0){
-  const W=360,H=120,L=48,R=8,TP=10,BT=20,n=ms.length,ok=vals.filter(v=>v!=null);
+  const W=360,H=120,L=48,R=8,TP=10,BT=20,n=ms.length,ok=vals.filter(v=>v!=null&&Number.isFinite(v));
+  if(!ok.length)return `<p class="mute" style="margin:8px 0">ไม่มียอดขายในช่วงนี้</p>`;
   const lo=Math.min(...ok),hi=Math.max(...ok),pad=(hi-lo)*.12||1,y0=lo-pad,y1=hi+pad;
   const X=i=>L+i*(W-L-R)/(n-1),Y=v=>TP+(y1-v)/(y1-y0)*(H-TP-BT);
   const pts=vals.map((v,i)=>v==null?null:[X(i),Y(v)]);
@@ -177,7 +189,7 @@ let TR={};
 function trends(T0){
   const ms=[];for(let i=23;i>=0;i--)ms.push(prev(S,i));
   TR={ms,series:{}};
-  const blocks=[0,1,2].map(p=>{
+  const blocks=AP.map(p=>{
     const pr=ms.map(t=>NAT[t]&&NAT[t][p].q?NAT[t][p].v/NAT[t][p].q:null);
     const vd=ms.map(t=>NAT[t]&&D.days[t]?NAT[t][p].q/D.days[t]*QS[p]:null);
     TR.series[`p${p}`]={vals:pr,fmt:p?f0:f2,unit:PU[p],name:`ราคา${PN[p]}`};TR.series[`q${p}`]={vals:vd,fmt:f0,unit:QU[p],name:`ปริมาณ${PN[p]}ต่อวัน`};
@@ -190,23 +202,24 @@ function trends(T0){
       const i=Math.max(0,Math.min(n-1,Math.round((x-L)/w*(n-1))));const X=L+i*w/(n-1);xh.setAttribute('x1',X);xh.setAttribute('x2',X);xh.setAttribute('visibility','visible');
       const v=s.vals[i],j=i-12>=0?s.vals[i-12]:null;showTip(e,`<b>${labF(ms[i])}</b><br>${s.name}: ${v==null?'–':s.fmt(v)} ${s.unit}${j?`<br>เทียบปีก่อน ${pct(v/j-1)}`:''}`)};
     hit.onmouseleave=()=>{xh.setAttribute('visibility','hidden');hideTip()}});
-  document.getElementById('smT').innerHTML=`<thead><tr><th>เดือน</th>${[0,1,2].map(p=>`<th class="r">ราคา${PN[p]}<br><span class="mute">${PU[p]}</span></th><th class="r">ปริมาณ${PN[p]}<br><span class="mute">${QU[p]}</span></th>`).join('')}</tr></thead><tbody>${ms.toReversed().map(t=>{const i=ms.indexOf(t);return `<tr><td>${lab(t)}</td>${[0,1,2].map(p=>{const a=TR.series['p'+p].vals[i],b=TR.series['q'+p].vals[i];return `<td class="r">${a==null?'–':(p?f0:f2)(a)}</td><td class="r">${b==null?'–':f0(b)}</td>`}).join('')}</tr>`}).join('')}</tbody>`;
+  document.getElementById('smT').innerHTML=`<thead><tr><th>เดือน</th>${AP.map(p=>`<th class="r">ราคา${PN[p]}<br><span class="mute">${PU[p]}</span></th><th class="r">ปริมาณ${PN[p]}<br><span class="mute">${QU[p]}</span></th>`).join('')}</tr></thead><tbody>${ms.toReversed().map(t=>{const i=ms.indexOf(t);return `<tr><td>${lab(t)}</td>${AP.map(p=>{const a=TR.series['p'+p].vals[i],b=TR.series['q'+p].vals[i];return `<td class="r">${a==null?'–':(p?f0:f2)(a)}</td><td class="r">${b==null?'–':f0(b)}</td>`}).join('')}</tr>`}).join('')}</tbody>`;
 }
 
-function quality(T0){
+function quality(T0,sp){
   const out=[];
   const hist=[];for(let i=24;i>=0;i--){const t=prev(S,i);if(NAT[t])hist.push(t)}
-  for(let p=0;p<3;p++){
+  for(const p of AP){
     for(const [k,fn,nm,u] of [['q',t=>NAT[t][p].q/D.days[t]*QS[p],'ปริมาณต่อวัน',QU[p]],['p',t=>NAT[t][p].q?NAT[t][p].v/NAT[t][p].q:0,'ราคาเฉลี่ย',PU[p]]]){
       const xs=hist.map(fn),z=robustZ(xs).at(-1);
       if(Math.abs(z)>3.5){const med=[...xs].sort((a,b)=>a-b)[xs.length>>1];
         out.push(`<div class="flag"><b class="ic" aria-hidden="true">!</b><div><b>${nm}${PN[p]} ${lab(S)}</b> = ${(k==='p'&&!p?f2:f0)(xs.at(-1))} ${u} ${z>0?'สูง':'ต่ำ'}ผิดปกติเมื่อเทียบกับ 24 เดือนก่อน (มัธยฐาน ${(k==='p'&&!p?f2:f0)(med)}, z = ${f1(z)})<br><span class="mute">ควรตรวจ: ข้อมูลยังไม่ครบ / ปิดซ่อมบำรุง / ${p?'รอบเรือขนส่ง':'ค่าความร้อนหรือราคาสูตรใหม่'}</span></div></div>`)}
     }
   }
-  for(const k of KNOWN){if(k.ym===S||k.ym===T0)out.push(`<div class="flag"><b class="ic" aria-hidden="true">!</b><div><b>ข้อมูลที่ทราบว่ามีปัญหา · ${lab(k.ym)} · ${esc(k.field)}</b><br>${esc(k.text)}</div></div>`)}
+  // Known source errors inside either compared span, for fields still in the filtered data
+  for(const k of KNOWN){if((sp.M1.includes(k.ym)||sp.M0.includes(k.ym))&&FLD[k.ym]?.[D.fields.indexOf(k.field)])out.push(`<div class="flag"><b class="ic" aria-hidden="true">!</b><div><b>ข้อมูลที่ทราบว่ามีปัญหา · ${lab(k.ym)} · ${esc(k.field)}</b><br>${esc(k.text)}</div></div>`)}
   document.getElementById('dq').innerHTML=out.length?out.join(''):`<div class="flag ok"><b class="ic" aria-hidden="true">✓</b><div>ไม่พบความผิดปกติในเดือน ${lab(S)} และ ${lab(T0)}</div></div>`;
 }
 
-sel.value=S;render();
+render();
 
 }

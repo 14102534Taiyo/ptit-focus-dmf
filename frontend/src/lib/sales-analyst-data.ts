@@ -9,11 +9,28 @@ import { SummaryMonth } from "@/lib/sales-executive";
 
 const PRODUCTS = ["ก๊าซธรรมชาติ", "ก๊าซธรรมชาติเหลว", "น้ำมันดิบ"] as const;
 
-/** sales_field_annual.json: sales value per field per year (baht), written by the ETL */
+/** sales_field_annual.json, written by the ETL: per year and field, [gas, condensate, crude] value in baht, area, contract */
 export interface FieldAnnualData {
   months: Record<string, number>;
-  years: Record<string, Record<string, number>>;
+  years: Record<string, Record<string, [number, number, number, string, string]>>;
 }
+
+/** Global slicer of the analysis tab. Product is an index into PRODUCTS or "all". */
+export interface AnalystFilters {
+  product: "all" | 0 | 1 | 2;
+  area: string; // "" = all
+  contract: string; // "" = all
+}
+export const NO_FILTERS: AnalystFilters = { product: "all", area: "", contract: "" };
+export const PRODUCT_NAMES = ["ก๊าซ", "คอนเดนเสท", "น้ำมันดิบ"] as const;
+
+/** Short Thai description of the active filters, empty when nothing is filtered. */
+export function scopeText(f: AnalystFilters): string {
+  return [f.product === "all" ? "" : PRODUCT_NAMES[f.product], f.area, f.contract].filter(Boolean).join(" · ");
+}
+
+const keep = (f: AnalystFilters, product: number, area: string, contract: string) =>
+  (f.product === "all" || f.product === product) && (!f.area || f.area === area) && (!f.contract || f.contract === contract);
 
 const n = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : Number(v) || 0);
 
@@ -34,14 +51,14 @@ interface Meta {
   ym: number;
 }
 
-function collect(records: SalesRecord[], fromYear: number) {
+function collect(records: SalesRecord[], fromYear: number, filters: AnalystFilters) {
   const fields: Meta[] = [];
   const index = new Map<string, number>();
   const cells = new Map<string, Cell>();
   for (const r of records) {
     const p = PRODUCTS.indexOf(r.ประเภทปิโตรเลียม as (typeof PRODUCTS)[number]);
     const y = Number(r.ปี);
-    if (p < 0 || y < fromYear) continue;
+    if (p < 0 || y < fromYear || !keep(filters, p, r.พื้นที่, r.ประเภทสัญญา)) continue;
     const ym = y * 100 + Number(r.ลำดับเดือน);
     const name = String(r.แหล่ง_ไฟล์ดิบ);
     let f = index.get(name);
@@ -80,16 +97,18 @@ function collect(records: SalesRecord[], fromYear: number) {
 const daysOf = (summary: SummaryMonth[], fromYear: number) =>
   Object.fromEntries(summary.filter((m) => m.year >= fromYear).map((m) => [m.year * 100 + m.month, m.days]));
 
-/** Every page needs this many years before the latest: 24-month history plus a year-on-year base. */
-export const ANALYST_YEARS = 4;
+/** Years of field data the tab loads: the full-year page needs two years before the selected month, plus 24 months of history. */
+export const ANALYST_YEARS = 5;
 
 export function buildAnalystData(
   records: SalesRecord[],
   summary: SummaryMonth[],
   annual: FieldAnnualData | null,
   fromYear: number,
+  filters: AnalystFilters = NO_FILTERS,
 ) {
-  const { fields, index, rows } = collect(records, fromYear);
+  const { fields, index, rows } = collect(records, fromYear, filters);
+  const scope = scopeText(filters);
   const days = daysOf(summary, fromYear);
   const r0 = (x: number) => Math.round(x);
   const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -99,6 +118,7 @@ export function buildAnalystData(
     fields: fields.map((m) => m.name),
     rows: rows.map(({ f, p, ym, c }) => [f, p, ym, r0(c.v), r1(p === 0 ? c.b : c.q)]),
     days,
+    scope,
     totals: Object.fromEntries(summary.filter((m) => m.year >= fromYear).map((m) => [m.year * 100 + m.month, r0(m.value)])),
   };
 
@@ -114,7 +134,19 @@ export function buildAnalystData(
       (fallback[y] ??= {})[fields[f].name] = (fallback[y][fields[f].name] ?? 0) + c.v;
     }
   }
-  for (const [y, byField] of Object.entries(annual?.years ?? fallback)) {
+  const annualYears: Record<string, Record<string, number>> = annual
+    ? Object.fromEntries(
+        Object.entries(annual.years).map(([y, byField]) => [
+          y,
+          Object.fromEntries(
+            Object.entries(byField)
+              .map(([name, [g, c, o, area, contract]]) => [name, [g, c, o].reduce((s, v, p) => s + (keep(filters, p, area, contract) ? v : 0), 0)] as const)
+              .filter(([, v]) => v),
+          ),
+        ]),
+      )
+    : fallback;
+  for (const [y, byField] of Object.entries(annualYears)) {
     ann[y] = Object.entries(byField).map(([name, v]) => {
       let f = yIndex.get(name);
       if (f === undefined) {
@@ -131,6 +163,7 @@ export function buildAnalystData(
     annual: ann,
     days,
     monthsInYear: annual?.months ?? {},
+    scope,
   };
 
   // Page 3: field data, the source numbers without comparisons
@@ -138,7 +171,9 @@ export function buildAnalystData(
     fields: fields.map((m) => [m.name, m.operator, m.area, m.contract, m.basin]),
     rows: rows.map(({ f, p, ym, c }) => [f, p, ym, r0(c.v), Math.round(c.q * 1000) / 1000, r1(c.b), r0(c.r), r1(c.e)]),
     days,
+    scope,
+    product: filters.product,
   };
 
-  return { why, ytd, field };
+  return { why, ytd, field, empty: rows.length === 0 };
 }

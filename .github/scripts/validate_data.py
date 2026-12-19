@@ -219,9 +219,9 @@ def check_field_annual(fa: dict | None, agg: dict):
     if set(got) != set(years):
         errors.append("sales_field_annual: ปีในไฟล์ไม่ตรงกับปีที่มีข้อมูลการขาย")
     for y, fields in got.items():
-        total = sum(fields.values())
-        # Values are rounded to whole baht per field
-        if abs(total - years.get(y, 0.0)) > max(len(fields), 1):
+        total = sum(sum(v[:3]) for v in fields.values())  # [gas, condensate, crude, area, contract]
+        # Each field's 3 product values are rounded to whole baht: up to 1.5 baht off per field
+        if abs(total - years.get(y, 0.0)) > max(len(fields) * 2, 1):
             errors.append(f"sales_field_annual {y}: ผลรวมรายแหล่ง {total:,.0f} ≠ ยอดขายทั้งประเทศ {years.get(y, 0.0):,.0f}")
         if int(fa.get("months", {}).get(str(y), 0)) != months.get(y, 0):
             errors.append(f"sales_field_annual {y}: จำนวนเดือนไม่ตรงกับข้อมูล")
