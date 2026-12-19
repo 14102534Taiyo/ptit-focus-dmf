@@ -1,13 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap');
+/* Fonts are self-hosted by next/font (see layout.tsx): no @import chain to Google */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-display: 'Manrope', 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Inter', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-display: var(--font-body);
+  --font-body: var(--ff-inter), var(--ff-sarabun), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--ff-mono), 'Fira Code', monospace;
   
   --surface-canvas: #F8FAFC;
   --surface-card: rgba(255, 255, 255, 0.82);
@@ -124,7 +124,7 @@ body {
 
 /* Executive Sales page: follows the approved mockup (IBM Plex Sans Thai, plain numbers, dark table heads) */
 .sales-exec, .sales-exec h1, .sales-exec h2, .sales-exec h3, .sales-exec .tabular-nums {
-  font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
+  font-family: var(--ff-plex), system-ui, sans-serif;
 }
 .sales-exec .tabular-nums { font-variant-numeric: tabular-nums; }
 .sales-t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; font-variant-numeric: tabular-nums; }

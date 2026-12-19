@@ -1,54 +1,60 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import dynamic from "next/dynamic";
 import { Header, SideDock } from "@/components/Header";
 import { ProductionReportView } from "@/components/ProductionReportView";
-import { SalesRoyaltyView } from "@/components/SalesRoyaltyView";
-import { SalesVisualView } from "@/components/SalesVisualView";
-import { PetroleumUnitConverter } from "@/components/PetroleumUnitConverter";
-import { SystemStatusView } from "@/components/SystemStatusView";
-import { FieldTrackerView } from "@/components/FieldTrackerView";
-import { AdminView } from "@/components/AdminView";
-import { AnalystStudioView } from "@/components/AnalystStudioView";
-import { ConcessionsView } from "@/components/ConcessionsView";
+import type { SalesViewMode } from "@/components/SalesTab";
+
+// Production is the first tab; every other tab (and the sales data) is split into
+// its own chunk so the first load only carries what the first screen shows
+// (Modern Web Guidance "performance": code-splitting with dynamic imports).
+const TabLoading = () => (
+  <p role="status" className="min-h-[60vh] pt-10 text-sm text-slate-500 dark:text-slate-400">
+    กำลังโหลด…
+  </p>
+);
+const loadSales = () => import("@/components/SalesTab");
+const loadStudio = () => import("@/components/AnalystStudioView");
+const loadTracker = () => import("@/components/FieldTrackerView");
+const loadAdmin = () => import("@/components/AdminView");
+const loadConcessions = () => import("@/components/ConcessionsView");
+const loadConverter = () => import("@/components/PetroleumUnitConverter");
+const loadSystem = () => import("@/components/SystemStatusView");
+const SalesTab = dynamic(loadSales, { loading: TabLoading });
+const AnalystStudioView = dynamic(() => loadStudio().then((m) => m.AnalystStudioView), { loading: TabLoading });
+const FieldTrackerView = dynamic(() => loadTracker().then((m) => m.FieldTrackerView), { loading: TabLoading });
+const AdminView = dynamic(() => loadAdmin().then((m) => m.AdminView), { loading: TabLoading });
+const ConcessionsView = dynamic(() => loadConcessions().then((m) => m.ConcessionsView), { loading: TabLoading });
+const PetroleumUnitConverter = dynamic(() => loadConverter().then((m) => m.PetroleumUnitConverter), { loading: TabLoading });
+const SystemStatusView = dynamic(() => loadSystem().then((m) => m.SystemStatusView), { loading: TabLoading });
 
 // Import pre-aggregated JSON datasets
 import prodDataRaw from "../../public/data/production_master.json";
-import salesDataRaw from "../../public/data/sales_master.json";
 import manifestRaw from "../../public/data/sync_manifest.json";
 import yearsIndexRaw from "../../public/data/years_index.json";
 import fieldGroupsRaw from "../../public/data/field_groups.json";
-import exportSummaryRaw from "../../public/data/sales_export_summary.json";
-import salesSummaryRaw from "../../public/data/sales_summary.json";
-import { SalesSummaryData } from "@/lib/sales-executive";
-import { ExportSummaryData } from "@/lib/sales-export";
 import { FieldGroupRow } from "@/lib/field-tracker";
 import {
   ProductionMasterData,
   ProductionRecord,
-  SalesMasterData,
-  SalesRecord,
   SyncManifest,
 } from "@/types/hydrocarbon";
 import { YearsIndex, useYearRecords, yearsFromIndex } from "@/lib/year-data";
 import { toCalendarDayRates } from "@/lib/producing-days";
-import { applyOperatorChanges, applySalesOperatorChanges } from "@/lib/operator-changes";
+import { applyOperatorChanges } from "@/lib/operator-changes";
 
 const prodBase = prodDataRaw as unknown as ProductionMasterData;
-const salesBase = salesDataRaw as unknown as SalesMasterData;
-const exportSummary = exportSummaryRaw as unknown as ExportSummaryData;
-const salesSummary = salesSummaryRaw as unknown as SalesSummaryData;
 const manifest = manifestRaw as unknown as SyncManifest;
 const yearsIndex = yearsIndexRaw as unknown as YearsIndex;
 const fieldGroups = fieldGroupsRaw as unknown as { generated?: string; rows: FieldGroupRow[] };
 const productionYears = yearsFromIndex(yearsIndex, "production");
-const salesYears = yearsFromIndex(yearsIndex, "sales");
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<string>("production");
   const [unitMode, setUnitMode] = useState<"rate" | "boed">("rate");
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [salesView, setSalesView] = useState<"executive" | "detail">("executive");
+  const [salesView, setSalesView] = useState<SalesViewMode>("executive");
   const [menuOpen, setMenuOpen] = useState(false);
 
   // A shared "my groups" link lands straight on the field tracker
@@ -58,9 +64,24 @@ export default function Home() {
     if (window.location.hash.includes("studio=")) setActiveTab("studio");
   }, []);
 
+  // Once the first screen is up and the browser is idle, fetch the other tabs'
+  // chunks in the background so switching tabs stays instant
+  useEffect(() => {
+    const prefetch = () => {
+      for (const load of [loadSales, loadStudio, loadTracker, loadConcessions, loadConverter, loadSystem, loadAdmin]) {
+        load().catch(() => {});
+      }
+    };
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(prefetch, { timeout: 4000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(prefetch, 2000);
+    return () => clearTimeout(id);
+  }, []);
+
   // Latest year ships in the bundle; older years are fetched when selected
   const prodYears = useYearRecords<ProductionRecord>("production", prodBase.flat_records);
-  const saleYears = useYearRecords<SalesRecord>("sales", salesBase.flat_records);
   // Every production view reads these: partial-month rows are weighted by their producing days
   // Past months also carry the operator of that time (see operator_changes.json)
   const prodRecords = useMemo(
@@ -70,10 +91,6 @@ export default function Home() {
   const prodData = useMemo(
     () => ({ ...prodBase, flat_records: prodRecords }),
     [prodRecords],
-  );
-  const salesData = useMemo(
-    () => ({ ...salesBase, flat_records: applySalesOperatorChanges(saleYears.records) }),
-    [saleYears.records],
   );
 
   // Sync theme with HTML document class
@@ -169,46 +186,7 @@ export default function Home() {
 
         {/* Tab 2: Sales & Royalty Intelligence */}
         {activeTab === "sales" && (
-          <div className="space-y-5 pt-6">
-            <div role="tablist" aria-label="รูปแบบหน้า Sales" className="flex flex-wrap gap-2">
-              {([
-                ["executive", "สรุปสำหรับผู้บริหาร (หน่วย PTIT)"],
-                ["detail", "ตารางข้อมูลละเอียด"],
-              ] as const).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={salesView === key}
-                  onClick={() => setSalesView(key)}
-                  className={`min-h-11 rounded-lg px-4 text-sm font-bold ${
-                    salesView === key
-                      ? "bg-sky-700 text-white"
-                      : "border border-slate-300 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            {salesView === "executive" ? (
-              <SalesVisualView
-                records={salesData.flat_records}
-                summary={salesSummary.months}
-                monthsIndex={yearsIndex.sales}
-                ensureYears={saleYears.ensureYears}
-              />
-            ) : (
-              <SalesRoyaltyView
-                salesData={salesData}
-                availableYears={salesYears}
-                onYearSelected={saleYears.ensureYear}
-                loadingYear={saleYears.loadingYear}
-                errorYear={saleYears.errorYear}
-                exportYears={exportSummary.years}
-              />
-            )}
-          </div>
+          <SalesTab yearsIndex={yearsIndex} salesView={salesView} setSalesView={setSalesView} />
         )}
 
         {/* Tab 3: Petroleum Unit Converter Hub */}
