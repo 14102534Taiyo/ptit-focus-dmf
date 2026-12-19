@@ -57,6 +57,13 @@ jobs:
         run: |
           python .github/scripts/sync_dmf.py
 
+      - name: Validate Synced Data
+        # Errors (broken sums, negative volumes, index/file mismatch) stop the job here, so
+        # nothing is committed and the site keeps the last good data. Warnings (jumps,
+        # missing big fields, odd heating values) never block; both go to the job summary.
+        run: |
+          python .github/scripts/validate_data.py
+
       - name: Commit & Push Changes
         run: |
           git config --global user.name "github-actions[bot]"
