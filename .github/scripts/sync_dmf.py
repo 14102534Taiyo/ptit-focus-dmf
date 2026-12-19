@@ -14,6 +14,7 @@ import json
 import glob
 import time
 import hashlib
+import calendar
 import datetime
 import math
 from pathlib import Path
@@ -120,6 +121,22 @@ def normalize_text(text):
     if not text:
         return ''
     return re.sub(r'\s+', ' ', str(text)).strip()
+
+# DMF sometimes spaces a block code ("G 8/50" in Apr-Aug 2568); join it so it is the same field as "G8/50"
+BLOCK_CODE_SPACE_RE = re.compile(r'\b([A-Z]{1,3})\s+(\d+[A-Z]?/\d+)')
+
+def normalize_code(text):
+    return BLOCK_CODE_SPACE_RE.sub(r'\1\2', normalize_text(text))
+
+def normalize_production_codes(df):
+    """Apply normalize_code to rows already in the year cache (parsed before the rule existed)."""
+    if df.empty:
+        return df
+    df = df.copy()
+    for col in ('แปลง_ไฟล์ดิบ', 'แหล่ง_ไฟล์ดิบ'):
+        df[col] = df[col].map(normalize_code)
+    df['Lookup_Key'] = df['พื้นที่'].astype(str) + '_' + df['แปลง_ไฟล์ดิบ'] + '_' + df['แหล่ง_ไฟล์ดิบ']
+    return df
 
 def get_merged_cell_value(ws, row, col):
     for rng in ws.merged_cells.ranges:
@@ -287,8 +304,8 @@ def parse_excel_file(file_input, filename_label):
         if not area_val or any(k in area_val for k in ['รวมอัตรา', 'รายงานปริมาณ', 'หมายเหตุ']):
             continue
 
-        raw_block = normalize_text(ws.cell(r, block_col).value)
-        raw_field = normalize_text(ws.cell(r, field_col).value)
+        raw_block = normalize_code(ws.cell(r, block_col).value)
+        raw_field = normalize_code(ws.cell(r, field_col).value)
 
         gas_mmscfd = clean_number(ws.cell(r, col_map.get('gas_mmscfd')).value) if 'gas_mmscfd' in col_map else 0.0
         gas_boed = clean_number(ws.cell(r, col_map.get('gas_boed')).value) if 'gas_boed' in col_map else 0.0
@@ -1130,6 +1147,49 @@ def build_export_summary(df_sales):
     })
 
 
+GAS = 'ก๊าซธรรมชาติ'
+CONDENSATE = 'ก๊าซธรรมชาติเหลว'
+
+
+def build_sales_summary(df_sales):
+    """Monthly national totals for the executive Sales page (gas, condensate, crude; LPG left out).
+
+    Lets the page draw multi-year trends without loading every year's file.
+    """
+    def total(g, col):
+        return float(g[col].fillna(0.0).sum()) if col in g.columns else 0.0
+
+    months = []
+    for (y, m), g in df_sales.groupby([df_sales['ปี'].astype(int), df_sales['ลำดับเดือน'].astype(int)]):
+        gas = g[g['ประเภทปิโตรเลียม'] == GAS]
+        cond = g[g['ประเภทปิโตรเลียม'] == CONDENSATE]
+        crude = g[g['ประเภทปิโตรเลียม'] == CRUDE]
+        row = {
+            'year': int(y), 'month': int(m),
+            'days': calendar.monthrange(int(y) - 543, int(m))[1],
+            'gas_mmscf': total(gas, 'ปริมาณการขาย_MMSCF'),
+            'gas_mmbtu': total(gas, 'ปริมาณการขาย_MMBTU'),
+            'gas_value': total(gas, 'มูลค่าการขาย_บาท'),
+            'gas_royalty': total(gas, 'ค่าภาคหลวง_บาท'),
+            'cond_bbl': total(cond, 'ปริมาณการขาย_บาร์เรล'),
+            'cond_value': total(cond, 'มูลค่าการขาย_บาท'),
+            'cond_royalty': total(cond, 'ค่าภาคหลวง_บาท'),
+            'crude_bbl': total(crude, 'ปริมาณการขาย_บาร์เรล'),
+            'crude_export_bbl': total(crude, 'ส่งออก_บาร์เรล'),
+            'crude_value': total(crude, 'มูลค่าการขาย_บาท'),
+            'crude_export_value': total(crude, 'ส่งออก_มูลค่า_บาท'),
+            'crude_royalty': total(crude, 'ค่าภาคหลวง_บาท'),
+        }
+        row['value'] = row['gas_value'] + row['cond_value'] + row['crude_value']
+        row['royalty'] = row['gas_royalty'] + row['cond_royalty'] + row['crude_royalty']
+        months.append(row)
+    return clean_for_json({
+        'generated': datetime.datetime.now().isoformat(),
+        'note': 'ยอดรวมทั้งประเทศรายเดือน: ก๊าซธรรมชาติ คอนเดนเสท และน้ำมันดิบ (ไม่รวม LPG) · หน่วย MMSCF, MMBTU, บาร์เรล, บาท',
+        'months': months,
+    })
+
+
 def months_by_year(df):
     if df is None or df.empty:
         return {}
@@ -1166,7 +1226,8 @@ def run_etl():
 
     # 2. Extract (cached per year) & transform
     print("[PROD] Collecting production months...")
-    df_raw_prod = collect_monthly('production', prod_items, fetch_production, parse_excel_file, year_is_str=False)
+    df_raw_prod = normalize_production_codes(
+        collect_monthly('production', prod_items, fetch_production, parse_excel_file, year_is_str=False))
     # Admin uploads (CSV from the web admin page): fill months DMF lacks, or replace where the admin chose so
     revision_log = update_revision_log()
     df_raw_prod, upload_status = apply_production_uploads(df_raw_prod, revision_log)
@@ -1208,10 +1269,12 @@ def run_etl():
         write_excel(EXCEL_OUTPUT_DIR / "petroleum_sale_flat_table_all_years.xlsx",
                     {'Sale_Flat_All_Years': df_sales, 'Sale_Master_Mapping': df_sale_master})
         export_summary = build_export_summary(df_sales)
+        sales_summary = build_sales_summary(df_sales)
         for pub in public_dirs:
             for y, df_y in df_sales.groupby(sale_years):
                 write_json(pub / 'sales' / f"{int(y)}.json", df_to_columnar(frame_for_json(df_y)), compact=True)
             write_json(pub / 'sales_export_summary.json', export_summary)
+            write_json(pub / 'sales_summary.json', sales_summary, compact=True)
 
     # 3. Latest-year masters (same schema as before) + index of every available year
     years_index = {
