@@ -214,3 +214,14 @@ body {
     100% { --drawer-backdrop: 0 }
   }
 }
+
+/* Sales report export: printing copies the report into #print-root (a direct child of body) and hides everything else */
+#print-root { display: none; }
+@media print {
+  body.print-report > *:not(#print-root) { display: none !important; }
+  body.print-report #print-root { display: block; }
+  #print-root .report-scroll { overflow: visible !important; }
+  #print-root table { font-size: 8pt; }
+  #print-root td, #print-root th { padding: 1px 4px !important; }
+  #print-root section { break-inside: avoid; }
+}

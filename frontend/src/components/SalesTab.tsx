@@ -4,6 +4,7 @@ import React, { useMemo } from "react";
 import { SalesRoyaltyView } from "@/components/SalesRoyaltyView";
 import { SalesVisualView } from "@/components/SalesVisualView";
 import { SalesAnalystView } from "@/components/SalesAnalystView";
+import { SalesReportView } from "@/components/SalesReportView";
 // Sales data lives in this chunk, not in the first-load bundle: page.tsx loads
 // this component with next/dynamic (Modern Web Guidance "performance": code-splitting)
 import salesDataRaw from "../../public/data/sales_master.json";
@@ -19,7 +20,7 @@ const salesBase = salesDataRaw as unknown as SalesMasterData;
 const exportSummary = exportSummaryRaw as unknown as ExportSummaryData;
 const salesSummary = salesSummaryRaw as unknown as SalesSummaryData;
 
-export type SalesViewMode = "executive" | "analyst" | "detail";
+export type SalesViewMode = "executive" | "analyst" | "report" | "detail";
 
 export default function SalesTab({
   yearsIndex,
@@ -44,6 +45,7 @@ export default function SalesTab({
         {([
           ["executive", "สรุปสำหรับผู้บริหาร (หน่วย PTIT)"],
           ["analyst", "ข้อมูลรายแหล่งและการวิเคราะห์"],
+          ["report", "ส่งออกรายงาน"],
           ["detail", "ตารางข้อมูลละเอียด"],
         ] as const).map(([key, label]) => (
           <button
@@ -73,6 +75,12 @@ export default function SalesTab({
         <SalesAnalystView
           records={salesData.flat_records}
           summary={salesSummary.months}
+          monthsIndex={yearsIndex.sales}
+          ensureYears={saleYears.ensureYears}
+        />
+      ) : salesView === "report" ? (
+        <SalesReportView
+          records={salesData.flat_records}
           monthsIndex={yearsIndex.sales}
           ensureYears={saleYears.ensureYears}
         />
