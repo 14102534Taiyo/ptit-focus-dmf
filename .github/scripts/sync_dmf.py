@@ -995,6 +995,7 @@ def enrich_production(df_raw_prod, df_master):
     df['PTIT_Order'] = df['PTIT_Order'].fillna(99).astype(int)
 
     df = inject_fang_to_dataframe(df)
+    df = apply_operator_history_production(df, load_operator_periods())
 
     # Tracking group across renames/splits — confirmed rows of field_group_mapping.xlsx only
     lookup = field_mapping.confirmed_group_lookup(field_mapping.load_mapping()) if field_mapping else {}
@@ -1063,6 +1064,96 @@ def build_production_payload(df_year):
 
 
 SALE_FIELD_NAMES_JSON = DATA_DIR / "sale_field_names.json"
+OPERATOR_HISTORY_JSON = REPO_ROOT / "frontend" / "src" / "data" / "operator_history.json"
+
+
+def load_operator_periods():
+    """Operator periods edited on the admin page (the one operator source for production and sales)."""
+    try:
+        with open(OPERATOR_HISTORY_JSON, 'r', encoding='utf-8') as f:
+            return json.load(f).get('periods', [])
+    except FileNotFoundError:
+        print(f"   [WARN] {OPERATOR_HISTORY_JSON.name} not found; operators stay as in the mapping files")
+        return []
+    except Exception as ex:
+        print(f"   [WARN] Could not read {OPERATOR_HISTORY_JSON.name}: {ex}")
+        return []
+
+
+def _ym(text, default):
+    m = re.match(r'^(\d{4})-(\d{2})$', str(text or ''))
+    return int(m.group(1)) * 100 + int(m.group(2)) if m else default
+
+
+def _without_operator(group_name):
+    name = str(group_name or '')
+    at = name.find(' / ')
+    return name if at < 0 else name[at + 3:].strip()
+
+
+def _period_index(periods, keys):
+    """key -> periods sorted by start; a period is listed under each of its key fields."""
+    index = {}
+    for p in periods:
+        for key in keys:
+            k = str(p.get(key) or '').strip()
+            if k:
+                index.setdefault(k, []).append(p)
+    for lst in index.values():
+        lst.sort(key=lambda p: _ym(p.get('from'), 0))
+    return index
+
+
+def _period_for(lst, stamp):
+    inside = [p for p in lst if _ym(p.get('from'), 0) <= stamp <= _ym(p.get('to'), 999912)]
+    # a confirmed period beats a draft one for the same month
+    return next((p for p in inside if p.get('status') != 'draft'), inside[0] if inside else None)
+
+
+def apply_operator_history_production(df, periods):
+    """Same rule as the site (operator-periods.ts applyOperatorPeriods): match on the DMF field name."""
+    index = _period_index(periods, ['field'])
+    if not index or df.empty:
+        return df
+    stamps = df['ปี'].astype(int) * 100 + df['ลำดับเดือน'].astype(int)
+    ops, groups, changed = [], [], 0
+    for field, stamp, op, group in zip(df['แหล่ง_ไฟล์ดิบ'].astype(str).str.strip(), stamps, df['ผู้ดำเนินการ'], df['PTIT_Operator_Field']):
+        p = _period_for(index.get(field, []), stamp)
+        if p:
+            new_group = f"{p['operator']} / {_without_operator(group or field)}"
+            changed += new_group != group
+            op, group = p['operator'], new_group
+        ops.append(op)
+        groups.append(group)
+    df['ผู้ดำเนินการ'] = ops
+    df['PTIT_Operator_Field'] = groups
+    print(f"   [INFO] operator_history: {changed} production rows took the operator of their month")
+    return df
+
+
+def apply_operator_history_sales(df, periods):
+    """Same rule as the site (applySalesOperatorPeriods): match on the PTIT English name or the DMF field name."""
+    index = _period_index(periods, ['fieldEn', 'field'])
+    if not index or df.empty:
+        df['ผู้ดำเนินการ_สถานะ'] = 'mapping'
+        return df
+    stamps = df['ปี'].astype(int) * 100 + df['ลำดับเดือน'].astype(int)
+    ops, groups, status, changed = [], [], [], 0
+    for fe, raw, stamp, op, group in zip(df['Field_EN'].astype(str).str.strip(), df['แหล่ง_ไฟล์ดิบ'].astype(str).str.strip(),
+                                         stamps, df['ผู้ดำเนินการ'], df['Operator_Field_EN']):
+        p = _period_for(index.get(fe, []) + index.get(raw, []), stamp)
+        if p:
+            new_group = f"{p['operator']} / {fe or raw}"
+            changed += new_group != group
+            op, group = p['operator'], new_group
+        ops.append(op)
+        groups.append(group)
+        status.append('mapping' if not p else 'draft' if p.get('status') == 'draft' else 'confirmed')
+    df['ผู้ดำเนินการ'] = ops
+    df['Operator_Field_EN'] = groups
+    df['ผู้ดำเนินการ_สถานะ'] = status
+    print(f"   [INFO] operator_history: {changed} sales rows took the operator of their month")
+    return df
 
 
 def load_sale_field_names():
@@ -1102,6 +1193,7 @@ def enrich_sales(df_raw_sales, df_sale_master):
             df[col] = None
         df[col] = df[col].fillna('ไม่ระบุ')
     df = add_ptit_field_names(df)
+    df = apply_operator_history_sales(df, load_operator_periods())
     df['_y'] = df['ปี'].astype(int)
     df = df.sort_values(['_y', 'ลำดับเดือน', 'ประเภทปิโตรเลียม', 'แหล่ง_ไฟล์ดิบ']).drop(columns=['_y'])
     return df.reset_index(drop=True)
