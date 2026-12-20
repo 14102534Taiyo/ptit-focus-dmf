@@ -227,6 +227,39 @@ def check_field_annual(fa: dict | None, agg: dict):
             errors.append(f"sales_field_annual {y}: จำนวนเดือนไม่ตรงกับข้อมูล")
 
 
+def check_sales_vs_production(svp: dict | None, agg: dict, prod: list):
+    """sales_vs_production_summary.json: sold volumes match the sales rows, produced volumes match
+    the production rows weighted by producing days (Fang/DEDP left out)."""
+    if svp is None:
+        return
+    made: dict = collections.defaultdict(lambda: [0.0, 0.0, 0.0])
+    cols = ("ก๊าซธรรมชาติ (ล้านลบ.ฟุต/วัน)", "ก๊าซธรรมชาติเหลว (บาร์เรล/วัน)", "น้ำมันดิบ (บาร์เรล/วัน)")
+    for r in prod:
+        if r.get("ประเภทสัญญา") == "DEDP":
+            continue
+        y, m = ym(r)
+        cal = calendar.monthrange(y - 543, m)[1]
+        d = num(r.get("จำนวนวันที่ผลิต"))
+        d = d if 0 < d <= cal else cal
+        for k, c in enumerate(cols):
+            made[(y, m)][k] += num(r.get(c)) * d
+    keys = {(int(k) // 100, int(k) % 100) for k in svp.get("months", {})}
+    want = set(agg) | {k for k, v in made.items() if any(v)}
+    if keys != want:
+        errors.append(f"sales_vs_production: เดือนในไฟล์ไม่ตรงกับข้อมูล (ขาด {len(want - keys)} เกิน {len(keys - want)})")
+    for key, areas in svp.get("months", {}).items():
+        k = (int(key) // 100, int(key) % 100)
+        tot = [sum(a[i] for a in areas) for i in range(6)]
+        a = agg.get(k, {})
+        for i, f in enumerate(("gas_mmscf", "cond_bbl", "crude_bbl")):
+            if abs(tot[3 + i] - a.get(f, 0.0)) > max(1.0, abs(a.get(f, 0.0)) * 1e-6):
+                errors.append(f"sales_vs_production {label(k)}: ขาย `{f}` = {tot[3 + i]:,.1f} แต่ข้อมูลการขาย = {a.get(f, 0.0):,.1f}")
+            if abs(tot[i] - made[k][i]) > max(1.0, made[k][i] * 1e-6):
+                errors.append(f"sales_vs_production {label(k)}: ผลิตรายการที่ {i} = {tot[i]:,.1f} แต่ข้อมูลการผลิต = {made[k][i]:,.1f}")
+    if svp.get("lastSale") != (max(agg) and max(agg)[0] * 100 + max(agg)[1]):
+        errors.append("sales_vs_production: lastSale ไม่ตรงกับเดือนล่าสุดของข้อมูลการขาย")
+
+
 def check_production_kpis(master: dict | None):
     if not master:
         return
@@ -372,6 +405,7 @@ def main() -> int:
     agg = national_sales(sales)
     check_sales_summary(summary, agg)
     check_field_annual(load("sales_field_annual.json"), agg)
+    check_sales_vs_production(load("sales_vs_production_summary.json"), agg, prod)
     check_production_kpis(prod_master)
     check_manifest(manifest, prod_master, sales_master, prod, sales)
 

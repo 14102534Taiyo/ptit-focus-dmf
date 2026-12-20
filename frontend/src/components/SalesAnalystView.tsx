@@ -8,22 +8,29 @@ import {
   ANALYST_YEARS,
   AnalystFilters,
   FieldAnnualData,
+  ExportSummaryData,
   NO_FILTERS,
   PRODUCT_NAMES,
+  SalesVsProductionData,
   buildAnalystData,
+  buildExportData,
+  buildSalesVsProductionData,
 } from "@/lib/sales-analyst-data";
 import * as fieldPage from "@/components/sales-analyst/field";
 import * as whyPage from "@/components/sales-analyst/why";
 import * as ytdPage from "@/components/sales-analyst/ytd";
+import * as svpPage from "@/components/sales-analyst/svp";
+import * as expPage from "@/components/sales-analyst/exp";
 
 /**
- * Sales analysis tab: field data, why the value changed, and full year / royalty / concentration.
- * The three pages follow the approved mockups in reports/ (Sales_field_data_tab_mockup.html,
- * Sales_why_value_changed_mockup.html, Sales_ytd_royalty_concentration_mockup.html); their drawing
- * code lives in components/sales-analyst and is fed here with the site's own data (LPG left out).
+ * Sales analysis tab: field data, why the value changed, full year / royalty / concentration,
+ * sales vs production, and crude domestic vs export. Each page follows its approved mockup in
+ * reports/ (Sales_*_mockup.html); the drawing code lives in components/sales-analyst and is fed here
+ * with the site's own data (LPG left out).
  *
- * One slicer bar drives all three pages (agreed with the Gemini review, reports/AI_HANDOFF.md 2a):
- * month, compare span, product, area and contract. Operator stays in each table's search box.
+ * One slicer bar drives every page (agreed with the Gemini review, reports/AI_HANDOFF.md 2a):
+ * month, compare span, product, area and contract. A control that does not apply to the page is
+ * disabled with a note rather than hidden, so the bar stays put. Operator stays in each table's search box.
  */
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -32,8 +39,37 @@ const PAGES = [
   ["field", "ข้อมูลรายแหล่ง", fieldPage],
   ["why", "ทำไมมูลค่าเปลี่ยน", whyPage],
   ["ytd", "ทั้งปี · ค่าภาคหลวง · การพึ่งพาแหล่งใหญ่", ytdPage],
+  ["svp", "ขายเทียบผลิต", svpPage],
+  ["exp", "น้ำมันดิบ ในประเทศ · ส่งออก", expPage],
 ] as const;
 type PageKey = (typeof PAGES)[number][0];
+
+/** Slicer controls a page does not use, with the note shown beside them */
+const OFF: Partial<Record<PageKey, { compare?: string; product?: string; contract?: string }>> = {
+  field: { compare: "หน้านี้แสดงตัวเลขจริง ไม่มีการเปรียบเทียบ" },
+  svp: {
+    compare: "หน้านี้เทียบขายกับผลิต",
+    product: "หน้านี้แสดงทุกผลิตภัณฑ์",
+    contract: "ไฟล์การผลิตระบุประเภทสัญญาต่างจากไฟล์ขาย",
+  },
+  exp: { compare: "หน้านี้เทียบในประเทศกับส่งออก", product: "น้ำมันดิบเท่านั้น" },
+};
+/** Index of the month in each page's rows, for pages that describe the selected month itself */
+const MONTH_COL: Partial<Record<PageKey, number>> = { field: 2, why: 2, exp: 1 };
+
+/** Fetch a data file once, the first time a page needs it */
+function useDataFile<T>(name: string, needed: boolean) {
+  const [state, setState] = useState<{ data: T | null; error: boolean; asked: boolean }>({ data: null, error: false, asked: false });
+  useEffect(() => {
+    if (!needed || state.asked) return;
+    setState((s) => ({ ...s, asked: true }));
+    fetch(`${BASE_PATH}/data/${name}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: T) => setState({ data: d, error: false, asked: true }))
+      .catch(() => setState({ data: null, error: true, asked: true }));
+  }, [name, needed, state.asked]);
+  return { data: state.data, error: state.error, done: state.data !== null || state.error };
+}
 
 const COMPARES = [
   ["yoy", "ปีก่อน", "เดือนเดียวกันของปีก่อน (YoY)"],
@@ -55,12 +91,11 @@ interface Props {
   ensureYears: (years: number[]) => Promise<void> | void;
 }
 
-const selectCls = "min-h-10 rounded-[10px] border border-[#D1D5DB] bg-white px-3 text-sm text-[#111827]";
+const selectCls =
+  "min-h-10 rounded-[10px] border border-[#D1D5DB] bg-white px-3 text-sm text-[#111827] disabled:cursor-not-allowed disabled:bg-[#F3F4F6] disabled:text-[#6B7280]";
 
 export function SalesAnalystView({ records, summary, monthsIndex, ensureYears }: Props) {
   const [page, setPage] = useState<PageKey>("field");
-  const [annual, setAnnual] = useState<FieldAnnualData | null>(null);
-  const [annualError, setAnnualError] = useState(false);
   const [filters, setFilters] = useState<AnalystFilters>(NO_FILTERS);
   const [compare, setCompare] = useState<Compare>("yoy");
   const [month, setMonth] = useState<number | null>(null);
@@ -84,23 +119,19 @@ export function SalesAnalystView({ records, summary, monthsIndex, ensureYears }:
   useEffect(() => {
     ensureYears(years);
   }, [years, ensureYears]);
-  useEffect(() => {
-    let live = true;
-    fetch(`${BASE_PATH}/data/sales_field_annual.json`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: FieldAnnualData) => live && setAnnual(d))
-      .catch(() => live && setAnnualError(true));
-    return () => {
-      live = false;
-    };
-  }, []);
+  const annualFile = useDataFile<FieldAnnualData>("sales_field_annual.json", page === "ytd");
+  const svpFile = useDataFile<SalesVsProductionData>("sales_vs_production_summary.json", page === "svp");
+  const expFile = useDataFile<ExportSummaryData>("sales_export_summary.json", page === "exp");
+  const annual = annualFile.data;
+  const annualError = annualFile.error;
 
   const loaded = useMemo(() => {
     const have = new Set(records.map((r) => Number(r.ปี)));
     return years.length > 0 && years.every((y) => have.has(y));
   }, [records, years]);
-  // The concentration page needs the annual file; the other two can draw without it
-  const ready = loaded && (page !== "ytd" || annual !== null || annualError);
+  // Pages wait for the data file they draw from; the concentration page can fall back to the loaded years
+  const ready =
+    page === "svp" ? svpFile.done : loaded && (page !== "ytd" || annualFile.done) && (page !== "exp" || expFile.done);
   // Only the concentration page uses the annual file, so its arrival doesn't redraw the other pages
   const annualForPage = page === "ytd" ? annual : null;
   const data = useMemo(
@@ -108,31 +139,41 @@ export function SalesAnalystView({ records, summary, monthsIndex, ensureYears }:
     [loaded, records, summary, annualForPage, years, filters],
   );
 
-  // The field and why pages describe the selected month itself; the full-year page handles its own empty sections
-  const monthEmpty = !!data && !data.empty && page !== "ytd" && !data[page].rows.some((r) => r[2] === selected);
+  const payload = useMemo(() => {
+    if (page === "svp") return svpFile.data ? buildSalesVsProductionData(svpFile.data, filters) : null;
+    if (page === "exp") return loaded ? buildExportData(records, Math.min(...years), filters, expFile.data) : null;
+    return data ? data[page] : null;
+  }, [page, svpFile.data, expFile.data, loaded, records, years, filters, data]);
+  const rows = payload && "rows" in payload ? (payload.rows as number[][]) : [];
+  const pageEmpty = page === "svp" ? false : page === "exp" ? !!payload && rows.length === 0 : !!data?.empty;
+  // Pages that describe the selected month itself say so when it has no sales; the others handle their own empty sections
+  const col = MONTH_COL[page];
+  const monthEmpty =
+    !!payload && !pageEmpty && col !== undefined && !rows.some((r) => r[col] === selected);
 
   useEffect(() => {
     const root = host.current;
     if (!root) return;
-    if (!ready || !data || data.empty || monthEmpty) {
+    if (!ready || !payload || pageEmpty || monthEmpty) {
       root.innerHTML = "";
       return;
     }
     const view = PAGES.find(([k]) => k === page)![2];
     const listeners = new AbortController();
     root.innerHTML = `<style>${view.css}</style>${view.html}`;
-    view.run({ ...data[page], month: selected, compare, signal: listeners.signal });
+    view.run({ ...payload, month: selected, compare, signal: listeners.signal });
     return () => {
       listeners.abort();
       // The field card is a modal dialog; close it before the page is replaced
       root.querySelector<HTMLDialogElement>("dialog[open]")?.close();
       root.querySelectorAll<HTMLElement>(".tip").forEach((t) => (t.style.display = "none"));
     };
-  }, [page, ready, data, monthEmpty, selected, compare]);
+  }, [page, ready, payload, pageEmpty, monthEmpty, selected, compare]);
 
   const filtered = filters.product !== "all" || filters.area !== "" || filters.contract !== "";
   const changed = filtered || compare !== "yoy" || (month !== null && month !== latest);
-  const compareOff = page === "field";
+  const off = OFF[page] ?? {};
+  const compareOff = !!off.compare;
   const set = (patch: Partial<AnalystFilters>) => setFilters((f) => ({ ...f, ...patch }));
 
   return (
@@ -167,7 +208,7 @@ export function SalesAnalystView({ records, summary, monthsIndex, ensureYears }:
           <div className="flex flex-col gap-1">
             <span id="sa-compare" className="text-xs font-semibold text-[#4B5563]">
               เทียบกับ
-              {compareOff && <span className="font-normal"> · หน้านี้แสดงตัวเลขจริง ไม่มีการเปรียบเทียบ</span>}
+              {off.compare && <span className="font-normal"> · {off.compare}</span>}
               {page === "ytd" && <span className="font-normal"> · ใช้กับส่วนค่าภาคหลวง (ส่วนทั้งปีใช้ ม.ค. ถึงเดือนที่เลือก)</span>}
             </span>
             <div role="group" aria-labelledby="sa-compare" className="inline-flex flex-wrap rounded-[10px] border border-[#D1D5DB] bg-white p-[3px]">
@@ -189,10 +230,14 @@ export function SalesAnalystView({ records, summary, monthsIndex, ensureYears }:
             </div>
           </div>
           <label className="flex flex-col gap-1 text-xs font-semibold text-[#4B5563]">
-            ผลิตภัณฑ์
+            <span>
+              ผลิตภัณฑ์{off.product && <span className="font-normal"> · {off.product}</span>}
+            </span>
             <select
               className={selectCls}
-              value={String(filters.product)}
+              disabled={!!off.product}
+              // A disabled select shows what the page actually uses, not the filter kept for the other pages
+              value={page === "exp" ? "2" : off.product ? "all" : String(filters.product)}
               onChange={(e) => set({ product: e.target.value === "all" ? "all" : (Number(e.target.value) as 0 | 1 | 2) })}
             >
               <option value="all">ทุกผลิตภัณฑ์ (ไม่รวม LPG)</option>
@@ -215,8 +260,10 @@ export function SalesAnalystView({ records, summary, monthsIndex, ensureYears }:
             </select>
           </label>
           <label className="flex flex-col gap-1 text-xs font-semibold text-[#4B5563]">
-            ประเภทสัญญา
-            <select className={selectCls} value={filters.contract} onChange={(e) => set({ contract: e.target.value })}>
+            <span>
+              ประเภทสัญญา{off.contract && <span className="font-normal"> · {off.contract}</span>}
+            </span>
+            <select className={selectCls} disabled={!!off.contract} value={off.contract ? "" : filters.contract} onChange={(e) => set({ contract: e.target.value })}>
               <option value="">ทุกประเภทสัญญา</option>
               {CONTRACTS.map((c) => (
                 <option key={c} value={c}>
@@ -248,10 +295,10 @@ export function SalesAnalystView({ records, summary, monthsIndex, ensureYears }:
       {!ready && (
         <div role="status" className="mx-auto flex max-w-[1440px] items-center gap-2 px-6 py-10 text-[15px] text-[#4B5563]">
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-          กำลังโหลดข้อมูลยอดขายรายแหล่ง {years.length} ปีล่าสุด ({years[years.length - 1]}–{years[0]})…
+          {page === "svp" ? "กำลังโหลดข้อมูลขายเทียบผลิต…" : `กำลังโหลดข้อมูลยอดขายรายแหล่ง ${years.length} ปีล่าสุด (${years[years.length - 1]}–${years[0]})…`}
         </div>
       )}
-      {ready && data?.empty && (
+      {ready && pageEmpty && (
         <p role="status" className="mx-auto max-w-[1440px] px-6 py-10 text-[15px] text-[#4B5563]">
           ไม่มียอดขายตามตัวกรองนี้ ลองเปลี่ยนผลิตภัณฑ์ พื้นที่ หรือประเภทสัญญา
         </p>
@@ -259,6 +306,16 @@ export function SalesAnalystView({ records, summary, monthsIndex, ensureYears }:
       {ready && monthEmpty && selected !== null && (
         <p role="status" className="mx-auto max-w-[1440px] px-6 py-10 text-[15px] text-[#4B5563]">
           ไม่มียอดขายตามตัวกรองนี้ในเดือน{TH_MONTHS[(selected % 100) - 1]} {Math.floor(selected / 100)} ลองเลือกเดือนอื่นหรือเปลี่ยนตัวกรอง
+        </p>
+      )}
+      {page === "svp" && svpFile.error && (
+        <p role="status" className="mx-auto max-w-[1440px] px-6 py-10 text-[15px] text-[#92400E]">
+          โหลดไฟล์ขายเทียบผลิตไม่ได้ ลองโหลดหน้านี้ใหม่อีกครั้ง
+        </p>
+      )}
+      {page === "exp" && expFile.error && (
+        <p role="status" className="mx-auto max-w-[1440px] px-6 pt-4 text-sm text-[#92400E]">
+          โหลดไฟล์สรุปการส่งออกรายปีไม่ได้ ส่วน &quot;ส่งออกเป็นสัดส่วนเท่าไรรายปี&quot; จึงว่าง
         </p>
       )}
       {page === "ytd" && annualError && (

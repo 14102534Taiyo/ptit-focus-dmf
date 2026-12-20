@@ -177,3 +177,76 @@ export function buildAnalystData(
 
   return { why, ytd, field, empty: rows.length === 0 };
 }
+
+/** sales_vs_production_summary.json, written by the ETL: per month, per area (offshore, onshore, not given),
+ *  [produced gas MMSCF, condensate bbl, crude bbl, sold gas MMSCF, condensate bbl, crude bbl]. */
+export interface SalesVsProductionData {
+  months: Record<string, number[][]>;
+  lastSale: number;
+  lastProd: number;
+}
+
+/** sales_export_summary.json, written by the ETL: crude sales and exports per year. */
+export interface ExportSummaryData {
+  years: {
+    year: number;
+    months: number[];
+    export_fields: number;
+    ปริมาณการขาย_บาร์เรล: number;
+    มูลค่าการขาย_บาท: number;
+    ส่งออก_บาร์เรล: number;
+    ส่งออก_มูลค่า_บาท: number;
+    ส่งออก_ค่าภาคหลวง_บาท: number;
+  }[];
+}
+
+/** Sales vs production page: national and by area only, because the two DMF files name fields differently.
+ *  Product and contract do not apply (production labels contracts differently), so only the area is passed on. */
+export function buildSalesVsProductionData(svp: SalesVsProductionData, filters: AnalystFilters) {
+  return { ...svp, area: filters.area, scope: filters.area };
+}
+
+/** Crude domestic vs export page: crude only, so the product filter does not apply; area and contract do.
+ *  The yearly section comes from the national export summary. */
+export function buildExportData(records: SalesRecord[], fromYear: number, filters: AnalystFilters, summary: ExportSummaryData | null) {
+  const crude = { ...filters, product: 2 as const };
+  const fields: [string, string, string][] = [];
+  const index = new Map<string, number>();
+  const cells = new Map<string, number[]>();
+  for (const r of records) {
+    const y = Number(r.ปี);
+    if (r.ประเภทปิโตรเลียม !== PRODUCTS[2] || y < fromYear || !keep(crude, 2, r.พื้นที่, r.ประเภทสัญญา)) continue;
+    const name = String(r.แหล่ง_ไฟล์ดิบ);
+    let f = index.get(name);
+    if (f === undefined) {
+      f = fields.length;
+      index.set(name, f);
+      fields.push([name, "", ""]);
+    }
+    fields[f][1] = r.พื้นที่ || fields[f][1];
+    fields[f][2] = r.ผู้ดำเนินการ || fields[f][2];
+    const key = `${f}|${y * 100 + Number(r.ลำดับเดือน)}`;
+    const c = cells.get(key) ?? [0, 0, 0, 0, 0, 0];
+    c[0] += n(r.ปริมาณการขาย_บาร์เรล);
+    c[1] += n(r.มูลค่าการขาย_บาท);
+    c[2] += n(r.ค่าภาคหลวง_บาท);
+    c[3] += n(r.ส่งออก_บาร์เรล);
+    c[4] += n(r.ส่งออก_มูลค่า_บาท);
+    c[5] += n(r.ส่งออก_ค่าภาคหลวง_บาท);
+    cells.set(key, c);
+  }
+  const rows = [...cells.entries()]
+    .map(([key, c]) => [...key.split("|").map(Number), ...c.map(Math.round)])
+    .toSorted((a, b) => a[1] - b[1]);
+  const annual = (summary?.years ?? []).map((a) => [
+    a.year,
+    a.months.length,
+    Math.round(a.ปริมาณการขาย_บาร์เรล),
+    Math.round(a.มูลค่าการขาย_บาท),
+    Math.round(a.ส่งออก_บาร์เรล),
+    Math.round(a.ส่งออก_มูลค่า_บาท),
+    Math.round(a.ส่งออก_ค่าภาคหลวง_บาท),
+    a.export_fields,
+  ]);
+  return { fields, rows, annual, scope: [filters.area, filters.contract].filter(Boolean).join(" · ") };
+}

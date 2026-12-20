@@ -1218,6 +1218,46 @@ def build_sales_field_annual(df_sales):
     })
 
 
+def build_sales_vs_production(df_prod, df_sales):
+    """Monthly produced and sold volumes per area for the "sales vs production" page (LPG left out).
+
+    Each month holds three rows (offshore, onshore, area not given), each
+    [produced gas MMSCF, condensate bbl, crude bbl, sold gas MMSCF, condensate bbl, crude bbl].
+    Produced volume = daily rate x producing days, so a field that changed hands mid-month
+    (one row per part) is not counted twice; the same rule as month_totals. Fang (DEDP) is left
+    out because the DMF sales files do not include it. The two files name fields differently,
+    so the page compares nationally and by area only.
+    """
+    areas = {'ในทะเล': 0, 'บนบก': 1}
+    months = {}
+
+    def cell(year, month, area):
+        key = str(int(year) * 100 + int(month))
+        return months.setdefault(key, [[0.0] * 6 for _ in range(3)])[areas.get(area, 2)]
+
+    prod = df_prod[df_prod['ประเภทสัญญา'] != 'DEDP']
+    for (y, m, area), g in prod.groupby(['ปี', 'ลำดับเดือน', 'พื้นที่'], dropna=False):
+        cal = get_days_in_month(THAI_MONTHS[int(m) - 1], int(y))
+        days = g['จำนวนวันที่ผลิต'].astype(float)
+        days = days.where((days > 0) & (days <= cal), cal)
+        c = cell(y, m, area)
+        for k, col in enumerate([PRODUCT_COLUMNS[c] for c in ('gas_mmscfd', 'condensate_bpd', 'crude_bpd')]):
+            c[k] += float((g[col].astype(float).fillna(0.0) * days).sum())
+    sales = df_sales[df_sales['ประเภทปิโตรเลียม'].isin([GAS, CONDENSATE, CRUDE])]
+    for (y, m, area, kind), g in sales.groupby(['ปี', 'ลำดับเดือน', 'พื้นที่', 'ประเภทปิโตรเลียม'], dropna=False):
+        col = 'ปริมาณการขาย_MMSCF' if kind == GAS else 'ปริมาณการขาย_บาร์เรล'
+        cell(y, m, area)[3 + [GAS, CONDENSATE, CRUDE].index(kind)] += float(g[col].fillna(0.0).sum())
+    sold = [int(k) for k, v in months.items() if any(sum(a[3:]) for a in v)]
+    made = [int(k) for k, v in months.items() if any(sum(a[:3]) for a in v)]
+    return clean_for_json({
+        'generated': datetime.datetime.now().isoformat(),
+        'note': 'ต่อเดือน: [ผลิตก๊าซ MMSCF, คอนเดนเสท บาร์เรล, น้ำมันดิบ บาร์เรล, ขายก๊าซ MMSCF, คอนเดนเสท, น้ำมันดิบ] × [ในทะเล, บนบก, ไม่ระบุ] · ผลิต = อัตราต่อวัน × วันที่ผลิต · ไม่รวมฝาง (DEDP) และ LPG',
+        'months': {k: [[round(x, 1) for x in a] for a in months[k]] for k in sorted(months)},
+        'lastSale': max(sold) if sold else None,
+        'lastProd': max(made) if made else None,
+    })
+
+
 def months_by_year(df):
     if df is None or df.empty:
         return {}
@@ -1305,6 +1345,10 @@ def run_etl():
             write_json(pub / 'sales_export_summary.json', export_summary)
             write_json(pub / 'sales_summary.json', sales_summary, compact=True)
             write_json(pub / 'sales_field_annual.json', field_annual, compact=True)
+    if not df_prod.empty and not df_sales.empty:
+        sales_vs_production = build_sales_vs_production(df_prod, df_sales)
+        for pub in public_dirs:
+            write_json(pub / 'sales_vs_production_summary.json', sales_vs_production, compact=True)
 
     # 3. Latest-year masters (same schema as before) + index of every available year
     years_index = {
