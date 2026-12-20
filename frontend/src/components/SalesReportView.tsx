@@ -104,7 +104,7 @@ export function SalesReportView({ records, monthsIndex, ensureYears }: Props) {
         .sort((a, b) => b - a),
     [monthsIndex],
   );
-  const years = useMemo(() => [...new Set(months.map((t) => Math.floor(t / 100)))], [months]);
+  const years = useMemo(() => Array.from(new Set(months.map((t) => Math.floor(t / 100)))), [months]);
   const [kind, setKind] = useState<"month" | "year">("month");
   const [month, setMonth] = useState<number>(months[0] ?? 0);
   const [year, setYear] = useState<number>(years[0] ?? 0);
@@ -122,7 +122,7 @@ export function SalesReportView({ records, monthsIndex, ensureYears }: Props) {
   );
   const loaded = useMemo(() => {
     const have = new Set(records.map((r) => Number(r.ปี) * 100 + Number(r.ลำดับเดือน)));
-    return [...periodMonths].every((t) => have.has(t));
+    return Array.from(periodMonths).every((t) => have.has(t));
   }, [records, periodMonths]);
 
   const report: Report | null = useMemo(() => {
