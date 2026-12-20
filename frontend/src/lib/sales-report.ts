@@ -223,5 +223,5 @@ export function nameIssues(records: SalesRecord[], months: Set<number>) {
     if (!r.ชื่ออังกฤษ_ที่มา || r.ชื่ออังกฤษ_ที่มา === "ไม่มีในตารางชื่อ") missing.add(r.แหล่ง_ไฟล์ดิบ);
     else if (!nameOk(r)) proposed.add(`${r.แหล่ง_ไฟล์ดิบ} → ${r.Field_EN}`);
   }
-  return { missing: [...missing].sort(), proposed: [...proposed].sort() };
+  return { missing: Array.from(missing).sort(), proposed: Array.from(proposed).sort() };
 }

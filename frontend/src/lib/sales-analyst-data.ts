@@ -85,7 +85,7 @@ function collect(records: SalesRecord[], fromYear: number, filters: AnalystFilte
     c.e += p === 2 ? n(r.ส่งออก_บาร์เรล) : 0;
     cells.set(key, c);
   }
-  const rows = [...cells.entries()]
+  const rows = Array.from(cells.entries())
     .map(([key, c]) => {
       const [f, p, ym] = key.split("|").map(Number);
       return { f, p, ym, c };
@@ -235,7 +235,7 @@ export function buildExportData(records: SalesRecord[], fromYear: number, filter
     c[5] += n(r.ส่งออก_ค่าภาคหลวง_บาท);
     cells.set(key, c);
   }
-  const rows = [...cells.entries()]
+  const rows = Array.from(cells.entries())
     .map(([key, c]) => [...key.split("|").map(Number), ...c.map(Math.round)])
     .toSorted((a, b) => a[1] - b[1]);
   const annual = (summary?.years ?? []).map((a) => [
