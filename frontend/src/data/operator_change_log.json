@@ -1259,6 +1259,44 @@
         "sourceUrl": "https://www.dmf.go.th/public/list/data/index/menu/593035/groupid/1"
       },
       "reason": "ยืนยันผู้ดำเนินการกับข้อมูล DMF (ชื่อแหล่งในไฟล์การผลิต)"
+    },
+    {
+      "at": "2026-12-20T19:44:18",
+      "by": "ผู้ใช้ (ผ่าน Claude)",
+      "action": "change",
+      "field": "จัสมิน",
+      "before": {
+        "id": "draft-jasmine",
+        "field": "จัสมิน",
+        "fieldEn": "Jasmine",
+        "operator": "Valeura",
+        "status": "draft",
+        "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Busarakram, Valeura; master_mapping (หน้าการผลิต): Valeura Energy Jasmine; sale_master_mapping (หน้า Sales เดิม): Valeura"
+      },
+      "after": {
+        "id": "draft-jasmine",
+        "field": "จัสมิน",
+        "fieldEn": "Jasmine",
+        "operator": "Valeura Energy Jasmine",
+        "status": "draft",
+        "note": "ร่างจากข้อมูลเดิม (ยังไม่มีหลักฐานยืนยัน) · PTIT Sale_Dec25: Busarakram, Valeura; master_mapping (หน้าการผลิต): Valeura Energy Jasmine; sale_master_mapping (หน้า Sales เดิม): Valeura · ชื่อที่ใช้บนเว็บ: Valeura Energy Jasmine (ผู้ใช้เลือก 2026-12-20)"
+      },
+      "reason": "ผู้ใช้เลือกใช้ชื่อ Valeura Energy Jasmine บนเว็บ ให้ตรงกับไฟล์ PTIT Production (2026-12-20)"
+    },
+    {
+      "at": "2026-12-20T19:44:18",
+      "by": "ผู้ใช้ (ผ่าน Claude)",
+      "action": "add",
+      "field": "จัสมิน บานเย็น",
+      "after": {
+        "id": "draft-jasmine-banyen",
+        "field": "จัสมิน บานเย็น",
+        "fieldEn": "Jasmine",
+        "operator": "Valeura Energy Jasmine",
+        "status": "draft",
+        "note": "ชื่อแหล่งในไฟล์ผลิตของ DMF (รวมบานเย็น) · ใช้ผู้ดำเนินการเดียวกับ จัสมิน ในไฟล์ขาย (ผู้ใช้เลือก 2026-12-20)"
+      },
+      "reason": "ผู้ใช้เลือกใช้ชื่อ Valeura Energy Jasmine บนเว็บ ให้ตรงกับไฟล์ PTIT Production (2026-12-20)"
     }
   ]
 }
